@@ -4,6 +4,7 @@ Capsules de formation « La QF pour tous » — fichiers HTML autonomes, sans d�
 
 ## Utilisation
 
+- **Télécharger l'archive ZIP** (toutes les capsules, prêtes à l'emploi) : [dist/CapsulesQFPourTous.zip](https://github.com/FFF3347/CapsulesQFPourTous/blob/main/dist/CapsulesQFPourTous.zip)
 - **En ligne** : [https://fff3347.github.io/CapsulesQFPourTous/](https://fff3347.github.io/CapsulesQFPourTous/) (GitHub Pages)
 - **En local** : ouvrir `index.html` dans un navigateur : la page d'accueil donne accès aux 8 capsules.
 Garder tous les fichiers dans le même dossier pour que les liens fonctionnent.
