@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La QF pour tous – Capsule 7 : Qui contacter ?</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14243b;--mut:#5a6b82;--line:#d5dde9;--blue:#1f5fd1;--navy:#0f2a4a;--ok:#16895c;--okbg:#e2f5ec;--ko:#c93a44;--kobg:#fde8ea;--warn:#b87800;--warnbg:#fff3d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1827;--card:#16263b;--ink:#e6edf7;--mut:#9fb0c7;--line:#2a3d57;--blue:#6fa0f5;--navy:#e6edf7;--okbg:#12382b;--kobg:#431c21;--warnbg:#41330d;--ok:#5fd0a0;--ko:#ff8b93;--warn:#f2c14e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 18px 90px}
+header{padding:22px 0 8px}
+header small{color:var(--mut)}
+#track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+#bar{height:100%;width:0;background:var(--blue);transition:width .3s}
+h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;color:var(--navy);margin:.6em 0 .3em}
+h2{font:700 1.5rem/1.2 Georgia,serif;color:var(--navy);margin:.8em 0 .4em}
+h3{margin:0 0 .3em;font-size:1.05rem}
+p{margin:.5em 0}
+.lead{font-size:1.15rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.big{font:700 2.1rem/1 Georgia,serif;color:var(--blue)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+.btn,.opt{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+.btn:hover,.opt:hover:not(:disabled){border-color:var(--blue)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}
+.fb{min-height:1.5em}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 18px}
+nav div{max-width:760px;margin:0 auto;display:flex;justify-content:space-between}
+.note{border-left:4px solid var(--blue);padding:4px 14px;background:var(--card);margin:14px 0;color:var(--mut)}
+.warn{border-left-color:var(--warn);background:var(--warnbg);color:var(--ink)}
+label{display:block;font-size:.9rem;color:var(--mut);margin-bottom:2px}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.gauge{margin:14px 0}
+.gauge .t{display:flex;justify-content:space-between;font-size:.92rem}
+.gauge .b{position:relative;height:14px;background:var(--line);border-radius:7px;margin-top:4px}
+.gauge .f{height:100%;border-radius:7px;background:var(--ok);transition:width .25s}
+.gauge .f.over{background:var(--ko)}
+.gauge .m{position:absolute;top:-4px;bottom:-4px;left:66.67%;width:3px;background:var(--navy)}
+#verdict{font-weight:700;padding:12px 14px;border-radius:8px;margin-top:10px}
+#verdict.ok{background:var(--okbg);color:var(--ok)}
+#verdict.ko{background:var(--kobg);color:var(--ko)}
+figure{margin:14px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
+figcaption,.src{font-size:.85rem;color:var(--mut);margin-top:4px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{max-width:96vw;max-height:92vh;background:#fff;border-radius:8px}
+a{color:var(--blue)}
+ul.links{padding-left:20px}ul.links li{margin:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+input[type=range]{width:100%}
+#guess{font-weight:700}
+.kpi{display:flex;gap:6px;margin:8px 0}.kpi div{flex:1;padding:8px;border-radius:8px;text-align:center;font-size:.9rem;background:var(--card);border:1px solid var(--line)}.kpi b{display:block}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+#verdict.mid{background:var(--warnbg);color:var(--warn)}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--blue);margin-top:6px}
+.seq{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{padding:8px 12px;border-radius:8px;border:2px solid var(--line);font-size:.92rem;text-align:center;min-width:92px}
+.pill b{display:block;font-size:1.1rem}
+.pill.R{border-color:var(--warn);background:var(--warnbg)}
+.pill.L{border-color:var(--blue)}
+.pill.D{border-color:var(--ko);background:var(--kobg)}
+.pill.skip{opacity:.35;border-style:dashed}
+.pill.fix{border-color:var(--ok);background:var(--okbg)}
+
+.chk{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.chk label{display:flex;align-items:center;gap:6px;font-size:.92rem;color:var(--ink);margin:0}
+svg.ch{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.sus{opacity:.35}.sus.on{opacity:1;border-color:var(--ko)}
+
+.tr{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:10px 0}
+.tr i{display:block;height:16px;border-radius:3px;background:var(--line)}
+.tr i.on{background:var(--ok)}
+.tr.max i.on{background:var(--warn)}
+.amt{font:700 2rem/1.1 Georgia,serif;color:var(--blue)}
+
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:12px 0}
+.flow .st{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.flow .st small{display:block;color:var(--mut)}
+.flow .ar{align-self:center;color:var(--mut)}
+tr.hl td{background:var(--okbg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+</head>
+<body>
+<main>
+<header><small><a href="index.html" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px"><img src="data:image/png;base64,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" alt="" width="22" height="25" style="display:inline-block;border-radius:4px;background:#fff"> Accueil</a> · La QF pour tous · Capsule 7 sur 7 · environ 8 min</small><div id="track"><div id="bar"></div></div></header>
+
+<section>
+<h1>Qui contacter, et pour quoi faire ?</h1>
+<p class="lead">Les causes d'un dysfonctionnement sont multiples, les conséquences semblables. Heureusement, plusieurs services sont en appui.</p>
+<div class="card"><h3>À la fin de cette capsule, vous saurez :</h3>
+<p>• citer le rôle de chaque service en appui<br>
+• choisir le bon service selon la situation observée<br>
+• relier un phénomène à ses appuis et à ses actions possibles</p></div>
+<p>Vous allez lire, choisir et vous tester. Rien n'est enregistré : cette page fonctionne hors ligne. Pour les coordonnées, reportez-vous à l'annuaire interne.</p>
+</section>
+
+<section hidden>
+<h2>Les services en appui</h2>
+<p>Touchez un service pour voir son rôle, quand le contacter et sa zone d'action.</p>
+<details><summary>COACH</summary><p><b>Rôle :</b> Suivi des indicateurs, expertise, rapports à l'externe, etc. L'équipe d'Hypervision est aussi en appui sur l'expertise.</p><p><b>Quand les contacter ?</b> Chaque fois qu'il y a le moindre doute sur votre pré-analyse.</p><p><b>Zone :</b> Toute la DR (40, 64, 65)</p></details><details><summary>ACR</summary><p><b>Rôle :</b> « Conduire » le réseau.</p><p><b>Quand les contacter ?</b> Données incohérentes ou information sur une modification de schéma en cours.</p><p><b>Zone :</b> Toute la DR (40, 64, 65)</p></details><details><summary>IP</summary><p><b>Rôle :</b> Correspondant auprès des collectivités locales.</p><p><b>Quand les contacter ?</b> Dès qu'une réclamation concerne une collectivité ou un syndicat d'énergie.</p><p><b>Zone :</b> Un IP par département (40, 64, 65)</p></details><details><summary>MOAD-HTA</summary><p><b>Rôle :</b> Décider du développement du réseau HTA.</p><p><b>Quand les contacter ?</b> Contrainte sur le réseau HTA.</p><p><b>Zone :</b> Par département</p></details><details><summary>MOAD-BT</summary><p><b>Rôle :</b> Décider du développement du réseau BT.</p><p><b>Quand les contacter ?</b> Contrainte sur le réseau BT.</p><p><b>Zone :</b> Par département</p></details><details><summary>Agence végétation</summary><p><b>Rôle :</b> Gestion de l'élagage.</p><p><b>Quand les contacter ?</b> Cas avéré de déficit d'élagage : photo du client, visite terrain, etc.</p><p><b>Zone :</b> Toute la DR (40, 64, 65)</p></details><details><summary>Hypervision</summary><p><b>Rôle :</b> Protection avifaune.</p><p><b>Quand les contacter ?</b> Cas avéré d'oiseaux sur les lignes ou à proximité.</p><p><b>Zone :</b> Toute la DR (40, 64, 65)</p></details><details><summary>AMA / IPMA</summary><p><b>Rôle :</b> Relation avec les clients PRO sur toute la DR.</p><p><b>Quand les contacter ?</b> Pour avis ou information sur une réclamation remontée par un pro, plus particulièrement un industriel.</p><p><b>Zone :</b> Toute la DR (40, 64, 65)</p></details><details><summary>Bases AI</summary><p><b>Rôle :</b> Entretenir et développer le réseau, donner les accès, entre autres.</p><p><b>Quand les contacter ?</b> Cas avéré de défaillance réseau, nécessité d'une visite terrain.</p><p><b>Zone :</b> Par département</p></details>
+</section>
+
+<section hidden>
+<h2>À vous : quel service pour quelle situation ?</h2>
+<p>Choisissez la situation observée.</p>
+<label for="sit">Situation</label>
+<select id="sit"></select>
+<div class="card" id="res"></div>
+<div class="note">« Avéré » signifie qu'un constat a été fait : photo du client, visite terrain, mesure. En cas de simple doute sur votre pré-analyse, COACH reste le premier réflexe.</div>
+</section>
+
+<section hidden>
+<h2>Synthèse : phénomène, appuis, actions</h2>
+<p>Choisissez un phénomène identifié.</p>
+<div class="tabs" id="tabs"></div>
+<div class="flow" id="flow"></div>
+<div class="card"><table id="tbl"><tr><th>Phénomène identifié</th><th>En appui</th><th>Actions possibles</th></tr>
+<tr data-i="0"><td><b>Rapides</b></td><td>COACH / Agence végétation / Hypervision / ACR / Bases AI</td><td>Élagage / Protections avifaune / Visite terrain</td></tr>
+<tr data-i="1"><td><b>Coupures longues</b></td><td>COACH / MOAD-HTA</td><td>OMT / Structure</td></tr>
+<tr data-i="2"><td><b>Chute de tension avérée</b></td><td>MOAD-BT</td><td>Renforcement</td></tr></table></div>
+<div class="note">En relation avec le client : nous tous, mais plus spécifiquement IP, IPMA, AMA et APA.</div>
+</section>
+
+<section hidden>
+<h2>Testez-vous</h2>
+<div class="card" id="q2"></div>
+</section>
+
+<section hidden>
+<h2>Ce qu'il faut retenir</h2>
+<div class="card">
+<p>• Les causes d'un dysfonctionnement sont multiples et leurs conséquences semblables : identifier la source n'est pas toujours simple.</p>
+<p>• Un doute sur la pré-analyse : <b>COACH</b>. Un constat avéré : le service dont c'est le rôle (Agence végétation, Hypervision, MOAD, Bases AI…).</p>
+<p>• <b>Rapides</b> : élagage, protections avifaune, visite terrain. <b>Coupures longues</b> : OMT, structure. <b>Chute de tension avérée</b> : renforcement.</p>
+</div>
+<div class="note"><b>Et s'il n'y avait qu'une chose à retenir de ces sept capsules, ce serait laquelle ?</b> Prenez un instant pour formuler la vôtre.</div>
+<p class="lead">Fin de la série « La QF pour tous ». Merci de l'avoir suivie !</p>
+</section>
+
+<section hidden>
+<h2>Sources</h2>
+<div class="note">Contenu issu du support de formation « La QF pour tous », 03/2025 (intervenants et rôles, synthèse). Les noms et les adresses de contact ont été volontairement retirés : les coordonnées se trouvent dans l'annuaire interne. L'organisation des services est susceptible d'évoluer : à actualiser avant diffusion.</div>
+</section>
+</main>
+<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+
+<script>
+var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,i){s.hidden=i!==cur});$('#bar').style.width=(cur/(S.length-1)*100)+'%';$('#prev').disabled=cur==0;$('#next').textContent=cur==S.length-1?'Recommencer':'Suivant →';scrollTo(0,0)}
+$('#prev').onclick=function(){go(cur-1)};
+$('#next').onclick=function(){if(cur==S.length-1){init();go(0)}else go(cur+1)};
+
+function quiz(el,qs,done){var i=0,sc=0;(function show(){var q=qs[i],many=qs.length>1;
+el.innerHTML='<p><b>'+(many?'Question '+(i+1)+'/'+qs.length+'<br>':'')+q.q+'</b></p>'+q.o.map(function(t,k){return '<button class="opt" data-k="'+k+'">'+t+'</button>'}).join('')+'<div class="fb"></div>';
+[].forEach.call(el.querySelectorAll('.opt'),function(b){b.onclick=function(){var k=+b.dataset.k,ok=k==q.a;if(ok)sc++;
+[].forEach.call(el.querySelectorAll('.opt'),function(x,j){x.disabled=true;if(j==q.a)x.classList.add('ok');else if(x==b)x.classList.add('ko')});
+el.querySelector('.fb').innerHTML='<p>'+(ok?'✅ Bien vu. ':'❌ Pas tout à fait. ')+q.e+'</p>'+(many?'<button class="btn main" id="nq">'+(i<qs.length-1?'Question suivante':'Voir mon résultat')+'</button>':'');
+if(many)$('#nq').onclick=function(){i++;if(i<qs.length)show();else done(sc)}}})})()}
+
+var SV=[["COACH", "Suivi des indicateurs, expertise, rapports à l'externe, etc. L'équipe d'Hypervision est aussi en appui sur l'expertise.", "Chaque fois qu'il y a le moindre doute sur votre pré-analyse.", "Toute la DR (40, 64, 65)"], ["ACR", "« Conduire » le réseau.", "Données incohérentes ou information sur une modification de schéma en cours.", "Toute la DR (40, 64, 65)"], ["IP", "Correspondant auprès des collectivités locales.", "Dès qu'une réclamation concerne une collectivité ou un syndicat d'énergie.", "Un IP par département (40, 64, 65)"], ["MOAD-HTA", "Décider du développement du réseau HTA.", "Contrainte sur le réseau HTA.", "Par département"], ["MOAD-BT", "Décider du développement du réseau BT.", "Contrainte sur le réseau BT.", "Par département"], ["Agence végétation", "Gestion de l'élagage.", "Cas avéré de déficit d'élagage : photo du client, visite terrain, etc.", "Toute la DR (40, 64, 65)"], ["Hypervision", "Protection avifaune.", "Cas avéré d'oiseaux sur les lignes ou à proximité.", "Toute la DR (40, 64, 65)"], ["AMA / IPMA", "Relation avec les clients PRO sur toute la DR.", "Pour avis ou information sur une réclamation remontée par un pro, plus particulièrement un industriel.", "Toute la DR (40, 64, 65)"], ["Bases AI", "Entretenir et développer le réseau, donner les accès, entre autres.", "Cas avéré de défaillance réseau, nécessité d'une visite terrain.", "Par département"]],SIT=["J'ai un doute sur ma pré-analyse", "Des données semblent incohérentes, ou un schéma est en cours de modification", "Une réclamation concerne une collectivité ou un syndicat d'énergie", "Contrainte sur le réseau HTA", "Contrainte sur le réseau BT (chute de tension avérée)", "Déficit d'élagage avéré", "Oiseaux avérés sur les lignes ou à proximité", "Réclamation d'un professionnel, notamment un industriel", "Défaillance réseau avérée, visite terrain nécessaire"],PH=[['Rapides','COACH / Agence végétation / Hypervision / ACR / Bases AI','Élagage / Protections avifaune / Visite terrain'],['Coupures longues','COACH / MOAD-HTA','OMT / Structure'],['Chute de tension avérée','MOAD-BT','Renforcement']];
+
+function init(){
+quiz($('#q2'),[
+{q:'Un industriel remonte une réclamation. Quel service pouvez-vous solliciter pour avis ou information ?',o:['AMA / IPMA','Agence végétation','MOAD-BT'],a:0,e:'AMA / IPMA gère la relation avec les clients PRO, plus particulièrement les industriels.'},
+{q:'Des oiseaux sont avérés sur les lignes ou à proximité. Qui contacter ?',o:['Hypervision (protection avifaune)','ACR','Bases AI'],a:0,e:'Hypervision est en charge de la protection avifaune.'},
+{q:'Un déficit d\'élagage est avéré (photo du client, visite terrain). Qui contacter ?',o:['MOAD-HTA','Agence végétation','COACH'],a:1,e:'L\'Agence végétation assure la gestion de l\'élagage.'},
+{q:'Une chute de tension est avérée. Quel appui et quelle action ?',o:['MOAD-BT : renforcement','MOAD-HTA : OMT','Hypervision : visite terrain'],a:0,e:'Chute de tension avérée : MOAD-BT, avec pour action possible le renforcement.'},
+{q:'Vous avez le moindre doute sur votre pré-analyse. Qui contacter ?',o:['COACH','ACR','Une collectivité'],a:0,e:'COACH : chaque fois qu\'il y a le moindre doute sur votre pré-analyse.'},
+{q:'Pour des coupures longues, quels sont l\'appui et les actions possibles ?',o:['COACH / MOAD-HTA, avec OMT et structure','Agence végétation, avec élagage','Hypervision, avec protections avifaune'],a:0,e:'Coupures longues : COACH et MOAD-HTA en appui ; OMT et structure comme actions possibles.'}
+],function(sc){var m=sc>=5?'Excellent, vous savez à qui vous adresser.':sc>=3?'Bon début : relisez les écrans 2 à 4.':'À revoir : reprenez les écrans 2 à 4.';
+$('#q2').innerHTML='<p class="big">'+sc+' / 6</p><p>'+m+'</p><button class="btn" id="rq">Refaire le quiz</button>';$('#rq').onclick=init});
+sit();ph(0)}
+function sit(){var i=+$('#sit').value,s=SV[i];$('#res').innerHTML='<h3>'+s[0]+'</h3><p><b>Rôle :</b> '+s[1]+'</p><p><b>Quand les contacter ?</b> '+s[2]+'</p><p><b>Zone :</b> '+s[3]+'</p><p class="src">Coordonnées : annuaire interne.</p>'}
+function ph(i){var p=PH[i];[].forEach.call(document.querySelectorAll('#tabs .btn'),function(b,k){b.className='btn'+(k==i?' sel':'')});
+[].forEach.call(document.querySelectorAll('#tbl tr[data-i]'),function(r){r.className=(+r.dataset.i==i)?'hl':''});
+$('#flow').innerHTML='<div class="st"><small>Phénomène</small><b>'+p[0]+'</b></div><span class="ar">→</span><div class="st"><small>En appui</small>'+p[1]+'</div><span class="ar">→</span><div class="st"><small>Actions possibles</small>'+p[2]+'</div>'}
+$('#sit').innerHTML=SIT.map(function(t,i){return '<option value="'+[0,1,2,3,4,5,6,7,8][i]+'">'+t+'</option>'}).join('');
+$('#sit').onchange=sit;
+$('#tabs').innerHTML=PH.map(function(p,i){return '<button class="btn" data-i="'+i+'">'+p[0]+'</button>'}).join('');
+[].forEach.call(document.querySelectorAll('#tabs .btn'),function(b){b.onclick=function(){ph(+b.dataset.i)}});
+init();go(0);
+</script>
+</body>
+</html>

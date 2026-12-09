@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La QF pour tous – Capsule 6 : L'indemnisation</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14243b;--mut:#5a6b82;--line:#d5dde9;--blue:#1f5fd1;--navy:#0f2a4a;--ok:#16895c;--okbg:#e2f5ec;--ko:#c93a44;--kobg:#fde8ea;--warn:#b87800;--warnbg:#fff3d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1827;--card:#16263b;--ink:#e6edf7;--mut:#9fb0c7;--line:#2a3d57;--blue:#6fa0f5;--navy:#e6edf7;--okbg:#12382b;--kobg:#431c21;--warnbg:#41330d;--ok:#5fd0a0;--ko:#ff8b93;--warn:#f2c14e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 18px 90px}
+header{padding:22px 0 8px}
+header small{color:var(--mut)}
+#track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+#bar{height:100%;width:0;background:var(--blue);transition:width .3s}
+h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;color:var(--navy);margin:.6em 0 .3em}
+h2{font:700 1.5rem/1.2 Georgia,serif;color:var(--navy);margin:.8em 0 .4em}
+h3{margin:0 0 .3em;font-size:1.05rem}
+p{margin:.5em 0}
+.lead{font-size:1.15rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.big{font:700 2.1rem/1 Georgia,serif;color:var(--blue)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+.btn,.opt{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+.btn:hover,.opt:hover:not(:disabled){border-color:var(--blue)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}
+.fb{min-height:1.5em}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 18px}
+nav div{max-width:760px;margin:0 auto;display:flex;justify-content:space-between}
+.note{border-left:4px solid var(--blue);padding:4px 14px;background:var(--card);margin:14px 0;color:var(--mut)}
+.warn{border-left-color:var(--warn);background:var(--warnbg);color:var(--ink)}
+label{display:block;font-size:.9rem;color:var(--mut);margin-bottom:2px}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.gauge{margin:14px 0}
+.gauge .t{display:flex;justify-content:space-between;font-size:.92rem}
+.gauge .b{position:relative;height:14px;background:var(--line);border-radius:7px;margin-top:4px}
+.gauge .f{height:100%;border-radius:7px;background:var(--ok);transition:width .25s}
+.gauge .f.over{background:var(--ko)}
+.gauge .m{position:absolute;top:-4px;bottom:-4px;left:66.67%;width:3px;background:var(--navy)}
+#verdict{font-weight:700;padding:12px 14px;border-radius:8px;margin-top:10px}
+#verdict.ok{background:var(--okbg);color:var(--ok)}
+#verdict.ko{background:var(--kobg);color:var(--ko)}
+figure{margin:14px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
+figcaption,.src{font-size:.85rem;color:var(--mut);margin-top:4px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{max-width:96vw;max-height:92vh;background:#fff;border-radius:8px}
+a{color:var(--blue)}
+ul.links{padding-left:20px}ul.links li{margin:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+input[type=range]{width:100%}
+#guess{font-weight:700}
+.kpi{display:flex;gap:6px;margin:8px 0}.kpi div{flex:1;padding:8px;border-radius:8px;text-align:center;font-size:.9rem;background:var(--card);border:1px solid var(--line)}.kpi b{display:block}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+#verdict.mid{background:var(--warnbg);color:var(--warn)}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--blue);margin-top:6px}
+.seq{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{padding:8px 12px;border-radius:8px;border:2px solid var(--line);font-size:.92rem;text-align:center;min-width:92px}
+.pill b{display:block;font-size:1.1rem}
+.pill.R{border-color:var(--warn);background:var(--warnbg)}
+.pill.L{border-color:var(--blue)}
+.pill.D{border-color:var(--ko);background:var(--kobg)}
+.pill.skip{opacity:.35;border-style:dashed}
+.pill.fix{border-color:var(--ok);background:var(--okbg)}
+
+.chk{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.chk label{display:flex;align-items:center;gap:6px;font-size:.92rem;color:var(--ink);margin:0}
+svg.ch{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.sus{opacity:.35}.sus.on{opacity:1;border-color:var(--ko)}
+
+.tr{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:10px 0}
+.tr i{display:block;height:16px;border-radius:3px;background:var(--line)}
+.tr i.on{background:var(--ok)}
+.tr.max i.on{background:var(--warn)}
+.amt{font:700 2rem/1.1 Georgia,serif;color:var(--blue)}
+</style>
+</head>
+<body>
+<main>
+<header><small><a href="index.html" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMwAAADoCAMAAACUwfvgAAABgFBMVEX///////7+//79/v39/f78/fz7/P74/Pn2+fzw+PHs8/jp8fnk9OHl7/fh7PbZ7tna6PXR7MzJ6cTY5vTT4/LQ4fHP4fLC5ru847W44rDM3vDH3O/F2u643MO50+u20Oqzz+qzzuiu3qWuz9qd15KKz3yCzXOoyOahxOWhw+OIx5V0yGRuylxuyVxtyVxtyFxtyFttx1tyxWJvxl5txVxsx1tsxltsxVxsxVtsxVprxVpsxFprxFtrxFpsw1trw1prw1lswltqw1lqwllpwlyXveGSuuGSuuCNt9+Fst2Ar9t7rNp5qtl3qdl3qdh3qNhhumFrqbpppMVsotZqodZqodVgnshdmNFcmNJXldBRkc9Ak5lLjc1HistFistCiMpAhso8hMk7g8g5gsgvhZ8xfcUtesUtesQnercsecQqeMMmdsIic8Ehc8Ebd58gcsEeccAcb78Ybb8WbL4Sab0PaLcNZrwMZrsIZrELZbsHY7oEYbkCX7gBX7gBXrgAXrjG6EMzAAAMBElEQVR42u2d+VMayxbH+8aEi7jEuBAFi4uWApYaHm4heZlLIpEoysUqtUQ0SB7BVBSCBipzlST9r7/ZN3o2ZRaq+vuLhJmB/kyf7nO6zxkCABYWFhYWFhYWFhYWlkE96R+dmpuPLL57txiZn5sa7X/SqyR9T2fnVzaXljcIYnOTIDaWlzZX5mef9vUgSv/z+dXlBPE2LdFbIrG8Ov+8v9dQJiPxOJFGiIjHI5M9hTMaiW+kVbURj4z2TrfMvUykNZV4OdcjnfMsspRK6yi1FHnWCyyTq4m0ASVWJ90/H88mX6UN6VVyts/tLBtE2qCIDZfTTG2k0oaV2phyM8vzNSJtQsTac/eyPF1Jpk0pufLUtf4lEk+bVDziVn8zt5w2reU5lxrZaso8TGrVlYb253w8fQ/F5/90Y3C5vml43P9HXBlsro+6sWMSxjtj9m9xCk+4sGtGk0Y75kVkEEyKDmkz6bqu+WPuhQkWKlRICjQv5v5wGczgCmHUswyygc8a35PEyqDbAv+EORYAZgW7TLCLAW8guntSvmyQkGxclk92owGvMyyP5uImWR7Nrglvzj3yBLPlO6jUXTkb9DgQySy+NssixtevF//5DtX0/cBvu/f/++29WdJv09+glr4u2Ns9k3FTLGBWtu6Jf4baupyxE2Z2yQiLEIbNJmVh3NIp1NOnaftg5tflDUc40ITIMvVaHpKu70N9FcftgonIxz9BdOxqJBZFFkLhk14bgYHtPZuGzqKsea/WpuaX1VmSSv9KGIKB8KM9jmdFalevVp+DfjnNuoSlc59g0yAMvByzA+ad1GhW6W0KGY2EZfIlIu55bxAGtkL29gzBbVX2z78QWYS92EnU/o3hnqEGzratY0bYdh3kaTYkLKuoeJQwDgPhgZ2z2cYcn+sbZHdrJCwq+2qvzcDAbTv9TEJOI2P5L9KdrpuCaVs9bqQRwGZ8VkIjZVlV2VM3EAHIZgGL5zRZbJZKSGhWBJbRVbX9Tt3YTDlDW+tv5FEzRcPv7w8aYNGLmhHe09JYQLGeSa13ZCvUWajx/69JGLhn50ozpcy9jGrsqcf3f5uFaVsadSr3ACiaRwZZ0onP0LTObN2dSSUlNM9WNDLphHkro2Tl+qZz3yyVnDLEkn6x/8tA438q/l2xd0dTyPI9W9Ri2XxjZC5rLBwrkKP27jVzfaPNkk7s/zQAcwRmbrmx/4M9/8rK6RmRBSDWpnRZNtcNDf8t8IEzt92xM/ZVxub8DJGcfKrNQs3LRoZ/+y9wwLE8eXzCvndld+aMeKeTs0291xoxv65/sC+ux7wlBirb5821bZjQkDnNtzr76cuaMWY1EGNbXvb5sgfnEO56QO7OlpXNfbLN2kZWHeKs64SOJ/ytfN+TvHi0aWmEZr4O4L3OtJwHw1V4ftS+3l6YAH/dBoF3ryUeDVoaPJut0HijN5PdhsDM0QA4gvBHGORhdcYDQg3haNbadY3J2hn9RVl1AFBR0XgLfvV5LiEsDoBATThYthbGXFXTqYE4Jg88C+PUyDkCwfZvqpOmq5L8jddqGsP1Zm+MsMBW/ogCmrjeAfm77cd9C03pwYDl2Q2DlYDvP5tZ9B/UjltnwLNH2hafcXGloRrNfTNL5eMhagqAN9kzxftZy2GMVM++OTW1hml/v/v5/bbz/RM7tp716pr3v5lejJ0PZzvfLNsBo11xvv/5HkvLIpjo7JpLu/LPKs8CvFdH+fFhpqLucLy+VueSzbbUIOIpjf3902/qS7EdAIJN1Y0/n6fzGGln3lb6/Mz+6em3f7UWlederxdk1Y5+8Xk7ewYCh0TqDIqbabB19NhXVkMFw6SzPSNVQ5vl1zYYqVFeMHSLPv4PmGk7OGYUutRNvlLL4athkEeHzwFuZePIbNahsraRBcBW62D38ggMVNC7M8NXTvkZhE40t/i2wXij9gjs3f0Foj86j1eGwS50KAJAaVfTJXo9RVjz0OsvH8KeSiNgBjGXwV2nYKJaYfEE2ILw2ktz7HUYVCvvA9M11HVRp2ACGjAZMHFDjRumU1ohEBXnrV+t6u4I6Fu4QV4XcArGK6v0a13fcLpuUEbmLdJ1csOMhZV9fcfw+qZxWT0/OdgKesHj4MkdkuXOC1wxne0ODHEa2LoKgA90aNAcoXcu6LBm/CozMDTgo9vqGY4WWyod6thkBuSRSn5kjNWI/9MHMMGEXc1xcMz0WhBs/S8wMuafjm7lz1vq1pl1DiYoM7NanVWtRRkZu4K8y0e/cA7UU2zVGt9bbW1HG3QOxoOuKq2NgW02/mwXD77zoc14Q3+J0/Q4B4OKR6ju2AKBayG9v8Ptk0+A7bYLqmg05Ee16MTj/SiENEPHghP1njma1tTXV0R6bwRk7m5Z3dWqt7wWQKClt2ZwlAUsICek4bERTmPj/MuxIfC44HR1k84U0Bn4FocpT4PQ0NB4RSdl63UWBsx0NOn31Ve0vtR0OmYBOK0q7JaqjrOA6a7BhJyHAR+7xFJ2AQva19xDfjfAsHHxg3XkChbgKXfDyDzugAG+xoNZGj7gFo2TD2Qhx4F7NPNAmBngJu08iGUHuEuFB7AUgNuUvTdLFrhP0fvNAmQUuFH++8zQDT9wp4Y+mWb5NATcKo/ZyObIA1ysoJnQphwELlfI6GqtGgY9oNiVoRJtD+gJeTJ689rNthf0jqaP1L0OeRwCPSZvKI8aPdV8yAt6Ur5Q5uDsqkF3Etm4+niQCfkAFhYWFhYWFhYWFhYWFhYWFhYWFhYWFpa6Cg4+AGheYRLCHPWnCclc59GYWoHGDgUZs751uQr9AEa9ZLDgJcM295D6c9F59ELt96YKFv9AEHvHxCd467F7wOSoOx6W3v+63zGYnCyfFzMOw5uZvJF12IwBp2DolsELysDCBTodVjcOY7aRNsBc0A8likPXSKGYa2FoAJK38RIHFmOnK3Y40EbjP2SmiIuCX25m1FmHvIUeslMJdWm9KB80/iJ1ZiUmwiDP6o5T4DuGbWVTeuu57/cLSXNmbHOH2T8FSb2cv4IaemHu6joHgz6rG6I/WHQW3NP7SpiM5DFZJYy0Z0riROKXG7L4rKfaWd0aMhk9GD9ZyVGTb4aUdRx/lmA+9BulMGWTvNEJ3U1mQKwOxTvTeZZ9MNKTNWBKLCtznuhNi1zf+zkzQ59lJ0ymdCH+hoQajNSeLmTf4Jd8GPqsrsEIY8avBlOS/SCGGozsiUZldwrnoc/qiorMr8WIoQhzs5QwBWgapmQIptT9YEa4PyVuTCphKGsnc37dMdNEBhBKmKaxMOM+YlzIoSRKC/PTkmTM8tatA1PhLperpJgA0Gd1z2vCUoyOzcRScTauEWbTJjO5hkvqZlYC4TBzM+p0OJQpSvxhjp2aM/yHoc/qUtfUpUZcR/q5kuaYiQkRQF3uHbkvaCqcJvKsbtHIHrUsMbNojItADjmnWRcDkk4YDp16GRPbKTEk/sNyXOvRZ3Ut2CzSzSErh/S3NpmJOlwiIUn56SYXaNKhYv0QkMzqnl828+Gov9Tk13W5C+pN8qIgayX/YRQEa1fIs7q+uK9b4Mkc3Vlx7oeiut85xWYdYGFhYWFhYWFhYWFhYWG5YImKrgqwVxXJD5Q/RIdu2ArpVn4BXRXgGEyxK2ZmSx2GFkw3Pw/DWAWTKTEZ/0Nhz1laEBCm92d3mrAZZl+GS0yGnzMzeVWAxrXAqlIABUxRVkWDyqHn2O175iUpbuZ3VAVoXGtZKYAcpghlSXrVgoCMtDZAkk+X9IzGtZaVAohNinHFJ5RtMJmhgj5MM8MUB9CXIqsCNK61pBRAlvnhc/YMVV2lQZUw4F42/VxnZozCsNdaVgog6xkhmQrYvBKqQZw7Eg5l2FIoQzDctZaVAsjGjPjhF6owBQRMwSBMQXkDu1wK4DRMyTKYutTMSMtgLCsFkMFU+FLADPt/rioLAszCqFxrWSmADIbJ2VM0OyQ3rSkKAgzCMFUBGtdaVgogd5p1xTSjKAgwACNWBahfa1kpgBxGLHGooAoCDMBIqgJUr7WsFEDpt5gcfbPC3zB5QYCQ+pe8pNu8g6wKUL0W2FQKgIWFhYWFhYWFhYWFhYWFhWWP/g++P0czBzu8jgAAAABJRU5ErkJggg==" alt="" width="22" height="25" style="display:inline-block;border-radius:4px;background:#fff"> Accueil</a> · La QF pour tous · Capsule 6 sur 7 · environ 7 min</small><div id="track"><div id="bar"></div></div></header>
+
+<section>
+<h1>L'indemnisation en cas de coupure longue</h1>
+<p class="lead">Quand le réseau défaille longtemps, que prévoit la réglementation, et combien ça coûte ?</p>
+<div class="card"><h3>À la fin de cette capsule, vous saurez :</h3>
+<p>• dire à partir de quand une indemnité forfaitaire est due<br>
+• calculer une indemnité (tranches de 5 h, plafond, barème)<br>
+• expliquer comment le client la perçoit<br>
+• distinguer le forfait des dégâts matériels</p></div>
+<p>Vous allez lire, calculer et vous tester. Rien n'est enregistré : cette page fonctionne hors ligne.</p>
+</section>
+
+<section hidden>
+<h2>Un dédommagement prévu par la réglementation</h2>
+<div class="card"><p>Depuis 2021, la réglementation prévoit une <b>indemnisation forfaitaire</b> en cas de coupure longue.</p>
+<p>Elle concerne toute interruption d'alimentation de plus de <span class="big">5 h</span> due à une défaillance imputable au réseau public de distribution, y compris lors d'événements exceptionnels.</p></div>
+<div class="note">Origine : délibération de la CRE du 21 janvier 2021 (annexe 7, régulation incitative de la qualité d'alimentation). Elle est reprise dans le TURPE 7 HTA-BT (délibération n° 2025-78 du 13 mars 2025), en vigueur depuis le 1er août 2025 : le mécanisme est maintenu. Enedis a versé 94,7 M€ d'indemnités en 2025, selon la CRE.</div>
+<p>Il s'agit d'un <b>forfait</b> : il compense le désagrément d'une longue coupure, pas les pertes réelles.</p>
+</section>
+
+<section hidden>
+<h2>Comment est-elle calculée ?</h2>
+<div class="grid">
+<div class="card"><h3>Par tranches</h3><p>L'indemnité se déclenche par <b>tranches de 5 heures</b> consécutives de coupure.</p></div>
+<div class="card"><h3>Avec un plafond</h3><p><b>40 tranches</b> au maximum, soit un accès à l'électricité coupé pendant 8 jours et 8 heures.</p></div>
+</div>
+<div class="card"><h3>Le barème</h3>
+<table><tr><th>Client</th><th>Indemnité par tranche</th></tr>
+<tr><td>BT, puissance souscrite ≤ 36 kVA</td><td><b>2 €</b> par kVA</td></tr>
+<tr><td>BT, puissance souscrite &gt; 36 kVA</td><td><b>3,5 €</b> par kVA</td></tr>
+<tr><td>HTA</td><td><b>3,5 €</b> par kW</td></tr></table></div>
+<div class="note"><b>Exemple :</b> un foyer en 12 kVA (puissance conseillée pour une maison de 100 m² tout électrique) perçoit 24 € par tranche de 5 h. À 40 tranches, le plafond est de 960 €.</div>
+<p class="src">Source : support « La QF pour tous », 03/2025, et sources publiques à l'écran Sources.</p>
+</section>
+
+<section hidden>
+<h2>Simulateur : combien pour ce client ?</h2>
+<p>Choisissez un cas ou saisissez vos valeurs.</p>
+<div class="row" id="presets">
+<button class="btn" data-v="bt,12,30">Foyer 12 kVA, 30 h</button>
+<button class="btn" data-v="bt,9,72">9 kVA, 72 h</button>
+<button class="btn" data-v="bt,12,240">12 kVA, 10 jours</button>
+<button class="btn" data-v="bt,48,15">Commerce 48 kVA, 15 h</button>
+<button class="btn" data-v="hta,400,12">Site HTA 400 kW, 12 h</button>
+</div>
+<div class="grid">
+<div><label for="ty">Raccordement</label><select id="ty"><option value="bt">BT (en kVA)</option><option value="hta">HTA (en kW)</option></select></div>
+<div><label for="pw">Puissance souscrite</label><input id="pw" type="number" min="0" step="any" value="12"></div>
+<div><label for="hr">Durée de la coupure (heures)</label><input id="hr" type="number" min="0" step="any" value="30"></div>
+</div>
+<div class="card"><div class="amt" id="tot"></div><p id="det"></p>
+<div class="tr" id="tr" aria-hidden="true"></div>
+<p class="src" id="trc"></p></div>
+<div id="verdict"></div>
+<div class="note">Une tranche est due quand elle est complète : 5 h donne 1 tranche, 10 h donne 2. Au-delà de 200 h, plus rien ne s'ajoute.</div>
+</section>
+
+<section hidden>
+<h2>Comment le client la perçoit-il ?</h2>
+<div class="grid">
+<div class="card"><h3>1. Enedis verse</h3><p>Le gestionnaire du réseau verse la somme directement au <b>fournisseur d'énergie</b>.</p></div>
+<div class="card"><h3>2. Le fournisseur restitue</h3><p>Il la reporte au client, par <b>déduction sur une prochaine facture</b> ou par <b>crédit</b> : les deux cas existent.</p></div>
+</div>
+<p>Le client n'a <b>rien à faire</b>. Il peut vérifier qu'une ligne d'indemnité apparaît sur sa prochaine facture, ou que son compte est crédité.</p>
+<div class="note warn"><b>Et les dégâts matériels ?</b> Le forfait ne les couvre pas : c'est un autre sujet, celui de la responsabilité. En temps normal, si un poteau tombe sur une maison par exemple, c'est Enedis qui indemnise (il est son propre assureur). En cas d'événement climatique majeur (force majeure, plus de 100 000 clients coupés), c'est l'assurance du client qui prend le relais.</div>
+<div class="card" id="q1"></div>
+</section>
+
+<section hidden>
+<h2>Testez-vous</h2>
+<div class="card" id="q2"></div>
+</section>
+
+<section hidden>
+<h2>Ce qu'il faut retenir</h2>
+<div class="card">
+<p>• Indemnité forfaitaire pour toute coupure de plus de <b>5 h</b> imputable au réseau public.</p>
+<p>• Par <b>tranche de 5 h</b>, plafonnée à <b>40 tranches</b> (8 j 8 h).</p>
+<p>• Barème : <b>2 €/kVA</b> (BT ≤ 36 kVA), <b>3,5 €/kVA</b> (BT &gt; 36 kVA), <b>3,5 €/kW</b> (HTA).</p>
+<p>• Enedis verse au fournisseur, qui la restitue au client (déduction ou crédit) : le client n'a rien à faire.</p>
+<p>• Les dégâts matériels ne relèvent pas du forfait : Enedis indemnise en temps normal ; en événement climatique majeur, l'assurance du client prend le relais.</p>
+</div>
+<p class="lead">Prochaine capsule : qui contacter, avec quel outil ?</p>
+</section>
+
+<section hidden>
+<h2>Sources et pour aller plus loin</h2>
+<ul class="links">
+<li><a href="https://selectra.info/energie/actualites/marche/coupure-prolongee-ce-qui-vous-est-du" target="_blank" rel="noopener">Selectra : coupure prolongée, ce qui vous est dû</a>. Indique que la version en vigueur depuis le 1er août 2025 est la délibération CRE n° 2025-78 du 13 mars 2025 (2 € par kVA, 3,50 € au-delà de 36 kVA, 40 tranches).</li>
+<li><a href="https://moneyvox.fr/energie/actualites/95046/coupure-de-courant-une-indemnite-sera-versee-suite-aux-intemperies-combien-toucherez-vous" target="_blank" rel="noopener">MoneyVox</a> : réponses d'Enedis et de la CRE (40 tranches, 8 jours et 8 heures).</li>
+<li><a href="https://www.faremoutiers.org/wp-content/uploads/2022/10/j-ai_subi_une_coupure.pdf" target="_blank" rel="noopener">Fiche « J'ai subi une coupure »</a> (PDF, reprenant les informations d'Enedis) : le fournisseur reporte la somme sur une de ses prochaines factures.</li>
+<li><a href="https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250313_2025-78_Post-CSE_TURPE_7_HTA-BT.pdf" target="_blank" rel="noopener">CRE : délibération n° 2025-78 du 13 mars 2025 (TURPE 7 HTA-BT)</a> (PDF).</li>
+<li><a href="https://www.cre.fr/fileadmin/Documents/Deliberations/2026/260521_2026-105_Evolution_TURPE_7_HTA-BT.pdf" target="_blank" rel="noopener">CRE : délibération n° 2026-105 du 21 mai 2026</a> (PDF). Mécanisme d'indemnisation maintenu, 94,7 M€ versés en 2025.</li>
+</ul>
+<div class="note">Barème et exemple : support « La QF pour tous », 03/2025, recoupés avec les sources ci-dessus. Je n'ai pas trouvé de texte précisant quand la somme est déduite d'une facture ou remboursée au client : à confirmer auprès d'Enedis ou de la CRE. Les textes officiels font foi : à contrôler avant diffusion.</div>
+</section>
+</main>
+<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+
+<script>
+var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,i){s.hidden=i!==cur});$('#bar').style.width=(cur/(S.length-1)*100)+'%';$('#prev').disabled=cur==0;$('#next').textContent=cur==S.length-1?'Recommencer':'Suivant →';scrollTo(0,0)}
+$('#prev').onclick=function(){go(cur-1)};
+$('#next').onclick=function(){if(cur==S.length-1){init();go(0)}else go(cur+1)};
+
+function quiz(el,qs,done){var i=0,sc=0;(function show(){var q=qs[i],many=qs.length>1;
+el.innerHTML='<p><b>'+(many?'Question '+(i+1)+'/'+qs.length+'<br>':'')+q.q+'</b></p>'+q.o.map(function(t,k){return '<button class="opt" data-k="'+k+'">'+t+'</button>'}).join('')+'<div class="fb"></div>';
+[].forEach.call(el.querySelectorAll('.opt'),function(b){b.onclick=function(){var k=+b.dataset.k,ok=k==q.a;if(ok)sc++;
+[].forEach.call(el.querySelectorAll('.opt'),function(x,j){x.disabled=true;if(j==q.a)x.classList.add('ok');else if(x==b)x.classList.add('ko')});
+el.querySelector('.fb').innerHTML='<p>'+(ok?'✅ Bien vu. ':'❌ Pas tout à fait. ')+q.e+'</p>'+(many?'<button class="btn main" id="nq">'+(i<qs.length-1?'Question suivante':'Voir mon résultat')+'</button>':'');
+if(many)$('#nq').onclick=function(){i++;if(i<qs.length)show();else done(sc)}}})})()}
+
+function eur(x){return x.toLocaleString('fr-FR',{maximumFractionDigits:2})+' €'}
+function init(){
+quiz($('#q1'),[{q:'Qui verse l\'indemnité forfaitaire au client ?',o:['Enedis, directement sur son compte','Le fournisseur, après un versement d\'Enedis (déduction ou crédit)','Le client doit en faire la demande à Enedis'],a:1,e:'Enedis verse au fournisseur, qui restitue la somme au client (déduction ou crédit). Le client n\'a rien à faire.'}],null);
+quiz($('#q2'),[
+{q:'À partir de quelle durée une coupure ouvre-t-elle droit à l\'indemnité forfaitaire ?',o:['3 minutes','1 heure','5 heures'],a:2,e:'Toute interruption de plus de 5 h due à une défaillance imputable au réseau public.'},
+{q:'Un foyer de 9 kVA subit 72 h de coupure. Quelle indemnité ?',o:['144 €','252 €','720 €'],a:1,e:'72 h donnent 14 tranches complètes de 5 h. 9 kVA × 2 € × 14 = 252 €.'},
+{q:'Quel est le plafond du dispositif ?',o:['10 tranches','24 tranches','40 tranches, soit 8 jours et 8 heures'],a:2,e:'40 tranches de 5 heures : 200 heures.'},
+{q:'Quel est le barème pour un client BT de plus de 36 kVA ?',o:['2 € par kVA','3,5 € par kVA','3,5 € par kW'],a:1,e:'3,5 € par kVA et par tranche. Le 3,5 € par kW concerne le HTA.'},
+{q:'Un client de 12 kVA : combien au plafond ?',o:['480 €','960 €','1 440 €'],a:1,e:'12 kVA × 2 € = 24 € par tranche, × 40 tranches = 960 €.'},
+{q:'En temps normal, un poteau tombe sur une maison. Qui indemnise les dégâts ?',o:['Enedis, qui est son propre assureur','L\'assurance du client','Le fournisseur d\'énergie'],a:0,e:'Hors événement exceptionnel, Enedis indemnise. En cas d\'événement climatique majeur (force majeure, plus de 100 000 clients coupés), l\'assurance du client prend le relais.'}
+],function(sc){var m=sc>=5?'Excellent, l\'indemnisation n\'a plus de secret.':sc>=3?'Bon début : relisez les écrans 2 et 3.':'À revoir : reprenez les écrans 2 à 4.';
+$('#q2').innerHTML='<p class="big">'+sc+' / 6</p><p>'+m+'</p><button class="btn" id="rq">Refaire le quiz</button>';$('#rq').onclick=init});
+ind()}
+function ind(){var P=Math.max(0,+$('#pw').value||0),t=$('#ty').value,h=Math.max(0,+$('#hr').value||0),
+rate=t=='hta'?3.5:(P<=36?2:3.5),u=t=='hta'?'kW':'kVA',tr=h<5?0:Math.floor(h/5),c=Math.min(tr,40),per=P*rate;
+$('#tot').textContent=eur(per*c);
+$('#det').textContent=c?(c+' tranche'+(c>1?'s':'')+' × '+eur(per)+' ('+P+' '+u+' × '+String(rate).replace('.',',')+' €)'):'Moins de 5 h : pas d\'indemnité forfaitaire.';
+$('#tr').className='tr'+(tr>=40?' max':'');
+var g='';for(var i=0;i<40;i++)g+='<i'+(i<c?' class="on"':'')+'></i>';$('#tr').innerHTML=g;
+$('#trc').textContent='40 tranches possibles : '+c+' atteinte'+(c>1?'s':'')+'. Maximum pour ce client : '+eur(per*40)+'.';
+var v=$('#verdict');if(!c){v.className='mid';v.textContent='Coupure trop courte : aucune tranche complète de 5 h.'}
+else if(tr>=40){v.className='mid';v.textContent='Plafond atteint : 40 tranches, soit 200 h. Au-delà, rien ne s\'ajoute.'}
+else{v.className='ok';v.textContent='Indemnité due : versée au fournisseur, qui la restitue au client.'}}
+['pw','hr','ty'].forEach(function(id){$('#'+id).oninput=ind;$('#'+id).onchange=ind});
+[].forEach.call(document.querySelectorAll('#presets .btn'),function(b){b.onclick=function(){var a=b.dataset.v.split(',');$('#ty').value=a[0];$('#pw').value=a[1];$('#hr').value=a[2];ind()}});
+init();go(0);
+</script>
+</body>
+</html>
