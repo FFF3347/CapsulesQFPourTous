@@ -4,7 +4,8 @@ Capsules de formation « La QF pour tous » — fichiers HTML autonomes, sans d�
 
 ## Utilisation
 
-Ouvrir `index.html` dans un navigateur : la page d'accueil donne accès aux 8 capsules.
+- **En ligne** : [https://fff3347.github.io/CapsulesQFPourTous/](https://fff3347.github.io/CapsulesQFPourTous/) (GitHub Pages)
+- **En local** : ouvrir `index.html` dans un navigateur : la page d'accueil donne accès aux 8 capsules.
 Garder tous les fichiers dans le même dossier pour que les liens fonctionnent.
 Aucun fichier ne nécessite Internet (seuls les liens « Sources » ouvrent des sites externes).
 
