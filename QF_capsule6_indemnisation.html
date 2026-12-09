@@ -114,14 +114,15 @@ svg.ch{width:100%;background:var(--card);border:1px solid var(--line);border-rad
 <section hidden>
 <h2>Comment est-elle calculée ?</h2>
 <div class="grid">
-<div class="card"><h3>Par tranches</h3><p>L'indemnité se déclenche par <b>tranches de 5 heures</b> consécutives de coupure.</p></div>
+<div class="card"><h3>Par tranches</h3><p>La pénalité forfaitaire se déclenche par <b>tranches de 5 heures</b> agrégées de coupure sur un même incident. Exemple : incidents HTA1 (1h–4h puis 9h–12h), HTA2 (4h–6h) et BT (6h–9h) → HTA1 totalise 6 h = 1 tranche ; HTA2 (2 h) et BT (3 h) = 0 tranche.</p></div>
 <div class="card"><h3>Avec un plafond</h3><p><b>40 tranches</b> au maximum, soit un accès à l'électricité coupé pendant 8 jours et 8 heures.</p></div>
 </div>
 <div class="card"><h3>Le barème</h3>
 <table><tr><th>Client</th><th>Indemnité par tranche</th></tr>
 <tr><td>BT, puissance souscrite ≤ 36 kVA</td><td><b>2 €</b> par kVA</td></tr>
-<tr><td>BT, puissance souscrite &gt; 36 kVA</td><td><b>3,5 €</b> par kVA</td></tr>
-<tr><td>HTA</td><td><b>3,5 €</b> par kW</td></tr></table></div>
+<tr><td>BT, puissance souscrite &gt; 36 kVA</td><td><b>3,5 €</b> par kVA de puissance souscrite pondérée</td></tr>
+<tr><td>HTA</td><td><b>3,5 €</b> par kVA de puissance souscrite pondérée</td></tr></table></div>
+<p class="note">Pour les BT ≤ 36 kVA (C5), aucun dénivelé n'est possible : puissance pondérée = puissance souscrite.</p>
 <div class="note"><b>Exemple :</b> un foyer en 12 kVA (puissance conseillée pour une maison de 100 m² tout électrique) perçoit 24 € par tranche de 5 h. À 40 tranches, le plafond est de 960 €.</div>
 <p class="src">Source : support « La QF pour tous », 03/2025, et sources publiques à l'écran Sources.</p>
 </section>
@@ -145,7 +146,7 @@ svg.ch{width:100%;background:var(--card);border:1px solid var(--line);border-rad
 <div class="tr" id="tr" aria-hidden="true"></div>
 <p class="src" id="trc"></p></div>
 <div id="verdict"></div>
-<div class="note">Une tranche est due quand elle est complète : 5 h donne 1 tranche, 10 h donne 2. Au-delà de 200 h, plus rien ne s'ajoute.</div>
+<div class="note">Les heures sont agrégées par incident : une tranche est due par 5 h complètes sur un même incident (5 h = 1 tranche, 10 h = 2). Au-delà de 200 h, plus rien ne s'ajoute.</div>
 </section>
 
 <section hidden>
@@ -155,7 +156,7 @@ svg.ch{width:100%;background:var(--card);border:1px solid var(--line);border-rad
 <div class="card"><h3>2. Le fournisseur restitue</h3><p>Il la reporte au client, par <b>déduction sur une prochaine facture</b> ou par <b>crédit</b> : les deux cas existent.</p></div>
 </div>
 <p>Le client n'a <b>rien à faire</b>. Il peut vérifier qu'une ligne d'indemnité apparaît sur sa prochaine facture, ou que son compte est crédité.</p>
-<div class="note warn"><b>Et les dégâts matériels ?</b> Le forfait ne les couvre pas : c'est un autre sujet, celui de la responsabilité. En temps normal, si un poteau tombe sur une maison par exemple, c'est Enedis qui indemnise (il est son propre assureur). En cas d'événement climatique majeur (force majeure, plus de 100 000 clients coupés), c'est l'assurance du client qui prend le relais. Pr\u00e9cision : on indemnise les d\u00e9g\u00e2ts mat\u00e9riels <b>directs</b> caus\u00e9s par les ouvrages du r\u00e9seau ; les dommages <b>induits</b> par la perte d'alimentation (pertes d'exploitation) rel\u00e8vent de l'assurance \u00ab risque \u00e9lectrique \u00bb du client.</div>
+<div class="note warn"><b>Et les dégâts matériels ?</b> Le forfait ne les couvre pas : c'est un autre sujet, celui de la responsabilité. En temps normal, si un poteau tombe sur une maison par exemple, c'est Enedis qui indemnise (il est son propre assureur). En cas d'événement climatique majeur (force majeure, plus de 100 000 clients coupés), c'est l'assurance du client qui prend le relais. Précision : on indemnise les dégâts matériels <b>directs</b> causés par les ouvrages du réseau ; les dommages <b>induits</b> par la perte d'alimentation (pertes d'exploitation) relèvent de l'assurance « risque électrique » du client.</div>
 <div class="card" id="q1"></div>
 </section>
 
@@ -210,14 +211,14 @@ quiz($('#q2'),[
 {q:'À partir de quelle durée une coupure ouvre-t-elle droit à l\'indemnité forfaitaire ?',o:['3 minutes','1 heure','5 heures'],a:2,e:'Toute interruption de plus de 5 h due à une défaillance imputable au réseau public.'},
 {q:'Un foyer de 9 kVA subit 72 h de coupure. Quelle indemnité ?',o:['144 €','252 €','720 €'],a:1,e:'72 h donnent 14 tranches complètes de 5 h. 9 kVA × 2 € × 14 = 252 €.'},
 {q:'Quel est le plafond du dispositif ?',o:['10 tranches','24 tranches','40 tranches, soit 8 jours et 8 heures'],a:2,e:'40 tranches de 5 heures : 200 heures.'},
-{q:'Quel est le barème pour un client BT de plus de 36 kVA ?',o:['2 € par kVA','3,5 € par kVA','3,5 € par kW'],a:1,e:'3,5 € par kVA et par tranche. Le 3,5 € par kW concerne le HTA.'},
+{q:'Quel est le barème pour un client BT de plus de 36 kVA ?',o:['2 € par kVA','3,5 € par kVA','3,5 € par kW'],a:1,e:'3,5 € par kVA de puissance souscrite pondérée et par tranche (HTA : idem en kVA pondérées ; ≤ 36 kVA : pondérée = souscrite).'},
 {q:'Un client de 12 kVA : combien au plafond ?',o:['480 €','960 €','1 440 €'],a:1,e:'12 kVA × 2 € = 24 € par tranche, × 40 tranches = 960 €.'},
 {q:'En temps normal, un poteau tombe sur une maison. Qui indemnise les dégâts ?',o:['Enedis, qui est son propre assureur','L\'assurance du client','Le fournisseur d\'énergie'],a:0,e:'Hors événement exceptionnel, Enedis indemnise. En cas d\'événement climatique majeur (force majeure, plus de 100 000 clients coupés), l\'assurance du client prend le relais.'}
 ],function(sc){var m=sc>=5?'Excellent, l\'indemnisation n\'a plus de secret.':sc>=3?'Bon début : relisez les écrans 2 et 3.':'À revoir : reprenez les écrans 2 à 4.';
 $('#q2').innerHTML='<p class="big">'+sc+' / 6</p><p>'+m+'</p><button class="btn" id="rq">Refaire le quiz</button>';$('#rq').onclick=init});
 ind()}
 function ind(){var P=Math.max(0,+$('#pw').value||0),t=$('#ty').value,h=Math.max(0,+$('#hr').value||0),
-rate=t=='hta'?3.5:(P<=36?2:3.5),u=t=='hta'?'kW':'kVA',tr=h<5?0:Math.floor(h/5),c=Math.min(tr,40),per=P*rate;
+rate=t=='hta'?3.5:(P<=36?2:3.5),u='kVA',tr=h<5?0:Math.floor(h/5),c=Math.min(tr,40),per=P*rate;
 $('#tot').textContent=eur(per*c);
 $('#det').textContent=c?(c+' tranche'+(c>1?'s':'')+' × '+eur(per)+' ('+P+' '+u+' × '+String(rate).replace('.',',')+' €)'):'Moins de 5 h : pas d\'indemnité forfaitaire.';
 $('#tr').className='tr'+(tr>=40?' max':'');
