@@ -189,7 +189,7 @@ quiz($('#q2'),[{q:'Une coupure de 2 minutes 30 est :',o:['Très brève (CTB)','B
 quiz($('#q3'),[
 {q:'Une coupure de 30 secondes est :',o:['Très brève (CTB)','Brève (CB)','Longue (CL)'],a:1,e:'De 1 s à 3 min : coupure brève.'},
 {q:'Une coupure de 20 minutes est :',o:['Très brève (CTB)','Brève (CB)','Longue (CL)'],a:2,e:'Plus de 3 minutes : coupure longue.'},
-{q:'Une coupure de 400 ms est généralement :',o:['Une coupure brève','Une coupure très brève (CTB) : qualité électrique, pas les mêmes analyses qu'un creux','Une coupure longue'],a:1,e:'Sous 1 s avec Ur < 10 % Uc : CTB (continuité d'alimentation). Creux = Ur entre 1 et 90 % de Uc (qualité de l'onde).'},
+{q:'Une coupure de 400 ms est généralement :',o:['Une coupure brève','Une coupure très brève (CTB) : qualité électrique, pas les mêmes analyses qu\'un creux','Une coupure longue'],a:1,e:'Sous 1 s avec Ur < 10 % Uc : CTB (continuité d\'alimentation). Creux = Ur entre 1 et 90 % de Uc (qualité de l\'onde).'},
 {q:'Un creux de tension se caractérise par :',o:['Une tension résiduelle de 1 % à 90 % de Uc, pendant 10 ms à 3 min','Une tension nulle pendant plus de 3 min','Une tension supérieure à 110 % de Uc'],a:0,e:'Profondeur : 1 % Uc < Ur < 90 % Uc. Durée : 10 ms < t < 3 min.'},
 {q:'La dissymétrie du système triphasé décrit :',o:['Une fréquence différente de 50 Hz','Un déséquilibre entre les trois phases','Une baisse temporaire de la tension'],a:1,e:'Les trois tensions ne sont plus égales et déphasées de 120°.'},
 {q:'Une tension à 75 % de Uc maintenue pendant 10 minutes, c\'est :',o:['Un creux de tension','Une coupure brève','Une baisse durable : un sujet de tenue de tension'],a:2,e:'Au-delà de 3 minutes, ce n\'est plus un creux : on parle de tenue de tension.'}
@@ -199,7 +199,7 @@ sim()}
 function sim(){var ur=Math.max(0,+$('#ur').value||0),t=(+$('#du').value||0)*(+$('#un').value),v=$('#verdict'),c='mid',m;
 if(ur>=90){c='ok';m='Tension dans la plage normale : ni creux ni coupure.'}
 else if(t<0.01){m='Trop bref : moins de 10 ms, sous le seuil de définition du creux.'}
-else if(ur<10){if(t<1){m='Coupure très brève (CTB), moins de 1 s : interruption (continuité d'alimentation) ; un creux de tension peut toutefois la provoquer ou la masquer (arrêt local).'}else if(t<=180){c='ko';m='Coupure brève (CB) : de 1 s à 3 min.'}else{c='ko';m='Coupure longue (CL), plus de 3 min : compte dans la durée cumulée des coupures longues.'}}
+else if(ur<10){if(t<1){m='Coupure très brève (CTB), moins de 1 s : interruption (continuité d\'alimentation) ; un creux de tension peut toutefois la provoquer ou la masquer (arrêt local).'}else if(t<=180){c='ko';m='Coupure brève (CB) : de 1 s à 3 min.'}else{c='ko';m='Coupure longue (CL), plus de 3 min : compte dans la durée cumulée des coupures longues.'}}
 else if(t<=180){m='Creux de tension : tension résiduelle entre 10 % et 90 % de Uc, durée de 10 ms à 3 min.'}
 else{m='Baisse de tension durable (plus de 3 min) : ce n\'est plus un creux, cela relève de la tenue de tension.'}
 v.className=c;v.textContent=m;$('#urt').textContent=ur+' % de Uc';$('#urf').style.width=Math.min(ur,100)+'%';$('#urf').className='f'+(ur<90?' over':'')}
