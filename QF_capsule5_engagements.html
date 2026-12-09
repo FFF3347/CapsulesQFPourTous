@@ -88,7 +88,8 @@ ul.links{padding-left:20px}ul.links li{margin:8px 0}
 <tr><td><b>C3</b></td><td>Tarif Vert</td><td>&lt; 250 kW</td></tr>
 <tr><td><b>C2</b></td><td>–</td><td>≥ 250 kW</td></tr>
 <tr><td><b>C1</b></td><td>–</td><td>toutes puissances, contrat CARD</td></tr>
-</table></div>
+</table>
+<p class="note">Sites en production (injection, autoconsommation) : \u00e0 prendre en compte, vu les volumes d\u00e9sormais inject\u00e9s. Attention : les anciennes typologies C3/C4 (tarifs Jaune/Vert) ne doivent plus \u00eatre utilis\u00e9es telles quelles, car elles renvoient aux anciennes offres r\u00e9glement\u00e9es port\u00e9es par EDF (supprim\u00e9es au 1er janvier 2016) ; seul le tarif Bleu (C5, \u2264 36 kVA) subsiste.</p></div>
 <div class="note"><b>Client CARD en soutirage :</b> la recherche du défaut n'est pas décomptée.<br>
 Après une <b>coupure brève</b>, les coupures des 2 minutes qui la précèdent ne sont pas comptées.<br>
 Après une <b>coupure longue</b>, celles des 2 minutes avant et de l'heure après ne sont pas comptées.</div>
@@ -212,7 +213,7 @@ el.querySelector('.fb').innerHTML='<p>'+(ok?'✅ Bien vu. ':'❌ Pas tout à fai
 if(many)$('#nq').onclick=function(){i++;if(i<qs.length)show();else done(sc)}}})})()}
 
 function init(){
-quiz($('#q1'),[{q:'Un client en tarif Jaune, avec 120 kVA souscrits, est de type :',o:['C5','C4','C3','C2'],a:1,e:'Entre 36 et 250 kVA : C4, l\'ancien tarif Jaune.'}],null);
+quiz($('#q1'),[{q:'Un client en tarif Jaune, avec 120 kVA souscrits, est de type :',o:['C5','C4','C3','C2'],a:1,e:'Entre 36 et 250 kVA : C4 (ancien tarif Jaune, supprimé en 2016 — repère historique).'}],null);
 quiz($('#q2'),[
 {q:'Un client subit 7 coupures longues, 10 brèves et 120 min cumulées de CL dans l\'année. Est-il mal alimenté ?',o:['Oui','Non'],a:0,e:'7 coupures longues dépassent le seuil de 6 : un seul critère suffit.'},
 {q:'Un client subit 5 CL, 30 CB et 700 min cumulées de CL. Est-il mal alimenté ?',o:['Oui','Non'],a:1,e:'5 ≤ 6, 30 ≤ 35 et 700 ≤ 780 min : aucun seuil n\'est dépassé.'},
