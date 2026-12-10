@@ -31,3 +31,25 @@ Statuts : `corrigé` / `à valider` (validation humaine requise).
 - N05 : pas de bilan avancé ni d'assistant d'orientation → bilan-avance.html (64 questions, tirage aléatoire, score par famille) + diagnostic.html (11 situations, consignes sécurité prioritaires).
 - N06 : pas de référentiel centralisé ni de versionnage → src/data/qf-referentiel.json + tools/check_referentiel.py + pied de version 2.0 sur chaque capsule.
 - N07 : pas de CI ni de génération auto du ZIP → .github/workflows/tests.yml + tools/build_zip.py.
+
+## Mission V2.1 — anomalies A17 à A26 (contre-audit, note 87,2/100)
+
+Statuts : `corrigé` (test exécuté, résultat réel indiqué) / `à valider` (validation humaine requise).
+
+| ID | Anomalie | Cause racine | Correction | Fichier / fonction | Test de non-régression | Résultat réel | Statut |
+|---|---|---|---|---|---|---|---|
+| A17 | Bilan avancé : `cur` utilisé comme index écran et question | états confondus | variables distinctes `scr` / `qi` / `answered`, `#qnext` désactivé avant réponse, redémarrage propre, liens capsules (CAPFILE) | bilan-avance.html `init/start/showQ/nextQ/showRes` | parcours 10/20/64 questions (node + e2e Playwright) | 10/20/64 questions -> score N/N, blocage OK | corrigé |
+| A18 | Quiz indemnisation contredit l'audit (force majeure) | formulation obsolète | événement exceptionnel (indicateurs) ≠ force majeure juridique ; simulateur : avertissement éligibilité vs montant simulé | capsules 6, 10, 24 ; quiz 6 | revue + e2e (ouverture sans erreur) | conforme AUDIT | corrigé |
+| A19 | simD : plage max ~5 s, unité ms/s incohérente | formule log bornée | unité interne ms unique, plage 0,1 ms–6 h, saisie numérique, diagramme durée×profondeur, Ur | capsule 22 `simD` | e2e : 0,1 ms/400 ms -> CTB, 1 s/3 min -> CB, 5 h -> CL | conforme | corrigé |
+| A20 | simE : réduction appliquée à toute la journée | pas de fenêtre horaire | `P_apres(t)=max(0,P_avant(t)-P_effacement(t))` fenêtré, énergie intégrée, pic réel, mode report | capsule 17 `simE` | e2e : pic 17 h P=40 D=3 -> 100 kW / 120 kWh ; hors pic 10 h -> pic inchangé 140 kW ; effacement nul -> 0 kWh ; pas de conso négative | conforme | corrigé |
+| A21 | simC : kW comparés à des kVA | pas de cos phi | cos phi explicite, S=P/cos phi, kW et kVA séparés, taux de pilotage réglable, courbe 24 h | capsule 16 `simC` | e2e : 15 VE x 11 kW, cos phi 0,90 -> 165,0 kW = 183,3 kVA > 160 kVA -> DÉPASSEMENT | conforme | corrigé |
+| A22 | Recherche : requête mutée en boucle, synonymes en ET | mutation de `q` dans la boucle | requête normalisée une fois, synonymes en OU, mots entiers, accents, pertinence, message aucun résultat, filtres compatibles | index.html `run()` | e2e + stub node : CMA, CTB, MALTEN, TURPE, Linky, IRVE, élagage, indemnisation, harmoniques, force majeure, vide (24), sans résultat | conforme | corrigé |
+| A23 | simB : amplitudes 30 vs 20 incohérentes | deux références | amplitude unique 30, 3 courbes (fondamentale, harmoniques, résultante) | capsule 13 `simB` | e2e : THD 0 % / 10,0 % (h3=10) / 5,0 % (h3=3,h5=4) | conforme | corrigé |
+| A24 | CMA depuis une mesure ponctuelle ; simA débordements | modèle simplifié non documenté | note mesure CMA (moyennes 10 min, 95 %/semaine) ; tension amont réglable, rho documenté, mode avancé cos phi+réactance, SVG borné | capsule 12 `simA`, diagnostic.html | e2e : L=100 m, I=20 A, S=16 mm2, rho=0,0225 -> ΔU = 5,625 V exact | conforme | corrigé |
+| A25 | Référentiel non réellement injecté | duplication manuelle | `tools/build.py` : schéma JSON (ids uniques, statuts), injection idempotente `var QF_REF` dans 27 pages, `check_referentiel.py` compare bloc JSON par page, build avant ZIP | tools/build.py, tools/check_referentiel.py, tools/build_zip.py | `check_referentiel.py` : 27/27 pages synchronisées ; idempotence (2e build = md5 identique) | conforme | corrigé |
+| A26 | Code mort (SV, SIT, PH) | copier-coller du générateur | supprimés des 16 capsules 9–24 et de diagnostic.html (capsule 7 les exploite : conservés) | capsules 9–24, diagnostic.html | `node --check` 27/27 OK + e2e 42/42 | conforme | corrigé |
+
+### Bugs supplémentaires détectés par les tests e2e (hors A17–A26)
+- Élément `#bar` absent de 18 pages (16 capsules générées + bilan-avance + diagnostic) -> erreur JS au chargement (`$('#bar').style`) : élément `<div id="track"><div id="bar"></div></div>` ajouté. Test : ouverture des 27 pages sans erreur JS (file:// et HTTP).
+- `diagnostic.html` : `<select id="sit">%s</select>` (placeholder non rendu, liste vide) -> options générées depuis `DIAG` dans `init()`. Test : 11 situations, consignes sécurité prioritaires.
+- `QF_capsule8_bilan.html` : `</html>` placé avant la dernière `<section>` (section non paginée, `S.length` incohérent) -> section déplacée avant le `<script>`. Test : navigation complète, « Recommencer » atteint.

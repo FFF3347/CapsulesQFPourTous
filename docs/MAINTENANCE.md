@@ -4,19 +4,14 @@
 1. Mettre à jour la valeur dans `docs/REFERENTIEL_METIER.md` (source + date de vérification + statut).
 2. Reporter la modification dans la/les capsule(s) concernée(s).
 3. Mettre à jour le quiz associé si la question porte sur cette règle.
-4. `python3 tests/run_tests.py`.
-5. Régénérer le ZIP (voir ci-dessous). Commit explicite.
+4. `python3 tests/run_tests.py` + `python3 tools/check_referentiel.py`.
+5. Régénérer le ZIP (`python3 tools/build_zip.py`). Commit explicite.
 
-## Régénérer le ZIP
+## Régénérer le ZIP (build + contrôle)
 ```bash
-python3 - <<'EOF'
-import zipfile, glob
-files = ['index.html', 'LISEZMOI.txt', 'README.md'] + sorted(glob.glob('QF_capsule*.html'))
-with zipfile.ZipFile('dist/CapsulesQFPourTous.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-    for f in files: z.write(f, arcname=f)
-EOF
+python3 tools/build_zip.py    # lance d'abord tools/build.py (validation + injection QF_REF), puis zippe
 ```
-(À automatiser en CI GitHub Actions — phase 9 de la mission.)
+Le contrôle SHA-256 membre par membre (ZIP vs dépôt) est fait par `tests/run_tests.py` et par les tests e2e.
 
 ## Modifier une question de quiz
 Les questions sont dans `init()` à la fin de chaque capsule, format :

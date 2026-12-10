@@ -1,0 +1,30 @@
+name: e2e
+on:
+  push:
+    branches: [main, v2-fiabilisation-industrialisation]
+  pull_request:
+    branches: [main]
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependances de test (non requises pour les utilisateurs finaux)
+        run: |
+          python3 -m pip install -r tests/e2e/requirements.txt
+          python3 -m playwright install --with-deps chromium
+      - name: Build + ZIP (le ZIP est genere AVANT son controle)
+        run: python3 tools/build_zip.py
+      - name: Tests fonctionnels Playwright (file:// et HTTP local)
+        run: python3 -m pytest tests/e2e/test_e2e.py -v --tb=short
+      - name: Rapport et captures en artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: |
+            tests/e2e/artifacts/
+            dist/CapsulesQFPourTous.zip

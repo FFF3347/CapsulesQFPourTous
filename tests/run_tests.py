@@ -52,7 +52,8 @@ for f in html_files:
     hors = re.sub(r'(?s)<script>.*?</script>', '', s)
     check("accents affichés %s" % f, not re.search(r'\\u[0-9a-fA-F]{4}', hors))
 
-# 5. ZIP : intégrité + contenu
+# 5. ZIP : intégrité + contenu + empreintes SHA-256 membre par membre vs dépôt
+import hashlib
 zpath = 'dist/CapsulesQFPourTous.zip'
 check("ZIP présent", os.path.exists(zpath))
 if os.path.exists(zpath):
@@ -62,8 +63,10 @@ if os.path.exists(zpath):
         check("ZIP contient 24 capsules + portail + outils + LISEZMOI",
               sum(1 for n in names if n.startswith('QF_capsule')) == 24 and 'index.html' in names
               and 'bilan-avance.html' in names and 'diagnostic.html' in names and 'LISEZMOI.txt' in names)
-        check("ZIP à jour (taille index identique)", any(n == 'index.html' for n in names) and
-              z.getinfo('index.html').file_size == os.path.getsize('index.html'))
+        for n in names:
+            h = hashlib.sha256(z.read(n)).hexdigest()
+            h_ref = hashlib.sha256(open(n, 'rb').read()).hexdigest()
+            check("ZIP identique au dépôt (SHA-256) %s" % n, h == h_ref)
 
 # 6. portail : recherche + modes + familles
 idx = open('index.html', encoding='utf-8').read()
@@ -89,7 +92,12 @@ for f, marker in [('QF_capsule12_tenue_tension.html', 'simA'), ('QF_capsule13_ha
 
 # 10. versionnage : pied de version sur chaque capsule
 for f in sorted(glob.glob('QF_capsule*.html')):
-    check("version affichée %s" % f, 'Version 2.0' in open(f, encoding='utf-8').read())
+    check("version affichée %s" % f, bool(re.search(r'Version 2\.\d', open(f, encoding='utf-8').read())))
+
+# 10b. référentiel injecté (var QF_REF) dans chaque page
+for f in html_files:
+    s = open(f, encoding='utf-8').read()
+    check("QF_REF injecté %s" % f, '/*QF_REF_BEGIN*/var QF_REF=' in s and '/*QF_REF_END*/' in s)
 
 # 11. référentiel centralisé
 check("référentiel JSON présent et valide", os.path.exists('src/data/qf-referentiel.json'))

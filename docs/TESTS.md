@@ -1,23 +1,39 @@
 # TESTS
 
-## Exécution
+## Tests statiques (non-régression)
 ```bash
-python3 tests/run_tests.py   # depuis la racine du dépôt (nécessite node)
+python3 tests/run_tests.py                 # depuis la racine (nécessite node)
+python3 tools/check_referentiel.py         # cohérence référentiel injecté
+python3 tools/build_zip.py                 # build (injection QF_REF) puis ZIP
 ```
+Couverture : syntaxe JS (`node --check` sur chaque bloc `<script>`), 24 capsules + portail,
+liens internes, aucune dépendance externe requise (`<script src>`, `fetch(`, `import(`), aucun tracking,
+accents (pas de `\uXXXX` littéral hors `<script>`), présence de `QF_REF` dans chaque page,
+ZIP : intégrité + SHA-256 membre par membre vs dépôt, bilan 64 questions, 5 simulateurs, pieds de version.
 
-## Couverture
-- Syntaxe JavaScript de chaque fichier (`node --check` sur chaque bloc `<script>`).
-- Présence des 24 capsules + portail.
-- Liens internes relatifs (les liens externes « Sources » sont exclus du contrôle hors ligne).
-- Absence de dépendances externes requises (`<script src>`, `fetch(`, `import(`) et de tracking.
-- Absence d'échappements `\uXXXX` littéraux hors `<script>` (bug d'affichage des accents).
-- Intégrité et contenu du ZIP (24 capsules, portail, LISEZMOI) + cohérence de version avec le dépôt.
+## Tests fonctionnels réels (Playwright / Chromium) — Mission V2.1 P4
+```bash
+pip install -r tests/e2e/requirements.txt && python3 -m playwright install --with-deps chromium
+python3 tools/build_zip.py                 # le ZIP est généré AVANT son contrôle
+python3 -m pytest tests/e2e/test_e2e.py -v
+```
+42 tests : ouverture des 27 fichiers HTML sans erreur JS en `file://` ET en HTTP local ;
+navigation complète des 24 capsules (jusqu'à « Recommencer ») ; parcours quiz ; bilan avancé
+(10 questions, score + liens capsules) ; recherche (10 mots-clés/acronymes/synonymes, vide, sans
+résultat) ; les 5 simulateurs manipulés et vérifiés numériquement (simA ΔU = 5,625 V exact ;
+simB THD 0/10/5 % ; simC 165 kW à cos φ 0,90 -> 183,3 kVA > 160 kVA dépassement ; simD
+0,1 ms–5 h -> CTB/CB/CL ; simE pic 17 h -> 100 kW / 120 kWh, hors pic pic inchangé) ;
+diagnostic 11 situations + consignes sécurité prioritaires ; fonctionnement hors ligne (requêtes
+externes bloquées) ; liens internes ; responsive 320/375/768/1024/1440 px ; navigation clavier ;
+ZIP : SHA-256 par membre vs dépôt + test après extraction. Captures d'écran dans `tests/e2e/artifacts/`.
+CI : `.github/workflows/e2e.yml` (Chromium uniquement en CI ; Firefox/WebKit possibles en local).
 
-## Résultats (10/12/2026, branche v2-fiabilisation-industrialisation)
-Tous les tests passent (27 fichiers HTML + 2 outils). Couverture étendue : recherche portail, 3 modes, 6 familles,
-banque 64 questions du bilan avancé, Diagnostic QF (consignes sécurité), 5 simulateurs, pieds de version,
-cohérence référentiel (tools/check_referentiel.py), CI GitHub Actions (.github/workflows/tests.yml).
+## Résultats réels
+- **Exécuté localement (sandbox, Chromium 158 headless)** : `tests/run_tests.py` TOUS LES TESTS PASSENT ;
+  `tools/check_referentiel.py` 27/27 pages synchronisées ; **e2e Playwright 42/42 PASS** (28 s).
+- **CI GitHub Actions** : `tests.yml` (statiques + ZIP) et `e2e.yml` (Playwright + artefacts rapport/captures/ZIP).
 
 ## Limites
-- Pas de test navigateur automatisé (Playwright) dans ce dépôt autonome ; la navigation est testée par `node --check` + revue manuelle. Un test Playwright reste à mettre en place côté CI (GitHub Actions) si souhaité.
-- La validité métier des contenus n'est pas testable automatiquement : voir docs/VALIDATION_METIER.md.
+- Les dépendances de test (playwright, pytest) ne sont PAS requises pour les utilisateurs finaux (pages 100 % statiques).
+- En CI, seul Chromium est testé ; Firefox/WebKit restent possibles en local.
+- La validité métier des contenus n'est pas testable automatiquement : voir docs/VALIDATION_METIER.md (V01–V12 conservés en V2.1).

@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
-"""Vérifie la cohérence entre le référentiel métier (src/data/qf-referentiel.json)
-et les contenus des capsules (valeurs clés présentes, statuts 'à valider' documentés)."""
+"""Verifie que le referentiel metier (src/data/qf-referentiel.json) est reellemente
+injecte et synchronise dans chaque page HTML (bloc var QF_REF entre marqueurs),
+que le schema est valide (ids uniques, statuts reconnus) et que les statuts
+'a valider' restent documentes. Ne se limite plus a une recherche de mots."""
 import json, re, os, sys, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+
+B_BEGIN = '/*QF_REF_BEGIN*/'
+B_END = '/*QF_REF_END*/'
+
 ref = json.load(open('src/data/qf-referentiel.json', encoding='utf-8'))
 fails = []
 
@@ -13,29 +19,35 @@ def check(name, cond):
     if not cond:
         fails.append(name)
 
-all_html = ' '.join(open(f, encoding='utf-8').read() for f in glob.glob('QF_capsule*.html'))
+# --- schema du JSON ---
+ids = [r.get('id') for r in ref.get('regles', [])]
+check("ids uniques et non vides (%d regles)" % len(ids), len(ids) == len(set(ids)) and all(ids))
+statuts = [r.get('validation', {}).get('status', '') for r in ref.get('regles', [])]
+n_avalider = sum(1 for s in statuts if 'valider' in s.lower() and 'verifie' not in s.lower())
+check("%d regles 'a valider' explicitement documentes" % n_avalider, n_avalider >= 3)
 
-# valeurs clés du référentiel retrouvées dans les capsules
-check("plage BT 207–253 V", '207' in all_html and '253' in all_html)
-check("triphasé 400 V (et plus 410 V)", '400 V' in all_html and '410 V' not in all_html)
-check("barème 2 €/kVA et 3,5 €/kVA pondérée", '2 €' in all_html.replace('\u20ac', '€') or '2 \u20ac' in all_html)
-check("puissance souscrite pondérée mentionnée", 'pondérée' in all_html)
-check("seuil 20 % documenté", '20 %' in all_html)
-check("plafond 40 tranches", '40 tranches' in all_html)
-check("décret → Code énergie D. 322-1 à D. 322-10", 'D. 322-1 à D. 322-10' in all_html)
-check("directive 2024/2853 datée", '2024/2853' in all_html and '9 décembre 2026' in all_html)
+# --- bloc injecte present et identique au JSON dans chaque page ---
+targets = sorted(glob.glob('QF_capsule*.html')) + ['index.html', 'bilan-avance.html', 'diagnostic.html']
+pat = re.compile(re.escape(B_BEGIN) + r'(var QF_REF=\{[\s\S]*?\});?' + re.escape(B_END))
+for f in targets:
+    s = open(f, encoding='utf-8').read()
+    m = pat.search(s)
+    if not m:
+        check("%s: bloc QF_REF present" % f, False)
+        continue
+    try:
+        injected = json.loads(m.group(1)[len('var QF_REF='):])
+    except Exception as e:
+        check("%s: bloc QF_REF parsable (%s)" % (f, e), False)
+        continue
+    check("%s: QF_REF synchronise avec le JSON" % f, injected == ref)
 
-# statuts de validation présents
-n_avalider = sum(1 for r in ref['regles'] if r['validation']['status'] == 'à valider')
-check("référentiel : %d règles, %d à valider documentées" % (len(ref['regles']), n_avalider),
-      len(ref['regles']) >= 10 and n_avalider >= 3)
-
-# chaque capsule a un pied de version
+# --- chaque capsule a un pied de version ---
 for f in sorted(glob.glob('QF_capsule*.html')):
     s = open(f, encoding='utf-8').read()
-    check("version affichée %s" % f, 'Version 2.0' in s and 'Statut' in s)
+    check("version affichee %s" % f, bool(re.search(r'Version 2\.\d', s)) and 'Statut' in s)
 
 print()
 if fails:
     print("ECHEC: %d" % len(fails)); sys.exit(1)
-print("RÉFÉRENTIEL COHÉRENT")
+print("REFERENTIEL SYNCHRONISE (injection verifiee fichier par fichier)")

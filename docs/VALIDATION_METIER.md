@@ -16,3 +16,5 @@ Aucun de ces points ne doit être présenté comme validé sans confirmation éc
 | V10 | Dispositions transitoires directive (UE) 2024/2853 (transposition, produits concernés) | 1 | Référent juridique |
 | V11 | Droit de diffusion des logos/illustrations du support interne 03/2025 | toutes | Propriétaire du support |
 | V12 | Données Linky : granularités, accès client/GRD/tiers, durées de conservation | 21 | CNIL / DPO |
+
+> Mission V2.1 : les 12 points V01–V12 sont conservés sans modification ; les statuts « à valider » restent visibles dans les contenus concernés (pieds de version des capsules).
