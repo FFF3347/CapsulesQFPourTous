@@ -16,6 +16,8 @@ jobs:
         run: python3 tests/run_tests.py
       - name: Vérification cohérence référentiel
         run: python3 tools/check_referentiel.py
+      - name: Test de mutation du référentiel (copie isolée)
+        run: python3 tools/test_mutation.py
   zip:
     runs-on: ubuntu-latest
     needs: tests

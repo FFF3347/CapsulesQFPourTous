@@ -18,3 +18,4 @@ Aucun de ces points ne doit être présenté comme validé sans confirmation éc
 | V12 | Données Linky : granularités, accès client/GRD/tiers, durées de conservation | 21 | CNIL / DPO |
 
 > Mission V2.1 : les 12 points V01–V12 sont conservés sans modification ; les statuts « à valider » restent visibles dans les contenus concernés (pieds de version des capsules).
+> Mission V2.2 RC1 : ces 12 points sont détaillés en fiches de validation individuelles dans `docs/DOSSIER_VALIDATION_METIER.md` (+ version HTML imprimable `docs/dossier-validation-metier.html`, réservée aux responsables, hors ZIP). Aucune décision n'y est renseignée.

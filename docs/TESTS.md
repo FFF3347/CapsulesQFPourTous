@@ -28,9 +28,14 @@ externes bloquées) ; liens internes ; responsive 320/375/768/1024/1440 px ; nav
 ZIP : SHA-256 par membre vs dépôt + test après extraction. Captures d'écran dans `tests/e2e/artifacts/`.
 CI : `.github/workflows/e2e.yml` (Chromium uniquement en CI ; Firefox/WebKit possibles en local).
 
+## V2.2 RC1 — ajouts
+- `tools/test_mutation.py` : test de mutation du référentiel en copie isolée (simD/simA consomment `QF_REF.params` ; restore sans résidu ; dépôt réel intact par hash) — **PASS**.
+- `tests/e2e/test_e2e_v22.py` (A29/A30) : quiz des 24 capsules, bilans 10/20/64 (score exact + familles + liens), cas limites des 5 simulateurs, interactions clavier/curseur, responsive 27 pages × 5 largeurs, ZIP extrait fonctionnel, hors ligne 27 pages, axe-core 4.14.1 (vendorisé dans `tests/e2e/vendor/`) sur 6 pages : **0 violation** après correction de la hiérarchie de titres. Fixtures navigateur/HTTP centralisées dans `tests/e2e/conftest.py`.
+- axe : aucune conformité RGAA revendiquée ; rapports JSON dans `tests/e2e/artifacts/axe-*.json`. Chromium seul testé localement (Firefox/WebKit : CI/manuel).
+
 ## Résultats réels
 - **Exécuté localement (sandbox, Chromium 158 headless)** : `tests/run_tests.py` TOUS LES TESTS PASSENT ;
-  `tools/check_referentiel.py` 27/27 pages synchronisées ; **e2e Playwright 42/42 PASS** (28 s).
+  `tools/check_referentiel.py` 27/27 pages synchronisées ; **e2e Playwright 114/114 PASS** (65 s, 2 fichiers).
 - **CI GitHub Actions** : `tests.yml` (statiques + ZIP) et `e2e.yml` (Playwright + artefacts rapport/captures/ZIP).
 
 ## Limites

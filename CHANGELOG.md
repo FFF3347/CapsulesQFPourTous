@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## v2.2 RC1 — branche `v2-fiabilisation-industrialisation` (PR #1, non fusionnée)
+- **A27** : distinction explicite CMA réglementaire (1 sortie de plage/an) vs NF EN 50160 (95 % des moyennes 10 min/semaine) dans capsules 5/12, diagnostic, quiz bilan et référentiel JSON (params ajoutés).
+- **A28** : simulateurs simD/simA consomment `QF_REF.params` ; `tools/test_mutation.py` (copie isolée, restore, hash dépôt) : PASS.
+- **A29** : e2e élargi — quiz des 24 capsules, bilans 10/20/64, cas limites sim, interactions clavier, responsive 27×5, ZIP extrait, hors ligne 27 pages. **114/114 PASS**.
+- **A30** : axe-core 4.14.1 vendorisé + tests a11y : 0 violation sur 6 pages après correction hiérarchie de titres (h1→h2) ; aucune conformité RGAA revendiquée.
+- Bug responsive 320 px corrigé (règle CSS globale `overflow-wrap`).
+- LOT 2 : `docs/MATRICE_PEDAGOGIQUE.md`. LOT 3 : `docs/DOSSIER_VALIDATION_METIER.md` (12 fiches V01–V12) + `docs/dossier-validation-metier.html` (imprimable, hors ZIP). LOT 4 : kit expérimentation (`docs/kit-experimentation/` : guides participant/animateur + questionnaire avant/après, anonyme, hors ligne). LOT 5 : `docs/CHECKLIST_MEP.md` + `docs/RAPPORT_QUALIFICATION_RC1.md`.
+- CI : `tests.yml` exécute aussi le test de mutation ; `e2e.yml` inchangé (114 tests).
+
 ## v2.1 — branche `v2-fiabilisation-industrialisation` (en cours, PR #1 à valider humainement)
 - Mission V2.1 : correction des anomalies A17–A26 du contre-audit (note 87,2/100) — voir docs/AUDIT_QF.md.
 - A17 bilan avancé : machine à états corrigée (écran `scr` / question `qi` / `answered`), blocage avant réponse, scores par famille + liens directs vers les capsules.

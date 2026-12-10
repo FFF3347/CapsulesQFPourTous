@@ -36,31 +36,8 @@ CAPSULES = sorted(glob.glob('QF_capsule*.html'))
 PAGES = ['index.html', 'bilan-avance.html', 'diagnostic.html'] + CAPSULES
 
 
-@pytest.fixture(scope='session')
-def http_base():
-    class H(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    with socketserver.TCPServer(('127.0.0.1', 0), H) as srv:
-        port = srv.server_address[1]
-        t = threading.Thread(target=srv.serve_forever, daemon=True)
-        t.start()
-        yield 'http://127.0.0.1:%d' % port
-        srv.shutdown()
 
 
-@pytest.fixture(scope='session')
-def browser():
-    # PLAYWRIGHT_EXECUTABLE + PLAYWRIGHT_LD_LIBRARY_PATH permettent de fournir un
-    # binaire Chromium alternatif (environnement sans libs systeme, ex. sandbox CI).
-    exe = os.environ.get('PLAYWRIGHT_EXECUTABLE')
-    env = dict(os.environ)
-    if os.environ.get('PLAYWRIGHT_LD_LIBRARY_PATH'):
-        env['LD_LIBRARY_PATH'] = os.environ['PLAYWRIGHT_LD_LIBRARY_PATH']
-    with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=exe, env=env if exe else None)
-        yield b
-        b.close()
 
 
 def open_clean(browser, url):

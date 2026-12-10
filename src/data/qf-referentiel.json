@@ -1,11 +1,11 @@
 {
   "projet": "La QF pour tous",
-  "version": "2.1",
+  "version": "2.2",
   "dateVerification": "2026-12-10",
   "regles": [
     {
       "id": "tension_bt_plage",
-      "label": "Plage de tension BT monophasé (95 % des valeurs sur 10 min)",
+      "label": "NF EN 50160 (norme) : 95 % des valeurs moyennes 10 min sur une semaine dans la plage BT",
       "value": "230 V ±10 % (207–253 V)",
       "unit": "V",
       "scope": "BT, France métropolitaine",
@@ -18,7 +18,7 @@
       },
       "validation": {
         "status": "vérifié sur source officielle",
-        "notes": ""
+        "notes": "Critère normatif NF EN 50160 — distinct du critère réglementaire CMA (1 sortie de plage/an)"
       }
     },
     {
@@ -144,7 +144,7 @@
       },
       "validation": {
         "status": "vérifié sur source officielle",
-        "notes": ""
+        "notes": "CMA tension = 1 sortie de plage de tension dans l'année (hors circonstances exceptionnelles), valeurs moyennes 10 min au point de livraison — ne pas confondre avec le critère 95 %/semaine de la NF EN 50160"
       }
     },
     {
@@ -327,5 +327,16 @@
         "notes": "V03"
       }
     }
-  ]
+  ],
+  "params": {
+    "bt_plage_min_v": 207,
+    "bt_plage_max_v": 253,
+    "ctb_max_ms": 1000,
+    "cb_max_ms": 180000,
+    "ur_coupure_pct": 10,
+    "creux_ur_min_pct": 1,
+    "creux_ur_max_pct": 90,
+    "creux_min_ms": 10,
+    "creux_max_ms": 180000
+  }
 }
