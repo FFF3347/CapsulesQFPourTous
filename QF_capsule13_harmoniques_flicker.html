@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Harmoniques, flicker, dissymétrie</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Quatre familles de perturbations</h2>
 <p>Variation de fréquence (autour de 50 Hz), distorsion de la forme d'onde (harmoniques), dissymétrie du triphasé, variation d'amplitude (coupures, creux, flicker, surtensions).</p>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Onde sinusoïdale déformée par harmoniques"><path d="M10 35 Q 30 5, 50 35 T 90 35 T 130 35 T 170 35 T 210 35 T 250 35 T 290 35" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="M10 35 q10 -12 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="var(--ko)" stroke-width="1" opacity=".6"/></svg></p></section>
 <section hidden>
 <h2>Harmoniques et flicker</h2>
 <div class="grid"><div class="card"><h3>Harmoniques</h3><p>Sinusoïde déformée par des équipements électroniques de puissance : variateurs de vitesse, onduleurs, alimentations à découpage, LED. Taux d'harmoniques limité par la norme.</p></div><div class="card"><h3>Flicker (papillotement)</h3><p>Variations rapides de tension perçues visuellement (lampes qui clignotent). Cause fréquente : courants fluctuants (soudeuse, four à arc, démarrages).</p></div></div>
@@ -117,6 +117,23 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>La dissymétrie du triphasé</h2>
 <p>Les trois phases ne sont plus équilibrées : moteurs qui chauffent, pertes. Cause : répartition inégale des charges monophasées sur le réseau.</p>
+</section>
+<section hidden>
+<h2>Simulateur : harmoniques et THD</h2>
+<div class="card">
+<p>Amplitudes des harmoniques en % de la fondamentale (50 Hz) :</p>
+<p><label for="h3">Rang 3 (150 Hz) : <input id="h3" type="range" min="0" max="40" value="10"></label> <span id="h3v"></span>%</p>
+<p><label for="h5">Rang 5 (250 Hz) : <input id="h5" type="range" min="0" max="40" value="6"></label> <span id="h5v"></span>%</p>
+<p><label for="h7">Rang 7 (350 Hz) : <input id="h7" type="range" min="0" max="40" value="3"></label> <span id="h7v"></span>%</p>
+<p><label for="h11">Rang 11 (550 Hz) : <input id="h11" type="range" min="0" max="40" value="1"></label> <span id="h11v"></span>%</p>
+<p id="thdOut" class="big" aria-live="polite"></p>
+<svg id="wave" viewBox="0 0 300 100" style="width:100%" role="img" aria-label="Onde résultante : fondamentale + harmoniques"></svg>
+</div>
+</section>
+
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +152,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
@@ -156,5 +174,17 @@ var SV=[["COACH", "Suivi des indicateurs, expertise, rapports à l'externe, etc.
 function init(){
 quiz($('#q1'),[{q:'Des LED qui clignotent chez un client : quel suspect ?',o:['Le flicker (papillotement)','Un défaut à la terre','Une coupure longue'],a:0,e:'Le papillotement se voit sur l\'éclairage.'},{q:'Les variateurs de vitesse et onduleurs produisent surtout :',o:['Des harmoniques','Du flicker uniquement','De la dissymétrie'],a:0,e:'Électronique de puissance = distorsion de l\'onde (harmoniques).'},{q:'Un déséquilibre entre les trois phases, c\'est :',o:['Une variation de fréquence','Une dissymétrie du triphasé','Un creux de tension'],a:1,e:'La dissymétrie décrit des phases non équilibrées.'}],null);
 }
+function simB(){
+  var h={3:+$('#h3').value,5:+$('#h5').value,7:+$('#h7').value,11:+$('#h11').value};
+  $('#h3v').textContent=h[3];$('#h5v').textContent=h[5];$('#h7v').textContent=h[7];$('#h11v').textContent=h[11];
+  var thd=Math.sqrt(h[3]*h[3]+h[5]*h[5]+h[7]*h[7]+h[11]*h[11]);
+  $('#thdOut').textContent='THD ≈ '+thd.toFixed(1)+' %';
+  var d='',N=120;
+  for(var i=0;i<=N;i++){var x=i/N*300, ph=i/N*2*Math.PI, y=50-30*Math.sin(ph)-h[3]/100*20*Math.sin(3*ph)-h[5]/100*20*Math.sin(5*ph)-h[7]/100*20*Math.sin(7*ph)-h[11]/100*20*Math.sin(11*ph); d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';}
+  $('#wave').innerHTML='<path d="'+d+'" fill="none" stroke="var(--blue)" stroke-width="2"/><line x1="0" y1="50" x2="300" y2="50" stroke="var(--line)"/>';
+}
+['h3','h5','h7','h11'].forEach(function(id){$('#'+id).oninput=simB;});
+simB();
+
 init();go(0);
 </script>

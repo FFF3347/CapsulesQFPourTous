@@ -1,6 +1,6 @@
 La QF pour tous - capsules de formation (HTML autonomes)
 
-Ouvrir index.html dans un navigateur : la page d'accueil donne acces aux 8 capsules.
+Ouvrir index.html dans un navigateur : la page d'accueil donne acces aux 24 capsules, a la recherche, au bilan avance (bilan-avance.html) et au Diagnostic QF (diagnostic.html).
 Garder tous les fichiers dans le meme dossier pour que les liens fonctionnent.
 Aucun fichier n'a besoin d'internet (seuls les liens "Sources" ouvrent des sites externes).
 Rien n'est enregistré : pas de suivi de completion.

@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Tenue de tension et chutes de tension en BT</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>La plage réglementaire</h2>
 <p>En BT monophasé : 230 V ±10 %, soit 207 à 253 V (valeurs moyennées sur 10 min). Une seule sortie de plage dans l'année, hors circonstances exceptionnelles, fait du client un client mal alimenté (volet tension).</p>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Schéma : tenue de tension sur un départ BT"><rect x="10" y="20" width="40" height="30" fill="var(--blue)"/><text x="14" y="38" fill="#fff" font-size="10">Poste</text><line x1="50" y1="35" x2="250" y2="35" stroke="var(--ink)" stroke-width="2"/><circle cx="250" cy="35" r="9" fill="var(--ok)"/><text x="228" y="60" font-size="10">client 230 V</text></svg></p></section>
 <section hidden>
 <h2>Les causes des chutes de tension</h2>
 <div class="grid"><div class="card"><h3>Côté réseau</h3><p>Câble de raccordement long ou de faible section, poste de distribution éloigné ou chargé.</p></div><div class="card"><h3>Côté client</h3><p>Forte consommation ponctuelle : démarrage de moteurs, pompe à chaleur, borne de recharge.</p></div></div>
@@ -117,6 +117,24 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>La solution : le renforcement</h2>
 <p>Constat avéré (mesure sur site) : saisir le MOAD-BT, qui décide du développement du réseau BT — renforcement de câble, déplacement de poste, ajout de phases.</p>
+</section>
+<section hidden>
+<h2>Simulateur : chute de tension BT</h2>
+<div class="card">
+<p>Modèle simplifié résistif (hypothèses : régime permanent, cos φ = 1, cuivre ρ = 0,0175 Ω·mm²/m, aluminium ρ = 0,028 Ω·mm²/m). <b>Ce n'est pas un outil de dimensionnement officiel ni un diagnostic CMA.</b></p>
+<p><label for="sL">Longueur du câble (m) : <input id="sL" type="range" min="10" max="500" value="100"></label> <span id="sLv"></span></p>
+<p><label for="sS">Section (mm²) : <input id="sS" type="range" min="10" max="240" value="35"></label> <span id="sSv"></span></p>
+<p><label for="sM">Matériau : <select id="sM"><option value="0.0175">Cuivre</option><option value="0.028">Aluminium</option></select></label>
+<label for="sI">Intensité (A) : <input id="sI" type="range" min="10" max="200" value="60"></label> <span id="sIv"></span></p>
+<p><label for="sT">Mode : <select id="sT"><option value="mono">Monophasé</option><option value="tri">Triphasé</option></select></label></p>
+<p id="sOut" class="big" aria-live="polite"></p>
+<svg id="sSvg" viewBox="0 0 300 60" style="width:100%" role="img" aria-label="Schéma : poste source, câble, client"></svg>
+</div>
+</section>
+
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +153,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
@@ -156,5 +175,21 @@ var SV=[["COACH", "Suivi des indicateurs, expertise, rapports à l'externe, etc.
 function init(){
 quiz($('#q1'),[{q:'200 V relevés chez un client en monophasé 230 V :',o:['Tension correcte','Client mal alimenté (tension)','Creux de tension'],a:1,e:'La plage va de 207 à 253 V : 200 V est en dessous.'},{q:'Cause classique d\'une chute de tension en BT :',o:['Un creux de tension bref','Un câble de raccordement long ou de faible section','Un oiseau sur la ligne'],a:1,e:'L\'impédance du câble fait chuter la tension en charge.'},{q:'Chute de tension avérée : quel appui ?',o:['MOAD-BT (renforcement)','Agence végétation','Hypervision'],a:0,e:'Le MOAD-BT décide du renforcement du réseau BT.'}],null);
 }
+function simA(){
+  var L=+$('#sL').value,S=+$('#sS').value,rho=+$('#sM').value,I=+$('#sI').value,tri=$('#sT').value==='tri';
+  $('#sLv').textContent=L+' m';$('#sSv').textContent=S+' mm²';$('#sIv').textContent=I+' A';
+  var dU=(tri?Math.sqrt(3):2)*rho*L*I/S;
+  var U=tri?400:230, Ua=U-dU, pc=100*dU/U;
+  $('#sOut').textContent='ΔU = '+dU.toFixed(1)+' V ('+pc.toFixed(1)+' %) → tension aval ≈ '+Ua.toFixed(0)+' V'+(Ua<207&&!tri?' — sous la plage 207–253 V !':'');
+  var w=280, x=10+ (1-pc/100)*0; // position du client selon la chute
+  var cx=10+Math.min(1,pc/20)*w;
+  $('#sSvg').innerHTML='<rect x="5" y="20" width="40" height="20" fill="var(--blue)"/><text x="8" y="34" fill="#fff" font-size="10">Poste</text>'+
+   '<line x1="45" y1="30" x2="'+cx+'" y2="30" stroke="var(--ink)" stroke-width="2"/>'+
+   '<rect x="'+(cx+5)+'" y="20" width="40" height="20" fill="'+(Ua<207&&!tri?'var(--ko)':'var(--ok)')+'"/><text x="'+(cx+8)+'" y="34" fill="#fff" font-size="10">Client</text>'+
+   '<text x="50" y="14" font-size="10" fill="var(--mut)">ΔU='+dU.toFixed(1)+' V</text>';
+}
+['sL','sS','sI','sM','sT'].forEach(function(id){$('#'+id).oninput=simA;$('#'+id).onchange=simA;});
+simA();
+
 init();go(0);
 </script>

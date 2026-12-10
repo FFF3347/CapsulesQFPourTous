@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Qui fait quoi : GRD, fournisseur, producteur</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Trois acteurs</h2>
 <div class="grid"><div class="card"><h3>Le GRD (Enedis)</h3><p>Exploite le réseau, assure la qualité de fourniture, traite les coupures, verse les indemnités forfaitaires, gère les prestations (raccordement).</p></div><div class="card"><h3>Le fournisseur</h3><p>Gère le contrat et la facture (énergie + acheminement), propose les offres, règle les litiges commerciaux.</p></div><div class="card"><h3>Le producteur</h3><p>Produit et injecte l'énergie (obligation d'achat).</p></div></div>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="GRD, fournisseur, client, médiateur"><rect x="10" y="25" width="60" height="30" fill="var(--blue)"/><text x="16" y="43" fill="#fff" font-size="10">GRD</text><rect x="90" y="25" width="70" height="30" fill="var(--navy)"/><text x="96" y="43" fill="#fff" font-size="10">Fournisseur</text><rect x="180" y="25" width="50" height="30" fill="var(--ok)"/><text x="186" y="43" fill="#fff" font-size="10">Client</text><path d="M70 40 h20 M160 40 h20 M230 40 h20" stroke="var(--mut)" stroke-width="2"/><rect x="255" y="25" width="40" height="30" fill="var(--card)" stroke="var(--line)"/><text x="258" y="43" font-size="9">Médiateur</text></svg></p></section>
 <section hidden>
 <h2>Qui fait quoi concrètement</h2>
 <p>Coupure ou défaut réseau → GRD. Facture, changement d'offre → fournisseur. Dommages matériels → responsabilité du GRD. Litige non résolu → médiateur national de l'énergie.</p>
@@ -117,6 +117,10 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Le guichet client</h2>
 <p>En agence, vous êtes le point d'entrée : qualifier la demande et orienter vers le bon service en appui (COACH, AARC, MOAD…).</p>
+</section>
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +139,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;

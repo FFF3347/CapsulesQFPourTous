@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Véhicules électriques et recharge</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Les puissances de recharge</h2>
 <p>Borne domestique 7 kW (monophasé), borne accélérée jusqu'à 22 kW (triphasé). Une borne 22 kW tire plus qu'une maison entière : l'impact sur le départ BT est réel.</p>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Borne de recharge VE sur départ BT"><rect x="20" y="15" width="35" height="40" fill="var(--blue)"/><text x="25" y="40" fill="#fff" font-size="10">IRVE</text><path d="M55 35 h30 l15 -12 v24 z" fill="var(--ok)"/><rect x="110" y="20" width="50" height="30" fill="var(--card)" stroke="var(--line)"/><text x="115" y="38" font-size="10">VE 22 kW</text><line x1="160" y1="35" x2="290" y2="35" stroke="var(--ink)" stroke-width="2"/><text x="200" y="28" font-size="10">départ BT</text></svg></p></section>
 <section hidden>
 <h2>Le risque : dépassement de puissance</h2>
 <div class="grid"><div class="card"><h3>Surdimensionnement</h3><p>Plusieurs bornes simultanées peuvent dépasser la puissance souscrite (CMDPS) ou surcharger le départ.</p></div><div class="card"><h3>Solutions</h3><p>Pilotage de la charge (heures creuses), délestage automatique, IRVE (infrastructure de recharge de véhicules électriques) avec gestion dynamique de la puissance.</p></div></div>
@@ -117,6 +117,25 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>En relation client</h2>
 <p>Vérifier la puissance souscrite suffisante, conseiller le pilotage, signaler au MOAD-BT si contrainte réseau avérée.</p>
+</section>
+<section hidden>
+<h2>Simulateur : recharge de VE sur un départ BT</h2>
+<div class="card">
+<p>Scénario fictif (hypothèses clairement identifiées, ce n'est pas un dimensionnement officiel) :</p>
+<p><label for="vN">Nombre de VE : <input id="vN" type="range" min="1" max="20" value="6"></label> <span id="vNv"></span></p>
+<p><label for="vP">Puissance unitaire : <select id="vP"><option value="3.7">3,7 kW</option><option value="7.4">7,4 kW</option><option value="11">11 kW</option><option value="22" selected>22 kW</option></select></label></p>
+<p><label for="vS">Taux de simultanéité (%) : <input id="vS" type="range" min="10" max="100" value="60"></label> <span id="vSv"></span></p>
+<p><label for="vC">Charge existante du départ (kW) : <input id="vC" type="range" min="0" max="200" value="80"></label> <span id="vCv"></span></p>
+<p><label for="vT">Capacité retenue du transformateur (kVA) : <input id="vT" type="range" min="50" max="400" value="160"></label> <span id="vTv"></span></p>
+<p><label for="vPilot">Pilotage dynamique (délestage) : <input id="vPilot" type="checkbox" checked></label></p>
+<p id="veOut" class="big" aria-live="polite"></p>
+<svg id="veSvg" viewBox="0 0 300 80" style="width:100%" role="img" aria-label="Comparaison avant/après pilotage"></svg>
+</div>
+</section>
+
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +154,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
@@ -156,5 +176,19 @@ var SV=[["COACH", "Suivi des indicateurs, expertise, rapports à l'externe, etc.
 function init(){
 quiz($('#q1'),[{q:'Dix bornes de 22 kW sur un même départ BT : le risque principal est :',o:['Une coupure longue','Une surcharge / des dépassements de puissance','Un creux de tension bref'],a:1,e:'La puissance appelée peut dépasser les limites du départ.'},{q:'La puissance d\'une borne de recharge accélérée peut atteindre :',o:['3,7 kW','22 kW','43 kW'],a:1,e:'Jusqu\'à 22 kW en triphasé (voire 43 kW en DC).'},{q:'Pour éviter la surcharge, on peut conseiller :',o:['Rien','Le pilotage de la recharge et le délestage','De débrancher le compteur'],a:1,e:'IRVE et pilotage permettent de lisser la charge.'}],null);
 }
+function simC(){
+  var n=+$('#vN').value,p=+$('#vP').value,s=+$('#vS').value/100,c=+$('#vC').value,t=+$('#vT').value,pilot=$('#vPilot').checked;
+  $('#vNv').textContent=n;$('#vSv').textContent=s*100;$('#vCv').textContent=c+' kW';$('#vTv').textContent=t+' kVA';
+  var ve=n*p*s*(pilot?0.4:1);
+  var tot=c+ve, dep=tot>t;
+  $('#veOut').textContent='Appel VE ≈ '+ve.toFixed(1)+' kW · total ≈ '+tot.toFixed(1)+' kW / '+t+' kVA'+(dep?' — DÉPASSEMENT !':' — dans la limite');
+  var w=280, hAv=60*Math.min(1,tot/t), hVe=60*Math.min(1,ve/t);
+  $('#veSvg').innerHTML='<rect x="30" y="'+(70-hAv)+'" width="60" height="'+hAv+'" fill="'+(dep?'var(--ko)':'var(--ok)')+'"/><text x="30" y="76" font-size="10">Total</text>'+
+   '<rect x="120" y="'+(70-hVe)+'" width="60" height="'+hVe+'" fill="var(--blue)"/><text x="120" y="76" font-size="10">dont VE</text>'+
+   '<line x1="10" y1="'+(70-60)+'" x2="290" y2="'+(70-60)+'" stroke="var(--ink)" stroke-dasharray="4"/><text x="200" y="14" font-size="10">capacité '+t+' kVA</text>';
+}
+['vN','vS','vC','vT','vP','vPilot'].forEach(function(id){$('#'+id).oninput=simC;$('#'+id).onchange=simC;});
+simC();
+
 init();go(0);
 </script>

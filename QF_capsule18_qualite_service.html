@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Qualité de service</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Deux qualités différentes</h2>
 <div class="grid"><div class="card"><h3>Qualité de fourniture</h3><p>La qualité technique de l'énergie livrée : continuité (coupures) et tenue de tension.</p></div><div class="card"><h3>Qualité de service</h3><p>La qualité de la relation et des prestations : délais de raccordement, de remise en service, tenue des rendez-vous, accueil.</p></div></div>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Qualité de service : délais et rendez-vous"><rect x="15" y="15" width="70" height="40" fill="var(--card)" stroke="var(--line)"/><text x="20" y="38" font-size="10">raccordement</text><circle cx="140" cy="35" r="16" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="M140 25 v10 l7 5" stroke="var(--blue)" stroke-width="2" fill="none"/><text x="165" y="38" font-size="10">délai tenu ?</text></svg></p></section>
 <section hidden>
 <h2>Les prestations encadrées</h2>
 <p>Des délais cibles existent pour le raccordement, la remise en service après coupure, la réponse aux réclamations. Le TURPE comporte des indicateurs incités de qualité de service.</p>
@@ -117,6 +117,10 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>La réclamation</h2>
 <p>Un manquement (délai non tenu, RDV manqué) se traite comme une réclamation qualité de service, avec un suivi et une réponse au client.</p>
+</section>
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +139,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;

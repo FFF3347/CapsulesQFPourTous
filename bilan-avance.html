@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan avancé — La QF pour tous</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14243b;--mut:#5a6b82;--line:#d5dde9;--blue:#1f5fd1;--navy:#0f2a4a;--ok:#16895c;--okbg:#e2f5ec;--ko:#c93a44;--kobg:#fde8ea;--warn:#b87800;--warnbg:#fff3d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1827;--card:#16263b;--ink:#e6edf7;--mut:#9fb0c7;--line:#2a3d57;--blue:#6fa0f5;--navy:#e6edf7;--okbg:#12382b;--kobg:#431c21;--warnbg:#41330d;--ok:#5fd0a0;--ko:#ff8b93;--warn:#f2c14e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 18px 90px}
+header{padding:22px 0 8px}
+header small{color:var(--mut)}
+#track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+#bar{height:100%;width:0;background:var(--blue);transition:width .3s}
+h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;color:var(--navy);margin:.6em 0 .3em}
+h2{font:700 1.5rem/1.2 Georgia,serif;color:var(--navy);margin:.8em 0 .4em}
+h3{margin:0 0 .3em;font-size:1.05rem}
+p{margin:.5em 0}
+.lead{font-size:1.15rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.big{font:700 2.1rem/1 Georgia,serif;color:var(--blue)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+.btn,.opt{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+.btn:hover,.opt:hover:not(:disabled){border-color:var(--blue)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}
+.fb{min-height:1.5em}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 18px}
+nav div{max-width:760px;margin:0 auto;display:flex;justify-content:space-between}
+.note{border-left:4px solid var(--blue);padding:4px 14px;background:var(--card);margin:14px 0;color:var(--mut)}
+.warn{border-left-color:var(--warn);background:var(--warnbg);color:var(--ink)}
+label{display:block;font-size:.9rem;color:var(--mut);margin-bottom:2px}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.gauge{margin:14px 0}
+.gauge .t{display:flex;justify-content:space-between;font-size:.92rem}
+.gauge .b{position:relative;height:14px;background:var(--line);border-radius:7px;margin-top:4px}
+.gauge .f{height:100%;border-radius:7px;background:var(--ok);transition:width .25s}
+.gauge .f.over{background:var(--ko)}
+.gauge .m{position:absolute;top:-4px;bottom:-4px;left:66.67%;width:3px;background:var(--navy)}
+#verdict{font-weight:700;padding:12px 14px;border-radius:8px;margin-top:10px}
+#verdict.ok{background:var(--okbg);color:var(--ok)}
+#verdict.ko{background:var(--kobg);color:var(--ko)}
+figure{margin:14px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
+figcaption,.src{font-size:.85rem;color:var(--mut);margin-top:4px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{max-width:96vw;max-height:92vh;background:#fff;border-radius:8px}
+a{color:var(--blue)}
+ul.links{padding-left:20px}ul.links li{margin:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+input[type=range]{width:100%}
+#guess{font-weight:700}
+.kpi{display:flex;gap:6px;margin:8px 0}.kpi div{flex:1;padding:8px;border-radius:8px;text-align:center;font-size:.9rem;background:var(--card);border:1px solid var(--line)}.kpi b{display:block}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+#verdict.mid{background:var(--warnbg);color:var(--warn)}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--blue);margin-top:6px}
+.seq{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{padding:8px 12px;border-radius:8px;border:2px solid var(--line);font-size:.92rem;text-align:center;min-width:92px}
+.pill b{display:block;font-size:1.1rem}
+.pill.R{border-color:var(--warn);background:var(--warnbg)}
+.pill.L{border-color:var(--blue)}
+.pill.D{border-color:var(--ko);background:var(--kobg)}
+.pill.skip{opacity:.35;border-style:dashed}
+.pill.fix{border-color:var(--ok);background:var(--okbg)}
+
+.chk{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.chk label{display:flex;align-items:center;gap:6px;font-size:.92rem;color:var(--ink);margin:0}
+svg.ch{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.sus{opacity:.35}.sus.on{opacity:1;border-color:var(--ko)}
+
+.tr{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:10px 0}
+.tr i{display:block;height:16px;border-radius:3px;background:var(--line)}
+.tr i.on{background:var(--ok)}
+.tr.max i.on{background:var(--warn)}
+.amt{font:700 2rem/1.1 Georgia,serif;color:var(--blue)}
+
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:12px 0}
+.flow .st{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.flow .st small{display:block;color:var(--mut)}
+.flow .ar{align-self:center;color:var(--mut)}
+tr.hl td{background:var(--okbg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+</head>
+<main role="main">
+<section>
+<header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
+<h1>Bilan avancé</h1>
+<p class="lead">· La QF pour tous · 64 questions · rien n'est enregistré</p></header>
+<p>Banque de 64 questions couvrant les 16 capsules d'approfondissement (9 à 24). Choisissez le nombre de questions : les questions et les réponses sont tirées au hasard à chaque tentative.</p>
+<p><label for="nb">Nombre de questions :</label> <select id="nb"><option>10</option><option>20</option><option selected>64</option></select>
+<button class="btn main" id="start">Commencer</button></p>
+</section>
+<section hidden><h2>Question <span id="cn"></span></h2><div class="card" id="qz" role="group" aria-live="polite"></div></section>
+<section hidden><h2>Résultat</h2><div class="card" id="res" aria-live="polite"></div><p><button class="btn main" id="again">Recommencer</button></p></section>
+</main>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
+<script>
+
+var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,i){s.hidden=i!==cur});$('#bar').style.width=(cur/(S.length-1)*100)+'%';$('#prev').disabled=cur==0;$('#next').textContent=cur==S.length-1?'Recommencer':'Suivant →';scrollTo(0,0)}
+$('#prev').onclick=function(){go(cur-1)};
+$('#next').onclick=function(){if(cur==S.length-1){init();go(0)}else go(cur+1)};
+
+function quiz(el,qs,done){var i=0,sc=0;(function show(){var q=qs[i],many=qs.length>1;
+el.innerHTML='<p><b>'+(many?'Question '+(i+1)+'/'+qs.length+'<br>':'')+q.q+'</b></p>'+q.o.map(function(t,k){return '<button class="opt" data-k="'+k+'">'+t+'</button>'}).join('')+'<div class="fb"></div>';
+[].forEach.call(el.querySelectorAll('.opt'),function(b){b.onclick=function(){var k=+b.dataset.k,ok=k==q.a;if(ok)sc++;
+[].forEach.call(el.querySelectorAll('.opt'),function(x,j){x.disabled=true;if(j==q.a)x.classList.add('ok');else if(x==b)x.classList.add('ko')});
+el.querySelector('.fb').innerHTML='<p>'+(ok?'✅ Bien vu. ':'❌ Pas tout à fait. ')+q.e+'</p>'+(many?'<button class="btn main" id="nq">'+(i<qs.length-1?'Question suivante':'Voir mon résultat')+'</button>':'');
+if(many)$('#nq').onclick=function(){i++;if(i<qs.length)show();else done(sc)}}})})()}
+
+var SV=[["COACH", "Suivi des indicateurs, expertise, rapports à l'externe, etc. L'équipe d'Hypervision est aussi en appui sur l'expertise.", "Chaque fois qu'il y a le moindre doute sur votre pré-analyse.", "Toute la DR (40, 64, 65)"], ["ACIS", "« Conduire » le réseau HTA (équipe conduite HTA).", "Données incohérentes ou information sur une modification de schéma en cours.", "Toute la DR (40, 64, 65)"], ["IP", "Correspondant auprès des collectivités locales.", "Dès qu'une réclamation concerne une collectivité ou un syndicat d'énergie.", "Un IP par département (40, 64, 65)"], ["MOAD-HTA", "Décider du développement du réseau HTA.", "Contrainte sur le réseau HTA.", "Par département"], ["MOAD-BT", "Décider du développement du réseau BT.", "Contrainte sur le réseau BT.", "Par département"], ["Agence végétation", "Gestion de l'élagage.", "Cas avéré de déficit d'élagage : photo du client, visite terrain, etc.", "Toute la DR (40, 64, 65)"], ["Hypervision", "Protection avifaune.", "Cas avéré d'oiseaux sur les lignes ou à proximité.", "Toute la DR (40, 64, 65)"], ["AARC / IPMA", "Relation avec les clients PRO sur toute la DR (pôle marché d'affaires).", "Pour avis ou information sur une réclamation remontée par un pro, plus particulièrement un industriel, ou pour une campagne d'analyse réseau.", "Toute la DR (40, 64, 65)"], ["Bases AI", "Entretenir et développer le réseau, donner les accès, entre autres.", "Cas avéré de défaillance réseau, nécessité d'une visite terrain.", "Par département"]],SIT=["J'ai un doute sur ma pré-analyse", "Des données semblent incohérentes, ou un schéma est en cours de modification", "Une réclamation concerne une collectivité ou un syndicat d'énergie", "Contrainte sur le réseau HTA", "Contrainte sur le réseau BT (chute de tension avérée)", "Déficit d'élagage avéré", "Oiseaux avérés sur les lignes ou à proximité", "Réclamation d'un professionnel, notamment un industriel", "Défaillance réseau avérée, visite terrain nécessaire"],PH=[['Rapides','COACH / Agence végétation / Hypervision / ACIS / Bases AI','Élagage / Protections avifaune / Visite terrain'],['Coupures longues','COACH / MOAD-HTA','OMT / Structure'],['Chute de tension avérée','MOAD-BT','Renforcement']];
+
+
+var BANK=[{c:9,f:'exploit',q:'Une coupure annoncée pour travaux est :',o:['Une coupure programmée','Une coupure non programmée','Un creux'],a:0,e:'Informée à l\'avance = programmée.'},{c:9,f:'exploit',q:'Les travaux sont-ils comptés dans les seuils CMA ?',o:['Non, jamais','Oui, hors événements exceptionnels','Seulement en HTA'],a:1,e:'Travaux inclus hors événements exceptionnels.'},{c:9,f:'exploit',q:'Prévenance non respectée : le client peut :',o:['Rien','Réclamer (qualité de service)','Résilier immédiatement'],a:1,e:'Obligation de qualité de service.'},{c:9,f:'exploit',q:'Une coupure non programmée est due à :',o:['Un défaut imprévu du réseau','Des travaux prévus','Une baisse de tension'],a:0,e:'Défaillance imprévue.'},{c:10,f:'regl',q:'Plus de 100 000 clients coupés :',o:['Force majeure automatique','Événement exceptionnel pour les indicateurs','Rien de particulier'],a:1,e:'Exceptionnel pour les indicateurs ; force majeure juridique au cas par cas.'},{c:10,f:'regl',q:'Pénalité forfaitaire exclue si plus de 20 % des consommateurs finals du réseau de transport sont coupés :',o:['Vrai','Faux'],a:0,e:'Seuil TURPE 7 § 10.2 (métropole continentale).'},{c:10,f:'regl',q:'Objectif de rétablissement après incident climatique :',o:['50 % en 2 jours','90 % en 2 jours','100 % en 24 h'],a:1,e:'90 % en 2 jours.'},{c:10,f:'regl',q:'Dégâts matériels en événement exceptionnel :',o:['Toujours le GRD','Généralement l\'assurance du client','Le fournisseur'],a:1,e:'Selon garanties souscrites.'},{c:11,f:'exploit',q:'Après une coupure longue (contrat CARD), non décompté :',o:['Rien','2 min avant et 1 h après','24 h avant'],a:1,e:'Fenêtre de recherche de défaut.'},{c:11,f:'exploit',q:'Défaut permanent : qui intervient ?',o:['Personne','Le personnel d\'exploitation','Le client'],a:1,e:'Intervention terrain nécessaire.'},{c:11,f:'exploit',q:'OMT = :',o:['Outil de mesure','Équipe d\'exploitation terrain','Un contrat'],a:1,e:'Opération maintenance terrain.'},{c:11,f:'exploit',q:'La règle de décompte CARD s\'applique :',o:['À tous les indicateurs QF','Au contrat CARD uniquement','Jamais'],a:1,e:'Ne pas généraliser à tous les indicateurs.'},{c:12,f:'exploit',q:'Plage BT monophasé :',o:['207–253 V','220–240 V','210–250 V'],a:0,e:'230 V ±10 %.'},{c:12,f:'exploit',q:'200 V chez un client 230 V :',o:['Correct','Client mal alimenté (tension)','Creux bref'],a:1,e:'Sous 207 V = hors plage.'},{c:12,f:'exploit',q:'Cause classique de chute de tension BT :',o:['Câble long/faible section','Oiseau','Surtension'],a:0,e:'Impédance du câble en charge.'},{c:12,f:'exploit',q:'Chute avérée : appui :',o:['MOAD-BT (renforcement)','Agence végétation','Hypervision'],a:0,e:'MOAD-BT décide du renforcement.'},{c:13,f:'fond',q:'LED qui clignotent = plutôt :',o:['Flicker','Défaut à la terre','Coupure longue'],a:0,e:'Papillotement visible.'},{c:13,f:'fond',q:'Variateurs et onduleurs produisent :',o:['Harmoniques','Rien','Dissymétrie seule'],a:0,e:'Électronique de puissance = harmoniques.'},{c:13,f:'fond',q:'Déséquilibre des trois phases = :',o:['Dissymétrie','Creux','Variation de fréquence'],a:0,e:'Phases non équilibrées.'},{c:13,f:'fond',q:'THD = :',o:['Taux de distorsion harmonique','Tension haute','Durée'],a:0,e:'Total Harmonic Distortion.'},{c:14,f:'fond',q:'Pic bref transitoire = :',o:['Surtension transitoire','Creux','Coupure'],a:1,e:'À distinguer de la temporaire 50 Hz et de l\'impulsionnelle.'},{c:14,f:'fond',q:'Parafoudre :',o:['Coupe le courant','Évacue les surtensions vers la terre','Mesure la conso'],a:1,e:'Protection NF C 15-100.'},{c:14,f:'fond',q:'Après orage, appareil endommagé :',o:['On jette','Déclaration de responsabilité','On branche ailleurs'],a:1,e:'Démarche dommages matériels.'},{c:14,f:'fond',q:'La limite de 110 % de Uc définit seule une surtension transitoire :',o:['Vrai','Faux'],a:1,e:'Ce n\'est pas une définition unique.'},{c:15,f:'trans',q:'En cas de coupure réseau, l\'onduleur producteur :',o:['Continue','Se déconnecte (anti-îlotage)','Inverse le courant'],a:1,e:'Pas d\'injection sur réseau hors tension.'},{c:15,f:'trans',q:'L\'acheteur en obligation d\'achat :',o:['Le GRD','L\'acheteur obligé','La mairie'],a:1,e:'Pas forcément le fournisseur du client.'},{c:15,f:'trans',q:'Raccordement producteur :',o:['Aucun contrôle','Étude spécifique','Branchement direct'],a:1,e:'Étude au cas par cas.'},{c:15,f:'trans',q:'Autoconsommation = :',o:['Injection totale','Consommation locale + revente du surplus','Stockage uniquement'],a:1,e:'Production consommée sur place.'},{c:16,f:'trans',q:'Borne accélérée jusqu\'à :',o:['7 kW','22 kW','50 kW'],a:1,e:'22 kW en triphasé (plus en DC).'},{c:16,f:'trans',q:'10 bornes 22 kW sur un départ BT : risque :',o:['Surcharge/dépassements','Rien','Creux'],a:0,e:'Puissance appelée > limites du départ.'},{c:16,f:'trans',q:'Solution anti-surcharge :',o:['Rien','Pilotage/délestage (IRVE)','Débrancher le compteur'],a:1,e:'Gestion dynamique de la puissance.'},{c:16,f:'trans',q:'IRVE = :',o:['Impôt','Infrastructure de recharge VE','Isolation'],a:1,e:'Infrastructure de Recharge de Véhicules Électriques.'},{c:17,f:'trans',q:'L\'effacement est :',o:['Une coupure subie','Une baisse volontaire rémunérée','Un creux'],a:1,e:'Volontaire et programmé.'},{c:17,f:'trans',q:'Qui pilote plusieurs sites en effacement ?',o:['L\'agrégateur','Le voisin','Personne'],a:0,e:'Mutualisation par l\'agrégateur.'},{c:17,f:'trans',q:'Effacement vs délestage :',o:['Identiques','Effacement = volontaire ; délestage = contraint','Inversés'],a:1,e:'Volontaire vs contraint.'},{c:17,f:'trans',q:'Rémunération de l\'effacement :',o:['Jamais','Souvent, selon contrat','Toujours garantie'],a:1,e:'Ne pas promettre une rémunération systématique.'},{c:18,f:'relcli',q:'Délai de raccordement non tenu = :',o:['QF','Qualité de service','Facturation'],a:1,e:'Prestations = qualité de service.'},{c:18,f:'relcli',q:'QF technique = :',o:['Délais de raccordement','Coupures et tension','RDV'],a:1,e:'Continuité + tenue de tension.'},{c:18,f:'relcli',q:'Prestations réseau (raccordement) : qui ?',o:['Le fournisseur','Le GRD','Le producteur'],a:1,e:'Le GRD.'},{c:18,f:'relcli',q:'RDV non tenu :',o:['Rien','Réclamation QS','Changement de fournisseur'],a:1,e:'Réclamation qualité de service.'},{c:19,f:'relcli',q:'Contester une facture :',o:['Le GRD','Le fournisseur','Le producteur'],a:1,e:'Contrat = fournisseur.'},{c:19,f:'relcli',q:'Coupure longue imputable au réseau :',o:['Fournisseur','GRD','Mairie'],a:1,e:'GRD + indemnité forfaitaire.'},{c:19,f:'relcli',q:'Litige non résolu :',o:['Aucun recours','Médiateur national de l\'énergie','Police'],a:1,e:'Recours amiable.'},{c:19,f:'relcli',q:'Le GRD gère :',o:['Les offres commerciales','Le réseau, la QF, les indemnités','Les taxes'],a:1,e:'Exploitation du réseau.'},{c:20,f:'regl',q:'Niveaux de qualité : aujourd\'hui :',o:['Décret 2007-1826 isolé','Code de l\'énergie D. 322-1 à D. 322-10','La facture'],a:1,e:'Intégrés au Code de l\'énergie.'},{c:20,f:'regl',q:'Objectifs et pénalités : qui ?',o:['Le médiateur','La CRE','Le fournisseur'],a:1,e:'La CRE via le TURPE.'},{c:20,f:'regl',q:'TURPE = :',o:['Taxe','Tarif d\'utilisation des réseaux','Abonnement'],a:1,e:'Rémunère le GRD (acheminement).'},{c:20,f:'regl',q:'Prescriptions techniques de qualité :',o:['L\'arrêté du 24/12/2007','Le client','Le Linky'],a:0,e:'Arrêté du 24 décembre 2007.'},{c:21,f:'relcli',q:'Linky mesure :',o:['La conso par appareil','Index + courbe de charge','Rien'],a:1,e:'Pas de détail par appareil.'},{c:21,f:'relcli',q:'Courbe à la demi-heure détecte nécessairement un creux bref :',o:['Oui','Non','Toujours'],a:1,e:'Granularité insuffisante pour un creux bref.'},{c:21,f:'relcli',q:'Données Linky :',o:['Publiques','Personnelles (RGPD)','Libres'],a:1,e:'Protection des données.'},{c:21,f:'relcli',q:'Le client consulte ses données :',o:['Jamais','Via son espace client','Chez le voisin'],a:1,e:'Accès à ses propres données.'},{c:22,f:'relcli',q:'400 ms à Ur < 10 % Uc :',o:['Creux','CTB','CL'],a:1,e:'Interruption < 1 s = CTB.'},{c:22,f:'relcli',q:'Creux : Ur et durée :',o:['1–90 % Uc, 10 ms–3 min','0–1 %','> 3 min'],a:0,e:'Définition du creux.'},{c:22,f:'relcli',q:'Dépassement des seuils creux sur un départ : on saisit :',o:['Agence végétation','Conduite HTA','Hypervision'],a:1,e:'Signalement conduite HTA.'},{c:22,f:'relcli',q:'Fiche réflexe : récolter :',o:['Couleur du ciel','Heure, durée, profondeur, photos','Rien'],a:1,e:'Infos horodatées.'},{c:23,f:'secu',q:'Jet d\'arrosage sur une ligne :',o:['Sans danger','Interdit et dangereux','Normal'],a:1,e:'L\'eau conduit le courant.'},{c:23,f:'secu',q:'Fil au sol :',o:['On le remet','On s\'éloigne, on appelle le dépannage','On photographie de près'],a:1,e:'Ne jamais approcher un conducteur tombé.'},{c:23,f:'secu',q:'Responsabilité de l\'élagage :',o:['Toujours le GRD','Toujours le propriétaire','Selon la configuration de l\'ouvrage'],a:2,e:'À préciser au cas par cas.'},{c:23,f:'secu',q:'Signaler une situation à risque :',o:['De préférence depuis un endroit sûr','En touchant l\'ouvrage','Sans photo'],a:0,e:'Sécurité avant tout.'},{c:24,f:'regl',q:'Poteau sur maison en temps normal :',o:['Assurance client','GRD (son propre assureur)','Fournisseur'],a:1,e:'Responsabilité du GRD recherchée.'},{c:24,f:'regl',q:'Pertes d\'exploitation après coupure :',o:['Toujours le GRD','Généralement hors GRD (assurance client), au cas par cas','Jamais indemnisables'],a:1,e:'Analyse au cas par cas.'},{c:24,f:'regl',q:'Le forfait > 5 h couvre :',o:['Les dégâts matériels','Le désagrément forfaitaire','Les deux'],a:1,e:'Forfait = désagrément, pas les pertes réelles.'},{c:24,f:'regl',q:'Délais de déclaration des dégâts :',o:['Uniques et universels','Variables selon contrats/assurances','Il n\'y en a pas'],a:1,e:'Déclarer dans les meilleurs délais.'}];
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var sel=[],cur=0,score=0,byFam={};
+function start(){
+  var n=Math.min(+document.getElementById('nb').value, BANK.length);
+  sel=shuffle(BANK).slice(0,n); cur=0; score=0; byFam={};
+  go(1); show();
+}
+function show(){
+  var q=sel[cur];
+  document.getElementById('cn').textContent=(cur+1)+'/'+sel.length;
+  var el=document.getElementById('qz');
+  var order=shuffle(q.o.map(function(t,i){return i;}));
+  var newA=order.indexOf(q.a);
+  el.innerHTML='<p><b>'+q.q+'</b> <small>(capsule '+q.c+')</small></p>'+order.map(function(oi,k){
+    return '<button class="btn opt" data-k="'+k+'" data-orig="'+oi+'">'+q.o[oi]+'</button>';
+  }).join('')+'<div class="fb" aria-live="polite"></div>';
+  [].forEach.call(el.querySelectorAll('.opt'),function(b){b.onclick=function(){
+    var ok=+b.dataset.k===newA; if(ok){score++; byFam[q.f]=(byFam[q.f]||0)+1;}
+    else {byFam[q.f]=(byFam[q.f]||0);}
+    [].forEach.call(el.querySelectorAll('.opt'),function(x,j){x.disabled=true; if(j===newA)x.classList.add('ok'); else if(x===b)x.classList.add('ko');});
+    el.querySelector('.fb').innerHTML='<p>'+(ok?'✅ Bonne réponse. ':'❌ Mauvaise réponse. ')+q.e+' — <a href="index.html">voir la capsule '+q.c+' sur le portail</a></p>';
+  };});
+}
+function result(){
+  var tot=sel.length, pct=Math.round(score/tot*100);
+  var fams={fond:'Fondamentaux',exploit:'Exploitation',regl:'Réglementation',trans:'Transition',relcli:'Relation client',secu:'Sécurité'};
+  var det=Object.keys(fams).map(function(k){
+    var qs=sel.filter(function(x){return x.f===k;}).length;
+    if(!qs)return '';
+    var ok=byFam[k]||0;
+    return '<li>'+fams[k]+' : '+ok+'/'+qs+' — <a href="index.html">revoir les capsules concernées</a></li>';
+  }).join('');
+  var msg=pct>=80?'Excellent, vous maîtrisez les approfondissements.':pct>=50?'Bon niveau : révisez les thèmes faibles ci-dessous.':'À retravailler : repartez des capsules des thèmes faibles.';
+  document.getElementById('res').innerHTML='<p class="big">'+score+' / '+tot+' ('+pct+' %)</p><p>'+msg+'</p><ul>'+det+'</ul>';
+  go(2);
+}
+function init(){
+  document.getElementById('start').onclick=start;
+  document.getElementById('again').onclick=function(){go(0);};
+  var nx=document.getElementById('next');
+  nx.onclick=function(){ if(cur===1 && sel.length){ if(document.querySelector('#qz .fb').textContent){ cur++; if(cur<sel.length) show(); else result(); } } else if(cur===0){ start(); } };
+}
+init();go(0);
+</script>

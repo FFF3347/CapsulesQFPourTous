@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Sites en production (injection, autoconsommation)</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Les sites en production</h2>
 <p>Injection totale ou partielle (autoconsommation avec revente du surplus), en BT ou en HTA. Les volumes injectés sont désormais significatifs : à prendre en compte dans la conduite du réseau.</p>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Panneau solaire injectant sur le réseau"><circle cx="60" cy="30" r="14" fill="var(--ok)"/><path d="M60 8 v8 M60 44 v8 M38 30 h8 M74 30 h8" stroke="var(--ok)" stroke-width="2"/><path d="M90 35 h120" stroke="var(--ink)" stroke-width="2"/><path d="M210 35 l20 -10 v20 z" fill="var(--blue)"/><line x1="10" y1="55" x2="290" y2="55" stroke="var(--line)"/></svg></p></section>
 <section hidden>
 <h2>Le contrat d'achat</h2>
 <p>L'énergie produite est achetée dans le cadre de l'obligation d'achat (ou d'un contrat d'achat selon la filière) par l'acheteur obligé — pas nécessairement le fournisseur du client, et jamais le GRD.</p>
@@ -117,6 +117,10 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>La règle anti-îlotage</h2>
 <p>En cas de défaut ou de coupure réseau, l'onduleur du producteur doit se déconnecter automatiquement : jamais d'injection sur un réseau hors tension (danger des intervenants). Le raccordement fait l'objet d'une étude spécifique.</p>
+</section>
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +139,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;

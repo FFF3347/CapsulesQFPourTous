@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Flexibilité et effacement</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Effacement = réduction volontaire</h2>
 <p>L'effacement n'est pas une coupure subie : le client (ou son agrégateur) s'engage à réduire sa consommation à un moment donné, de façon volontaire et rémunérée.</p>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Pic de charge aplati par effacement"><path d="M10 55 L100 55 L140 15 L180 55 L290 55" fill="none" stroke="var(--ko)" stroke-width="2"/><path d="M10 55 L100 55 L140 35 L180 55 L290 55" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="120" y="10" font-size="10" fill="var(--ko)">pic</text><text x="145" y="30" font-size="10" fill="var(--ok)">effacé</text></svg></p></section>
 <section hidden>
 <h2>Les acteurs</h2>
 <p>L'agrégateur pilote les effacements de plusieurs sites ; le GRD peut solliciter de la flexibilité pour éviter un renforcement de réseau ou gérer un pic.</p>
@@ -117,6 +117,22 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>L'intérêt pour le client</h2>
 <p>Rémunération de la flexibilité, évitement de dépassements de puissance, contribution à la sécurité du réseau : le client devient acteur de la qualité du réseau.</p>
+</section>
+<section hidden>
+<h2>Simulateur : effacement sur un pic de charge</h2>
+<div class="card">
+<p>Courbe journalière fictive avec pic à 18 h (base 60 kW, pic 140 kW de 17 h à 20 h).</p>
+<p><label for="eP">Puissance effacée (kW) : <input id="eP" type="range" min="0" max="80" value="30"></label> <span id="ePv"></span></p>
+<p><label for="eD">Durée (h) : <input id="eD" type="range" min="1" max="4" value="2"></label> <span id="eDv"></span></p>
+<p><label for="eH">Heure de début : <input id="eH" type="range" min="17" max="19" value="18"></label> <span id="eHv"></span>h</p>
+<p id="eOut" class="big" aria-live="polite"></p>
+<svg id="eSvg" viewBox="0 0 300 90" style="width:100%" role="img" aria-label="Courbes avant/après effacement"></svg>
+</div>
+</section>
+
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +151,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
@@ -156,5 +173,16 @@ var SV=[["COACH", "Suivi des indicateurs, expertise, rapports à l'externe, etc.
 function init(){
 quiz($('#q1'),[{q:'L\'effacement, c\'est :',o:['Une coupure subie','Une réduction volontaire et rémunérée de la consommation','Un creux de tension'],a:1,e:'Volontaire, programmé et rémunéré : ce n\'est pas une coupure.'},{q:'Qui pilote les effacements de plusieurs sites ?',o:['Le fournisseur seul','L\'agrégateur','Le client isolément'],a:1,e:'L\'agrégateur mutualise la flexibilité de plusieurs sites.'},{q:'Intérêt pour le client :',o:['Aucun','Rémunération et évitement d\'investissements réseau','Augmenter sa facture'],a:1,e:'La flexibilité est rémunérée et utile au réseau.'}],null);
 }
+function simE(){
+  var P=+$('#eP').value,D=+$('#eD').value,H=+$('#eH').value;
+  $('#ePv').textContent=P+' kW';$('#eDv').textContent=D+' h';$('#eHv').textContent=H+' h';
+  var pic=140, newPic=Math.max(60,pic-P), energie=P*D;
+  $('#eOut').textContent='Nouveau pic ≈ '+newPic+' kW · énergie effacée ≈ '+energie.toFixed(0)+' kWh (la rémunération éventuelle dépend du contrat — jamais systématique)';
+  function curve(off){var d='';for(var h=0;h<=24;h+=0.5){var base=(h>=17&&h<20)?140:60;var v=base-off;var x=h/24*290+5,y=85-v/160*75;d+=(h?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';}return d;}
+  $('#eSvg').innerHTML='<path d="'+curve(0)+'" fill="none" stroke="var(--ko)" stroke-width="2"/><path d="'+curve(Math.min(P,80))+'" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="150" y="12" font-size="10" fill="var(--ko)">avant</text><text x="230" y="30" font-size="10" fill="var(--ok)">après</text>';
+}
+['eP','eD','eH'].forEach(function(id){$('#'+id).oninput=simE;});
+simE();
+
 init();go(0);
 </script>

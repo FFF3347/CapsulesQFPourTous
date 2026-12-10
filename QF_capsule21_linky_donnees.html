@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Linky et données de comptage</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Ce que mesure Linky</h2>
 <p>Index de consommation (horaire ou à la demi-heure selon réglage), courbe de charge, tension, puissance apparente. Pas de détail par appareil.</p>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Courbe de charge Linky"><rect x="15" y="10" width="55" height="50" fill="var(--blue)"/><text x="22" y="38" fill="#fff" font-size="11">Linky</text><polyline points="90,50 110,45 130,20 150,25 170,48 190,50 210,40 230,44 250,50 280,50" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="95" y="12" font-size="10" fill="var(--mut)">courbe de charge (30 min)</text></svg></p></section>
 <section hidden>
 <h2>L'aide au diagnostic</h2>
 <p>La courbe de charge aide à repérer une consommation anormale ou des dépassements. Limite : une courbe à la demi-heure ne permet pas nécessairement de détecter un démarrage moteur ou un creux de tension bref — pour qualifier un événement bref, des mesures dédiées sont nécessaires.</p>
@@ -117,6 +117,10 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Confidentialité</h2>
 <p>Les données sont personnelles (RGPD) : le client peut consulter ses propres données ; l'accès de tiers est encadré (consentement, finalités limitées).</p>
+</section>
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +139,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;

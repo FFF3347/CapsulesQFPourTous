@@ -25,3 +25,9 @@ Statuts : `corrigé` / `à valider` (validation humaine requise).
 ## Nouvelles anomalies détectées (V2)
 - N01 : bug d'affichage des accents (`\uXXXX` littéraux hors `<script>`) dans les textes ajoutés — corrigé (décodage UTF-8) + test de non-régression ajouté.
 - N02 : apostrophes non échappées dans des chaînes JS insérées — corrigé + `node --check` automatisé.
+
+- N03 : portail n'annonçait que 8 capsules + pas de recherche → refonte portail (6 familles, 3 modes, recherche hors ligne avec synonymes/acronymes).
+- N04 : capsules 9–24 moins riches (pas d'illustration/interactivité) → 1 schéma SVG par capsule + 5 simulateurs (A chute de tension, B THD, C VE, D qualification événement, E effacement) + sections « Pour aller plus loin ».
+- N05 : pas de bilan avancé ni d'assistant d'orientation → bilan-avance.html (64 questions, tirage aléatoire, score par famille) + diagnostic.html (11 situations, consignes sécurité prioritaires).
+- N06 : pas de référentiel centralisé ni de versionnage → src/data/qf-referentiel.json + tools/check_referentiel.py + pied de version 2.0 sur chaque capsule.
+- N07 : pas de CI ni de génération auto du ZIP → .github/workflows/tests.yml + tools/build_zip.py.

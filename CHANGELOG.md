@@ -1,6 +1,7 @@
 # CHANGELOG
 
 ## v2.0 — branche `v2-fiabilisation-industrialisation` (en cours, PR à valider)
+- Phases 3–9 : portail refondu (6 familles, 3 modes, recherche hors ligne), bilan avancé (64 questions), Diagnostic QF, 5 simulateurs + SVG, sections Expert, pieds de version, référentiel JSON + CI GitHub Actions + génération auto du ZIP.
 - Correction des 16 anomalies du cahier des charges (voir docs/AUDIT_QF.md).
 - Fix bug d'affichage des accents (`\uXXXX` littéraux hors scripts).
 - Tests automatisés : `tests/run_tests.py` (syntaxe JS, liens, offline, tracking, accents, ZIP).

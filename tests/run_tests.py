@@ -33,6 +33,7 @@ for f in html_files:
 # 2. liens internes
 for f in html_files:
     s = open(f, encoding='utf-8').read()
+    s = re.sub(r'(?s)<script>.*?</script>', '', s)  # les liens sont dans le HTML, pas le JS
     for href in re.findall(r'href="([^"#]+\.html)"', s):
         if href.startswith(('http://', 'https://')):
             continue  # lien externe (écran Sources) : non requis hors ligne
@@ -58,10 +59,44 @@ if os.path.exists(zpath):
     with zipfile.ZipFile(zpath) as z:
         check("ZIP intègre", z.testzip() is None)
         names = z.namelist()
-        check("ZIP contient 24 capsules + portail + LISEZMOI",
-              sum(1 for n in names if n.startswith('QF_capsule')) == 24 and 'index.html' in names and 'LISEZMOI.txt' in names)
+        check("ZIP contient 24 capsules + portail + outils + LISEZMOI",
+              sum(1 for n in names if n.startswith('QF_capsule')) == 24 and 'index.html' in names
+              and 'bilan-avance.html' in names and 'diagnostic.html' in names and 'LISEZMOI.txt' in names)
         check("ZIP à jour (taille index identique)", any(n == 'index.html' for n in names) and
               z.getinfo('index.html').file_size == os.path.getsize('index.html'))
+
+# 6. portail : recherche + modes + familles
+idx = open('index.html', encoding='utf-8').read()
+check("portail : champ de recherche présent", 'id="search"' in idx)
+check("portail : 3 modes de navigation", idx.count('data-mode=') >= 4)
+check("portail : 6 familles", idx.count('class="fam"') == 6)
+check("portail : liens bilan avancé + diagnostic", 'bilan-avance.html' in idx and 'diagnostic.html' in idx)
+
+# 7. bilan avancé : banque >= 64 questions
+ba = open('bilan-avance.html', encoding='utf-8').read()
+nq = len(re.findall(r'\{c:\d+,f:', ba))
+check("bilan avancé : >= 64 questions (trouvé %d)" % nq, nq >= 64)
+
+# 8. diagnostic QF présent avec consignes sécurité
+dg = open('diagnostic.html', encoding='utf-8').read()
+check("diagnostic QF : consignes sécurité danger", 'ne jamais toucher' in dg.lower() or 'Ne jamais toucher' in dg)
+
+# 9. simulateurs présents
+for f, marker in [('QF_capsule12_tenue_tension.html', 'simA'), ('QF_capsule13_harmoniques_flicker.html', 'simB'),
+                  ('QF_capsule16_ve_recharge.html', 'simC'), ('QF_capsule22_qualifier_evenement.html', 'simD'),
+                  ('QF_capsule17_flexibilite.html', 'simE')]:
+    check("simulateur présent %s" % f, marker in open(f, encoding='utf-8').read())
+
+# 10. versionnage : pied de version sur chaque capsule
+for f in sorted(glob.glob('QF_capsule*.html')):
+    check("version affichée %s" % f, 'Version 2.0' in open(f, encoding='utf-8').read())
+
+# 11. référentiel centralisé
+check("référentiel JSON présent et valide", os.path.exists('src/data/qf-referentiel.json'))
+if os.path.exists('src/data/qf-referentiel.json'):
+    import json
+    ref = json.load(open('src/data/qf-referentiel.json', encoding='utf-8'))
+    check("référentiel : >= 10 règles", len(ref.get('regles', [])) >= 10)
 
 print()
 if fails:

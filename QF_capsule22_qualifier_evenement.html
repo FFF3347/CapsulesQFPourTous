@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Qualifier un événement chez le client</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>La fiche réflexe</h2>
 <p>Heure de début et de fin, durée, ce qui s'est passé (arrêt complet ou baisse), appareils touchés, photos horodatées, tension mesurée si possible.</p>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Qualification durée × profondeur"><rect x="10" y="10" width="130" height="50" fill="var(--card)" stroke="var(--line)"/><text x="16" y="30" font-size="10">durée (axe X)</text><text x="16" y="44" font-size="10">profondeur (axe Y)</text><circle cx="80" cy="35" r="6" fill="var(--ko)"/><text x="92" y="38" font-size="10">CTB / creux</text><circle cx="120" cy="50" r="6" fill="var(--blue)"/><text x="130" y="53" font-size="10">CB / CL</text></svg></p></section>
 <section hidden>
 <h2>Classer l'événement</h2>
 <p>Coupure : Ur < 10 % de Uc — CTB < 1 s, CB 1 s à 3 min, CL > 3 min. Creux : Ur entre 1 et 90 % de Uc, 10 ms à 3 min. La profondeur et la durée décident.</p>
@@ -117,6 +117,20 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Quand saisir la conduite HTA ?</h2>
 <p>En cas de dépassement des seuils de catégorisation en creux de tension (variation de tension anormale sur un départ), ou de donnée incohérente : signaler à la conduite HTA (ACIS). Au moindre doute sur la pré-analyse : COACH.</p>
+</section>
+<section hidden>
+<h2>Simulateur : qualifier un événement (durée × profondeur)</h2>
+<div class="card">
+<p><label for="qD">Durée (ms, logarithmique) : <input id="qD" type="range" min="0" max="100" value="30"></label> <span id="qDv"></span></p>
+<p><label for="qU">Tension résiduelle Ur (% de Uc) : <input id="qU" type="range" min="0" max="100" value="5"></label> <span id="qUv"></span>%</p>
+<p id="qOut" class="big" aria-live="polite"></p>
+<svg id="qSvg" viewBox="0 0 300 80" style="width:100%" role="img" aria-label="Onde avec creux ou coupure"></svg>
+</div>
+</section>
+
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +149,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
@@ -156,5 +171,23 @@ var SV=[["COACH", "Suivi des indicateurs, expertise, rapports à l'externe, etc.
 function init(){
 quiz($('#q1'),[{q:'400 ms avec Ur < 10 % de Uc :',o:['Un creux de tension','Une coupure très brève (CTB)','Une coupure longue'],a:1,e:'Interruption < 1 s : CTB, continuité d\'alimentation.'},{q:'Un creux de tension se situe entre :',o:['0 et 1 % de Uc','1 et 90 % de Uc, 10 ms à 3 min','90 et 110 % de Uc'],a:1,e:'Creux : Ur entre 1 et 90 % de Uc, durée 10 ms à 3 min.'},{q:'Dépassement des seuils de catégorisation en creux sur un départ : on saisit :',o:['L\'agence végétation','La conduite HTA','Hypervision'],a:1,e:'Signalement à la conduite HTA en cas de dépassement des seuils.'}],null);
 }
+function simD(){
+  var t=Math.pow(10,+$('#qD').value/100*4.7-1); // 0.1 ms .. 30000 ms
+  var ur=+$('#qU').value;
+  $('#qDv').textContent=t<1?(t*1000).toFixed(0)+' ms':t<1000?t.toFixed(0)+' ms':(t/1000).toFixed(2)+' s';
+  $('#qUv').textContent=ur;
+  var m;
+  if(ur<10){ m=t<1000?'Coupure très brève (CTB, < 1 s) — continuité d\'alimentation':(t<=180000?'Coupure brève (CB, 1 s–3 min)':'Coupure longue (CL, > 3 min)'); }
+  else if(ur<90){ m=(t>=10&&t<=180000)?'Creux de tension (10 ms–3 min, Ur 1–90 % Uc)':'Hors définition du creux (durée) — tenue de tension ou transitoire'; }
+  else { m='Pas de creux (< 90 % Uc requis) — variation de tension ordinaire'; }
+  $('#qOut').textContent=m;
+  var x0=60,x1=60+Math.min(200,Math.log10(t+1)*60), y=ur<10?70:70-ur*0.5;
+  $('#qSvg').innerHTML='<line x1="10" y1="30" x2="290" y2="30" stroke="var(--line)"/>'+
+   '<polyline points="10,30 '+(x0-5)+',30 '+x0+','+y+' '+x1+','+y+' '+(x1+5)+',30 290,30" fill="none" stroke="var(--blue)" stroke-width="2"/>'+
+   '<line x1="10" y1="70" x2="10" y2="25" stroke="var(--mut)"/><text x="2" y="22" font-size="9" fill="var(--mut)">Uc</text>';
+}
+['qD','qU'].forEach(function(id){$('#'+id).oninput=simD;});
+simD();
+
 init();go(0);
 </script>

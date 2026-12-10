@@ -96,7 +96,7 @@ tr.hl td{background:var(--okbg)}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Surtensions transitoires et foudre</h1>
@@ -109,7 +109,7 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Surtension transitoire</h2>
 <p>On distingue : la surtension transitoire (pic bref, transitoire), la surtension impulsionnelle (foudre) et la surtension temporaire à fréquence industrielle (plus soutenue, repère normatif : 110 % de Uc). Le dépassement de 110 % de Uc seul ne définit pas une surtension transitoire. Dangereux pour l'électronique.</p>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Pic de surtension et parafoudre"><line x1="10" y1="45" x2="290" y2="45" stroke="var(--line)"/><polyline points="10,45 120,45 135,12 150,45 290,45" fill="none" stroke="var(--ko)" stroke-width="2"/><rect x="230" y="20" width="50" height="25" fill="var(--ok)"/><text x="234" y="36" font-size="10">parafoudre</text></svg></p></section>
 <section hidden>
 <h2>La protection : le parafoudre</h2>
 <p>Installé au tableau électrique (obligatoire selon la NF C 15-100 et le niveau kéraunique du site), il évacue les surtensions vers la terre. À remplacer après un choc majeur.</p>
@@ -117,6 +117,10 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Après un orage</h2>
 <p>Ne jamais toucher une ligne tombée. Déclarer les dégâts matériels (dégâts directs : responsabilité du GRD si l'ouvrage est en cause). C'est un sujet de responsabilité, distinct de l'indemnisation forfaitaire des coupures.</p>
+</section>
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +139,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.0 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;

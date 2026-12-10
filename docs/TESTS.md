@@ -14,7 +14,9 @@ python3 tests/run_tests.py   # depuis la racine du dépôt (nécessite node)
 - Intégrité et contenu du ZIP (24 capsules, portail, LISEZMOI) + cohérence de version avec le dépôt.
 
 ## Résultats (10/12/2026, branche v2-fiabilisation-industrialisation)
-Tous les tests passent (25 fichiers HTML).
+Tous les tests passent (27 fichiers HTML + 2 outils). Couverture étendue : recherche portail, 3 modes, 6 familles,
+banque 64 questions du bilan avancé, Diagnostic QF (consignes sécurité), 5 simulateurs, pieds de version,
+cohérence référentiel (tools/check_referentiel.py), CI GitHub Actions (.github/workflows/tests.yml).
 
 ## Limites
 - Pas de test navigateur automatisé (Playwright) dans ce dépôt autonome ; la navigation est testée par `node --check` + revue manuelle. Un test Playwright reste à mettre en place côté CI (GitHub Actions) si souhaité.
