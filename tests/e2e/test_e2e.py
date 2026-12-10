@@ -300,3 +300,31 @@ def test_zip_sha256_et_extraction():
         assert len(glob.glob(os.path.join(tmp, 'QF_capsule*.html'))) == 24
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_logo_accueil_affiche(browser, http_base):
+    ctx, page, errs = open_clean(browser, http_base + '/index.html')
+    assert errs == []
+    w = page.eval_on_selector('.logos img', 'e => e.naturalWidth')
+    assert w > 0, 'logo non affiche (naturalWidth=%d)' % w
+    ctx.close()
+
+
+def test_quiz_bouton_voir_resultat(browser, http_base):
+    # quiz multi-questions avec done=null : le dernier bouton doit afficher le score sans erreur JS
+    ctx, page, errs = open_clean(browser, http_base + '/QF_capsule9_coupures_programmees.html')
+    for _ in range(30):
+        if page.is_visible('#q1 .opt:not([disabled])'):
+            break
+        page.click('#next')
+    assert page.is_visible('#q1 .opt:not([disabled])')
+    for _ in range(30):
+        if page.is_visible('#q1 .opt:not([disabled])'):
+            page.click('#q1 .opt:not([disabled]) >> nth=0')
+        elif page.is_visible('#nq'):
+            page.click('#nq')
+        else:
+            break
+    assert errs == [], errs
+    assert 'Score :' in page.text_content('#q1')
+    ctx.close()

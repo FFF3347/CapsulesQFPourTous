@@ -186,7 +186,7 @@ el.innerHTML='<p><b>'+(many?'Question '+(i+1)+'/'+qs.length+'<br>':'')+q.q+'</b>
 [].forEach.call(el.querySelectorAll('.opt'),function(b){b.onclick=function(){var k=+b.dataset.k,ok=k==q.a;if(ok)sc++;
 [].forEach.call(el.querySelectorAll('.opt'),function(x,j){x.disabled=true;if(j==q.a)x.classList.add('ok');else if(x==b)x.classList.add('ko')});
 el.querySelector('.fb').innerHTML='<p>'+(ok?'✅ Bien vu. ':'❌ Pas tout à fait. ')+q.e+'</p>'+(many?'<button class="btn main" id="nq">'+(i<qs.length-1?'Question suivante':'Voir mon résultat')+'</button>':'');
-if(many)$('#nq').onclick=function(){i++;if(i<qs.length)show();else done(sc)}}})})()}
+if(many)$('#nq').onclick=function(){i++;if(i<qs.length)show();else if(done)done(sc);else el.querySelector('.fb').innerHTML+='<p><b>Score : '+sc+' / '+qs.length+'</b></p>';}}})})()}
 
 function init(){
 quiz($('#q1'),[{q:'Un déséquilibre entre les trois phases est une perturbation de type :',o:['Variation de fréquence','Distorsion de la forme d\'onde','Dissymétrie du système triphasé','Variation d\'amplitude'],a:2,e:'La dissymétrie décrit des phases qui ne sont plus équilibrées.'}],null);

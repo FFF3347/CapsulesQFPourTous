@@ -53,3 +53,5 @@ Statuts : `corrigé` (test exécuté, résultat réel indiqué) / `à valider` (
 - Élément `#bar` absent de 18 pages (16 capsules générées + bilan-avance + diagnostic) -> erreur JS au chargement (`$('#bar').style`) : élément `<div id="track"><div id="bar"></div></div>` ajouté. Test : ouverture des 27 pages sans erreur JS (file:// et HTTP).
 - `diagnostic.html` : `<select id="sit">%s</select>` (placeholder non rendu, liste vide) -> options générées depuis `DIAG` dans `init()`. Test : 11 situations, consignes sécurité prioritaires.
 - `QF_capsule8_bilan.html` : `</html>` placé avant la dernière `<section>` (section non paginée, `S.length` incohérent) -> section déplacée avant le `<script>`. Test : navigation complète, « Recommencer » atteint.
+- `index.html` : logo absent (base64 invalide, 1557 cars non multiple de 4) -> remplace par le logo PNG valide de la capsule 1. Test e2e : `naturalWidth > 0`.
+- Bouton « Voir mon résultat » des quiz multi-questions : `quiz(...,null)` appelait `done(sc)` sur `null` -> TypeError. Correction : affichage « Score : N / M » par defaut. Test e2e : 44/44 (16 quiz multi-questions verifies, 0 erreur JS).
