@@ -17,7 +17,8 @@
 - `tests/run_tests.py` étendu : présence de QF_REF dans chaque page, SHA-256 membre par membre du ZIP vs dépôt.
 - Pieds de version des capsules : « Version 2.1 — 10/12/2026 ». ZIP régénéré (29 fichiers).
 - Repo toujours privé, aucune fusion dans main, aucune publication.
-- Bugs signales corrigés : bouton « Voir mon résultat » des quiz (done=null -> score affiche) et logo absent de la page d'accueil (base64 invalide remplace). Tests e2e : 44/44.
+- Bugs signales corrigés : bouton « Voir mon résultat » des quiz (done=null -> score affiche) et logo absent de la page d'accueil (base64 invalide remplace).
+- Ordre des capsules : la recherche ne réordonne plus le DOM (ordre géré en CSS via `order`) ; modes Découverte (1–8), Approfondissement (9–24) et nouveau « Parcours numéroté (1→24) » strictement croissants. Tests e2e : 45/45.
 
 ## v2.0 — branche `v2-fiabilisation-industrialisation` (en cours, PR à valider)
 - Phases 3–9 : portail refondu (6 familles, 3 modes, recherche hors ligne), bilan avancé (64 questions), Diagnostic QF, 5 simulateurs + SVG, sections Expert, pieds de version, référentiel JSON + CI GitHub Actions + génération auto du ZIP.

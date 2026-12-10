@@ -22,6 +22,8 @@ p{margin:.5em 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
 .big{font:700 2.1rem/1 Georgia,serif;color:var(--blue)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#list .fam{grid-column:1/-1;margin:14px 0 0}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--mut);font-weight:600}
@@ -136,6 +138,7 @@ footer .logos .chip img{height:42px}
 <button class="btn main on" data-mode="all" role="tab" aria-selected="true">Tout voir</button>
 <button class="btn" data-mode="dec" role="tab" aria-selected="false">Découverte (1–8)</button>
 <button class="btn" data-mode="app" role="tab" aria-selected="false">Approfondissement (9–24)</button>
+<button class="btn" data-mode="num" role="tab" aria-selected="false">Parcours numéroté (1→24)</button>
 <button class="btn" data-mode="fam" role="tab" aria-selected="false">Appui métier (par thème)</button>
 </div>
 
@@ -184,6 +187,9 @@ footer .logos .chip img{height:42px}
 var SYNO = {cma:'client mal alimenté', ctb:'coupure très brève microcoupure', cb:'coupure brève', cl:'coupure longue', maltén:'mise à la terre équipotentielle du neutre compensé', turpe:'tarif d\'utilisation des réseaux publics', linky:'compteur communicant courbe de charge', irve:'infrastructure de recharge de véhicules électriques', pei:'peim programme exceptionnel d\'investissement et de maintenance', omt:'opération maintenance terrain', card:'contrat d\'accès au réseau de distribution', ur:'tension résiduelle', uc:'tension contractuelle nominale', thd:'taux de distorsion harmonique', cmdps:'dépassement de puissance souscrite', rgpd:'protection des données personnelles', ht:'haute tension', bt:'basse tension', hta:'haute tension a', grd:'gestionnaire de réseau de distribution', qs:'qualité de service', qf:'qualité de fourniture'};
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 var cards=[].slice.call(document.querySelectorAll('.cap'));
+cards.forEach(function(c,i){c._ord=i;c._num=parseInt(c.querySelector('.num').textContent,10)||0;});
+var listEl=document.getElementById('list'),curH=null;
+[].forEach.call(listEl.children,function(k){if(k.classList.contains('fam')){curH=k;}else if(curH){k._hdr=curH;}});
 var sugg=['CMA','CTB','creux de tension','MALTEN','TURPE','Linky','indemnisation','irrigation','harmoniques','IRVE','élagage','force majeure'];
 var sg=document.getElementById('sugg');
 sugg.forEach(function(t){var b=document.createElement('button');b.className='btn';b.textContent=t;b.onclick=function(){si.value=t;run();};sg.appendChild(b);});
@@ -207,7 +213,7 @@ function run(){
   var any=false,scored=[];
   cards.forEach(function(c){
     var hay=norm(c.textContent+' '+c.dataset.k);
-    var okM=mode==='all'||c.dataset.mode===mode||mode==='fam';
+    var okM=mode==='all'||mode==='num'||c.dataset.mode===mode||mode==='fam';
     var sc=0,okQ=!words.length;
     if(words.length){
       okQ=terms.every(function(al){
@@ -220,19 +226,16 @@ function run(){
     c.hidden=!show; c._sc=show?sc:0;
     if(show){any=true;scored.push(c);}
   });
-  scored.sort(function(a,b){return b._sc-a._sc;});
-  var cont=cards[0].parentElement,groups=[],cur=null;
-  [].forEach.call(cont.children,function(k){
-    if(k.classList.contains('fam')){cur={h:k,cs:[]};groups.push(cur);}
-    else if(cur&&k.classList.contains('cap')){cur.cs.push(k);}
+  var numMode=(mode==='dec'||mode==='app'||mode==='num');
+  cards.forEach(function(c){
+    if(c.hidden)return;
+    c._rank=words.length?(-c._sc*1000+c._num):(numMode?c._num:c._ord);
+    c.style.order=c._rank;
   });
-  groups.forEach(function(g){
-    var vis=g.cs.filter(function(c){return !c.hidden;});
-    g.h.hidden=!vis.length;
-    if(vis.length){
-      cont.appendChild(g.h);
-      vis.sort(function(a,b){return b._sc-a._sc;}).forEach(function(c){cont.appendChild(c);});
-    }
+  [].forEach.call(listEl.querySelectorAll('.fam'),function(h){
+    var vis=cards.filter(function(c){return c._hdr===h&&!c.hidden;});
+    h.hidden=!vis.length||mode==='num';
+    if(vis.length)h.style.order=Math.min.apply(null,vis.map(function(c){return c._rank;}));
   });
   document.getElementById('noRes').hidden=any;
 }

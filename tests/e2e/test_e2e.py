@@ -328,3 +328,24 @@ def test_quiz_bouton_voir_resultat(browser, http_base):
     assert errs == [], errs
     assert 'Score :' in page.text_content('#q1')
     ctx.close()
+
+def test_ordre_capsules(browser, http_base):
+    ctx, page, errs = open_clean(browser, http_base + '/index.html')
+    assert errs == []
+    def visual():
+        return page.evaluate("""() => [...document.querySelectorAll('#list .cap:not([hidden])')]
+            .sort((a,b)=> (+getComputedStyle(a).order) - (+getComputedStyle(b).order))
+            .map(e=>e.querySelector('.num').textContent)""")
+    page.click('button[data-mode="dec"]')
+    assert visual() == [str(i) for i in range(1, 9)], visual()
+    page.click('button[data-mode="app"]')
+    assert visual() == [str(i) for i in range(9, 25)], visual()
+    page.click('button[data-mode="num"]')
+    assert visual() == [str(i) for i in range(1, 25)], visual()
+    page.click('button[data-mode="all"]')
+    before = page.eval_on_selector_all('#list .cap', 'els => els.map(e => e.href)')
+    page.eval_on_selector('#search', "e => { e.value='coupure'; e.dispatchEvent(new Event('input',{bubbles:true})); }")
+    page.eval_on_selector('#search', "e => { e.value=''; e.dispatchEvent(new Event('input',{bubbles:true})); }")
+    after = page.eval_on_selector_all('#list .cap', 'els => els.map(e => e.href)')
+    assert before == after, 'la recherche ne doit pas modifier l ordre du DOM'
+    ctx.close()

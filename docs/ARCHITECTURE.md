@@ -3,7 +3,7 @@
 Projet 100 % statique : HTML + CSS + JavaScript natif + SVG inline. Aucune dépendance externe requise à l'exécution, aucun serveur, aucun tracking.
 
 ## Arborescence
-- `index.html` — portail (24 capsules, 6 familles, 3 modes de navigation, recherche hors ligne).
+- `index.html` — portail (24 capsules, 6 familles, 4 modes : Tout / Découverte 1–8 / Approfondissement 9–24 / Parcours 1→24, recherche hors ligne sans réordonnancement du DOM).
 - `bilan-avance.html` — bilan avancé (banque 64 questions, tirage aléatoire, score par famille).
 - `diagnostic.html` — assistant d'orientation Diagnostic QF (11 situations).
 - `QF_capsule1_*.html` … `QF_capsule24_*.html` — capsules autonomes (une page = plusieurs `<section hidden>` paginées par JS).
