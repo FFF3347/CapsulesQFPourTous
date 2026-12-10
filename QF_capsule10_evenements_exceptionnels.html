@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La QF pour tous – Capsule 10 : Événements exceptionnels (tempêtes)</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14243b;--mut:#5a6b82;--line:#d5dde9;--blue:#1f5fd1;--navy:#0f2a4a;--ok:#16895c;--okbg:#e2f5ec;--ko:#c93a44;--kobg:#fde8ea;--warn:#b87800;--warnbg:#fff3d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1827;--card:#16263b;--ink:#e6edf7;--mut:#9fb0c7;--line:#2a3d57;--blue:#6fa0f5;--navy:#e6edf7;--okbg:#12382b;--kobg:#431c21;--warnbg:#41330d;--ok:#5fd0a0;--ko:#ff8b93;--warn:#f2c14e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 18px 90px}
+header{padding:22px 0 8px}
+header small{color:var(--mut)}
+#track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+#bar{height:100%;width:0;background:var(--blue);transition:width .3s}
+h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;color:var(--navy);margin:.6em 0 .3em}
+h2{font:700 1.5rem/1.2 Georgia,serif;color:var(--navy);margin:.8em 0 .4em}
+h3{margin:0 0 .3em;font-size:1.05rem}
+p{margin:.5em 0}
+.lead{font-size:1.15rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+.big{font:700 2.1rem/1 Georgia,serif;color:var(--blue)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+.btn,.opt{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+.btn:hover,.opt:hover:not(:disabled){border-color:var(--blue)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}
+.fb{min-height:1.5em}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 18px}
+nav div{max-width:760px;margin:0 auto;display:flex;justify-content:space-between}
+.note{border-left:4px solid var(--blue);padding:4px 14px;background:var(--card);margin:14px 0;color:var(--mut)}
+.warn{border-left-color:var(--warn);background:var(--warnbg);color:var(--ink)}
+label{display:block;font-size:.9rem;color:var(--mut);margin-bottom:2px}
+input[type=number]{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.gauge{margin:14px 0}
+.gauge .t{display:flex;justify-content:space-between;font-size:.92rem}
+.gauge .b{position:relative;height:14px;background:var(--line);border-radius:7px;margin-top:4px}
+.gauge .f{height:100%;border-radius:7px;background:var(--ok);transition:width .25s}
+.gauge .f.over{background:var(--ko)}
+.gauge .m{position:absolute;top:-4px;bottom:-4px;left:66.67%;width:3px;background:var(--navy)}
+#verdict{font-weight:700;padding:12px 14px;border-radius:8px;margin-top:10px}
+#verdict.ok{background:var(--okbg);color:var(--ok)}
+#verdict.ko{background:var(--kobg);color:var(--ko)}
+figure{margin:14px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}
+figcaption,.src{font-size:.85rem;color:var(--mut);margin-top:4px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{max-width:96vw;max-height:92vh;background:#fff;border-radius:8px}
+a{color:var(--blue)}
+ul.links{padding-left:20px}ul.links li{margin:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+input[type=range]{width:100%}
+#guess{font-weight:700}
+.kpi{display:flex;gap:6px;margin:8px 0}.kpi div{flex:1;padding:8px;border-radius:8px;text-align:center;font-size:.9rem;background:var(--card);border:1px solid var(--line)}.kpi b{display:block}
+select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+#verdict.mid{background:var(--warnbg);color:var(--warn)}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--blue);margin-top:6px}
+.seq{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{padding:8px 12px;border-radius:8px;border:2px solid var(--line);font-size:.92rem;text-align:center;min-width:92px}
+.pill b{display:block;font-size:1.1rem}
+.pill.R{border-color:var(--warn);background:var(--warnbg)}
+.pill.L{border-color:var(--blue)}
+.pill.D{border-color:var(--ko);background:var(--kobg)}
+.pill.skip{opacity:.35;border-style:dashed}
+.pill.fix{border-color:var(--ok);background:var(--okbg)}
+
+.chk{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}.chk label{display:flex;align-items:center;gap:6px;font-size:.92rem;color:var(--ink);margin:0}
+svg.ch{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.sus{opacity:.35}.sus.on{opacity:1;border-color:var(--ko)}
+
+.tr{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:10px 0}
+.tr i{display:block;height:16px;border-radius:3px;background:var(--line)}
+.tr i.on{background:var(--ok)}
+.tr.max i.on{background:var(--warn)}
+.amt{font:700 2rem/1.1 Georgia,serif;color:var(--blue)}
+
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:12px 0}
+.flow .st{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.flow .st small{display:block;color:var(--mut)}
+.flow .ar{align-self:center;color:var(--mut)}
+tr.hl td{background:var(--okbg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+</head>
+<main>
+<section>
+<header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
+<h1>Événements exceptionnels (tempêtes)</h1>
+<p class="lead">· La QF pour tous · Capsule 10 sur 24 · environ 8 min</p></header>
+<p class="lead">Après une tempête, des dizaines de milliers de clients sont coupés : quelles règles s'appliquent ?</p>
+<h3>À la fin de cette capsule, vous saurez :</h3>
+<ul><li>définir un événement exceptionnel et ses seuils</li><li>savoir qui indemnise les dégâts</li><li>connaître les objectifs de rétablissement</li></ul>
+<p>Vous allez lire et vous tester. Rien n'est enregistré : cette page fonctionne hors ligne.</p>
+</section>
+<section hidden>
+<h2>Un événement exceptionnel, c'est quoi ?</h2>
+<p>Un épisode climatique majeur (tempête, inondation, neige collante) ayant coupé plus de 100 000 clients : la force majeure est caractérisée.</p>
+</section>
+<section hidden>
+<h2>Conséquences financières</h2>
+<div class="grid"><div class="card"><h3>Pénalités forfaitaires</h3><p>Non versées si la coupure touche plus de 20 % des clients alimentés par le réseau de transport (événement d'ampleur nationale).</p></div><div class="card"><h3>Dégâts matériels</h3><p>En temps normal, le GRD indemnise (il est son propre assureur). En événement exceptionnel, c'est l'assurance du client qui prend le relais.</p></div></div>
+</section>
+<section hidden>
+<h2>Le rétablissement</h2>
+<p>Objectif : rétablir 90 % des clients en 2 jours en cas d'incident climatique. Priorité aux sites sensibles (hôpitaux, eau, télécoms).</p>
+</section>
+<section hidden>
+<h2>Testez-vous</h2>
+<div class="card" id="q1"></div>
+</section>
+<section hidden>
+<h2>Ce qu'il faut retenir</h2>
+<div class="card">
+<p>• Événement exceptionnel = plus de 100 000 clients coupés (force majeure).</p><p>• Pénalités forfaitaires exclues au-delà de 20 % de clients coupés.</p><p>• Dégâts : GRD en temps normal, assurance du client en événement exceptionnel.</p>
+</div>
+</section>
+<section hidden>
+<h2>Sources et pour aller plus loin</h2>
+<ul class="links">
+<li>Délibération CRE du 21 janvier 2021 (annexe 7, TURPE)</li><li>Code des assurances</li><li>enedis.fr : après une tempête</li>
+</ul>
+<p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
+</section>
+</main>
+<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<script>
+
+var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,i){s.hidden=i!==cur});$('#bar').style.width=(cur/(S.length-1)*100)+'%';$('#prev').disabled=cur==0;$('#next').textContent=cur==S.length-1?'Recommencer':'Suivant →';scrollTo(0,0)}
+$('#prev').onclick=function(){go(cur-1)};
+$('#next').onclick=function(){if(cur==S.length-1){init();go(0)}else go(cur+1)};
+
+function quiz(el,qs,done){var i=0,sc=0;(function show(){var q=qs[i],many=qs.length>1;
+el.innerHTML='<p><b>'+(many?'Question '+(i+1)+'/'+qs.length+'<br>':'')+q.q+'</b></p>'+q.o.map(function(t,k){return '<button class="opt" data-k="'+k+'">'+t+'</button>'}).join('')+'<div class="fb"></div>';
+[].forEach.call(el.querySelectorAll('.opt'),function(b){b.onclick=function(){var k=+b.dataset.k,ok=k==q.a;if(ok)sc++;
+[].forEach.call(el.querySelectorAll('.opt'),function(x,j){x.disabled=true;if(j==q.a)x.classList.add('ok');else if(x==b)x.classList.add('ko')});
+el.querySelector('.fb').innerHTML='<p>'+(ok?'✅ Bien vu. ':'❌ Pas tout à fait. ')+q.e+'</p>'+(many?'<button class="btn main" id="nq">'+(i<qs.length-1?'Question suivante':'Voir mon résultat')+'</button>':'');
+if(many)$('#nq').onclick=function(){i++;if(i<qs.length)show();else done(sc)}}})})()}
+
+var SV=[["COACH", "Suivi des indicateurs, expertise, rapports à l'externe, etc. L'équipe d'Hypervision est aussi en appui sur l'expertise.", "Chaque fois qu'il y a le moindre doute sur votre pré-analyse.", "Toute la DR (40, 64, 65)"], ["ACIS", "« Conduire » le réseau HTA (équipe conduite HTA).", "Données incohérentes ou information sur une modification de schéma en cours.", "Toute la DR (40, 64, 65)"], ["IP", "Correspondant auprès des collectivités locales.", "Dès qu'une réclamation concerne une collectivité ou un syndicat d'énergie.", "Un IP par département (40, 64, 65)"], ["MOAD-HTA", "Décider du développement du réseau HTA.", "Contrainte sur le réseau HTA.", "Par département"], ["MOAD-BT", "Décider du développement du réseau BT.", "Contrainte sur le réseau BT.", "Par département"], ["Agence végétation", "Gestion de l'élagage.", "Cas avéré de déficit d'élagage : photo du client, visite terrain, etc.", "Toute la DR (40, 64, 65)"], ["Hypervision", "Protection avifaune.", "Cas avéré d'oiseaux sur les lignes ou à proximité.", "Toute la DR (40, 64, 65)"], ["AARC / IPMA", "Relation avec les clients PRO sur toute la DR (pôle marché d'affaires).", "Pour avis ou information sur une réclamation remontée par un pro, plus particulièrement un industriel, ou pour une campagne d'analyse réseau.", "Toute la DR (40, 64, 65)"], ["Bases AI", "Entretenir et développer le réseau, donner les accès, entre autres.", "Cas avéré de défaillance réseau, nécessité d'une visite terrain.", "Par département"]],SIT=["J'ai un doute sur ma pré-analyse", "Des données semblent incohérentes, ou un schéma est en cours de modification", "Une réclamation concerne une collectivité ou un syndicat d'énergie", "Contrainte sur le réseau HTA", "Contrainte sur le réseau BT (chute de tension avérée)", "Déficit d'élagage avéré", "Oiseaux avérés sur les lignes ou à proximité", "Réclamation d'un professionnel, notamment un industriel", "Défaillance réseau avérée, visite terrain nécessaire"],PH=[['Rapides','COACH / Agence végétation / Hypervision / ACIS / Bases AI','Élagage / Protections avifaune / Visite terrain'],['Coupures longues','COACH / MOAD-HTA','OMT / Structure'],['Chute de tension avérée','MOAD-BT','Renforcement']];
+
+function init(){
+quiz($('#q1'),[{q:'Plus de 100 000 clients coupés par une tempête :',o:['Force majeure caractérisée','Rien de particulier','Coupure programmée'],a:0,e:'Au-delà de 100 000 clients, l\'événement est exceptionnel.'},{q:'La pénalité forfaitaire n\'est pas versée si la coupure touche plus de 20 % des clients du territoire :',o:['Vrai','Faux'],a:0,e:'Seuil de 20 % : au-delà, pas de pénalité forfaitaire.'},{q:'En événement exceptionnel, les dégâts matériels sont indemnisés par :',o:['Le GRD dans tous les cas','L\'assurance du client','Le fournisseur'],a:1,e:'En force majeure, l\'assurance du client prend le relais.'}],null);
+}
+init();go(0);
+</script>
