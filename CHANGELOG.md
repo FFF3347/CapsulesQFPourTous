@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## V2.2 RC2+ — affichage portail (branche V2, PR #1)
+- Portail : grille des capsules plus dense (`minmax(150px,1fr)`, conteneur élargi à 1280 px) → 1/2/4/6/7 colonnes selon 320/375/768/1024/1440+ px ; titres de familles masqués dans les modes filtrés ; `overflow-wrap:anywhere` + `min-width:0` sur les cartes (plus de débordement à 320–375 px).
+- Mode par défaut à l'ouverture : **Découverte (1–8)**.
+- Tests : statiques PASS, e2e **136/136 PASS** (Chromium), ZIP 29 fichiers SHA-256.
+
 ## v2.2 RC2 — branche `v2-fiabilisation-industrialisation` (PR #1, non fusionnée)
 - LOT 1 : `docs/RAPPORT_VERIFICATION_DOCUMENTAIRE.md` — références publiques vérifiées (Légifrance, CRE 2025-78, EUR-Lex 2024/2853, CNIL 2012-404, Enedis/AFNOR publics) pour V01–V12 ; normes payantes citées sans contournement ; vérification documentaire ≠ approbation métier.
 - LOT 2 : `docs/SYNTHESE_ARBITRAGES.md` — classement A/B/C (1 A, 6 B, 5 C) + propositions de décision argumentées ; cohérence V06 vérifiée.

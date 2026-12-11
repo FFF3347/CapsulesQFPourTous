@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#0e1827;--card:#16263b;--ink:#e6edf7;--mut:#9fb0c7;--line:#2a3d57;--blue:#6fa0f5;--navy:#e6edf7;--okbg:#12382b;--kobg:#431c21;--warnbg:#41330d;--ok:#5fd0a0;--ko:#ff8b93;--warn:#f2c14e}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:0 18px 90px}
+main{max-width:1280px;margin:0 auto;padding:0 18px 90px}
 header{padding:22px 0 8px}
 header small{color:var(--mut)}
 #track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
@@ -22,7 +22,7 @@ p{margin:.5em 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
 .big{font:700 2.1rem/1 Georgia,serif;color:var(--blue)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 #list .fam{grid-column:1/-1;margin:14px 0 0}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
@@ -37,7 +37,7 @@ th{color:var(--mut);font-weight:600}
 .opt.ko{background:var(--kobg);border-color:var(--ko)}
 .fb{min-height:1.5em}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 18px}
-nav div{max-width:760px;margin:0 auto;display:flex;justify-content:space-between}
+nav div{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between}
 .note{border-left:4px solid var(--blue);padding:4px 14px;background:var(--card);margin:14px 0;color:var(--mut)}
 .warn{border-left-color:var(--warn);background:var(--warnbg);color:var(--ink)}
 label{display:block;font-size:.9rem;color:var(--mut);margin-bottom:2px}
@@ -128,6 +128,7 @@ footer .logos .chip img{height:42px}
 .cap[hidden]{display:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cap .ct{display:block;font-size:1.02rem;margin:0 0 2px}
+h1,h2,h3,p,small,b,code,pre{overflow-wrap:break-word}.cap *{overflow-wrap:anywhere}.cap>span{min-width:0;flex:1}img,svg,table{max-width:100%}
 </style>
 </head>
 <main style="padding-bottom:30px" role="main">
@@ -136,8 +137,8 @@ footer .logos .chip img{height:42px}
 <p>Chaque capsule dure 7 à 15 minutes et se suit seule, sur ordinateur ou mobile : lecture, simulateurs et quiz. Rien n'est enregistré, aucune connexion requise.</p>
 
 <div class="modes" role="tablist" aria-label="Modes de navigation">
-<button class="btn main on" data-mode="all" role="tab" aria-selected="true">Tout voir</button>
-<button class="btn" data-mode="dec" role="tab" aria-selected="false">Découverte (1–8)</button>
+<button class="btn" data-mode="all" role="tab" aria-selected="false">Tout voir</button>
+<button class="btn main on" data-mode="dec" role="tab" aria-selected="true">Découverte (1–8)</button>
 <button class="btn" data-mode="app" role="tab" aria-selected="false">Approfondissement (9–24)</button>
 <button class="btn" data-mode="num" role="tab" aria-selected="false">Parcours numéroté (1→24)</button>
 <button class="btn" data-mode="fam" role="tab" aria-selected="false">Appui métier (par thème)</button>
@@ -235,7 +236,7 @@ function run(){
   });
   [].forEach.call(listEl.querySelectorAll('.fam'),function(h){
     var vis=cards.filter(function(c){return c._hdr===h&&!c.hidden;});
-    h.hidden=!vis.length||mode==='num';
+    h.hidden=!vis.length||numMode;
     if(vis.length)h.style.order=Math.min.apply(null,vis.map(function(c){return c._rank;}));
   });
   document.getElementById('noRes').hidden=any;

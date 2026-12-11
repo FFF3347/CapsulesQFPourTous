@@ -124,6 +124,7 @@ def set_search(page, kw):
 
 def test_recherche_mots_cles(browser, http_base):
     ctx, page, _ = open_clean(browser, http_base + '/index.html')
+    page.click('button[data-mode="all"]')
     for kw in ['CMA', 'CTB', 'MALTEN', 'TURPE', 'Linky', 'IRVE', 'élagage', 'indemnisation', 'harmoniques', 'force majeure']:
         set_search(page, kw)
         n = page.eval_on_selector_all('.cap', 'els => els.filter(e => !e.hidden).length')
