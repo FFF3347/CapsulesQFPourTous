@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## V2.2 RC2+ — audit global (branche V2, PR #1)
+- `docs/AUDIT_GLOBAL_RC2.md` + `tools/perf_audit.py` : qualité (137/137 e2e, axe 27/27 = 0 violation, mutation PASS, référentiel 27/27), rapidité (16–17 ms moy. HTTP/file://, 0 erreur JS, 1,38 Mo/27 pages, ZIP 761 kO), exhaustivité (matrice fonctionnalité × tests), efficacité (hors ligne 0 requête externe). Verdict : RC2 qualifiée techniquement ; reste arbitrages V01–V12 + merge manuel via l'interface web (CLI/API refusés côté serveur).
+
 ## V2.2 RC2+ — bouton Accueil persistant (branche V2, PR #1)
 - Dans les capsules 9–24 (et bilan/diagnostic), le lien « ← Accueil » de l'en-tête était à l'intérieur de la 1re section : invisible dès le 2e écran. Ajout d'un bouton **« ← Accueil » permanent dans la barre de navigation** des 26 pages. Vérifié : visible sur tous les écrans des 24 capsules, clic ramène à index.html. Test e2e `test_bouton_accueil_persistant` : 137/137 PASS.
 
