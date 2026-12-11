@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## V2.2 RC2+ — carte portail : éclair à gauche (branche V2, PR #1)
+- Dans les 24 cartes du portail, l'icône éclair est déplacée **avant le numéro** (plus compacte, 24 px) : le bloc texte récupère toute la largeur restante (mesuré : 186–259 px de texte contre ~108 px avant). `flex:1` restreint au bloc texte. Vérifié en capture d'écran, 0 erreur JS, e2e 137/137 PASS.
+
 ## V2.2 RC2+ — audit global (branche V2, PR #1)
 - `docs/AUDIT_GLOBAL_RC2.md` + `tools/perf_audit.py` : qualité (137/137 e2e, axe 27/27 = 0 violation, mutation PASS, référentiel 27/27), rapidité (16–17 ms moy. HTTP/file://, 0 erreur JS, 1,38 Mo/27 pages, ZIP 761 kO), exhaustivité (matrice fonctionnalité × tests), efficacité (hors ligne 0 requête externe). Verdict : RC2 qualifiée techniquement ; reste arbitrages V01–V12 + merge manuel via l'interface web (CLI/API refusés côté serveur).
 
