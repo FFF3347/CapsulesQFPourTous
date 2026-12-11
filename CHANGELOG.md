@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## V2.2 RC2+ — sous-titre d'en-tête des capsules 8–24 (branche vibe/titre-capsules-9plus-6a39ed)
+- Les capsules 8–24 avaient le sous-titre dans un `<p class="lead">` séparé (avec « · » parasite) : déplacé dans le `<small>` de l'en-tête, comme les capsules 1–7 → « ← Accueil · La QF pour tous · Capsule N sur 24 · environ X min » sur les 24 capsules. Capsule 8 : « Capsule 8 sur 24 (bilan) ». Vérifié en navigateur (24/24, capture), e2e 137/137 PASS.
+
 ## V2.2 RC2+ — carte portail : éclair à gauche (branche V2, PR #1)
 - Dans les 24 cartes du portail, l'icône éclair est déplacée **avant le numéro** (plus compacte, 24 px) : le bloc texte récupère toute la largeur restante (mesuré : 186–259 px de texte contre ~108 px avant). `flex:1` restreint au bloc texte. Vérifié en capture d'écran, 0 erreur JS, e2e 137/137 PASS.
 
