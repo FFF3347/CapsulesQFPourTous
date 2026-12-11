@@ -237,3 +237,18 @@ def test_axe_rapport_global(browser, http_base):
                 critiques.append((os.path.basename(f), v['id']))
     assert not critiques, critiques
     print('axe-core: %d violations au total, 0 critical')
+
+
+def test_bouton_accueil_persistant(browser, http_base):
+    """Le bouton 'Accueil' de la barre de nav doit rester visible sur tous les écrans (capsules 9-24 incluses)."""
+    import glob as g
+    caps = sorted(g.glob('QF_capsule*.html'))
+    for cap in caps:
+        ctx, page, errs = open_clean(browser, http_base + '/' + cap)
+        n = page.eval_on_selector_all('section', 'els => els.length')
+        for i in range(n):
+            assert page.is_visible('nav a[href="index.html"]'), '%s ecran %d' % (cap, i)
+            if i < n - 1:
+                page.click('#next')
+        assert errs == []
+        ctx.close()

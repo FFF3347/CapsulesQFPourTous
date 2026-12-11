@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## V2.2 RC2+ — bouton Accueil persistant (branche V2, PR #1)
+- Dans les capsules 9–24 (et bilan/diagnostic), le lien « ← Accueil » de l'en-tête était à l'intérieur de la 1re section : invisible dès le 2e écran. Ajout d'un bouton **« ← Accueil » permanent dans la barre de navigation** des 26 pages. Vérifié : visible sur tous les écrans des 24 capsules, clic ramène à index.html. Test e2e `test_bouton_accueil_persistant` : 137/137 PASS.
+
 ## V2.2 RC2+ — hauteur des cartes du portail (branche V2, PR #1)
 - Cartes : `align-self:start` (hauteur = contenu, plus d'étirement forcé par rangée) + `minmax(280px,1fr)` → 1/1/2/3/4 colonnes à 320/375/768/1024/1290+ px, hauteurs mesurées 154–326 px (contre 473–719 px à 7 colonnes étroites). Vérifié en capture d'écran + navigateur. Tests : 136/136 PASS.
 
