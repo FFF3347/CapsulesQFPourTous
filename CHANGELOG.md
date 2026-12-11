@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## V2.2 RC2+ — hauteur des cartes du portail (branche V2, PR #1)
+- Cartes : `align-self:start` (hauteur = contenu, plus d'étirement forcé par rangée) + `minmax(280px,1fr)` → 1/1/2/3/4 colonnes à 320/375/768/1024/1290+ px, hauteurs mesurées 154–326 px (contre 473–719 px à 7 colonnes étroites). Vérifié en capture d'écran + navigateur. Tests : 136/136 PASS.
+
 ## V2.2 RC2+ — POC variante React (branche V2, PR #1)
 - `react/` : POC React 18 + Vite du portail, buildé en **site statique autonome** (`dist-react/index.html` unique, JS/CSS inlinés, script classique compatible file://). Données : 24 capsules (`react/src/capsules.js`). Fonctions : 4 modes (défaut Découverte), recherche acronymes/synonymes, familles, liens relatifs. Vérifié hors ligne en file:// : 0 requête externe, 0 erreur JS, navigation vers capsules OK. Test : `tests/e2e/test_react_poc.py` (137/137 PASS). Hors ZIP pédagogique ; portail vanilla = référence.
 
