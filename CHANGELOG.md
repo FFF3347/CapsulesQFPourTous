@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## V2.2 RC2+ — en-tête persistant sur tous les écrans (branche vibe/titre-capsules-9plus-6a39ed)
+- Le `<header>` (logo + Accueil + sous-titre) était à l'intérieur de la 1re section : invisible dès l'écran 2. Sorti hors des sections dans les 18 pages concernées (capsules 8–24, bilan, diagnostic). Vérifié : header visible sur **tous les écrans des 26 pages**, 0 erreur JS, e2e 137/137 PASS.
+
 ## V2.2 RC2+ — sous-titre d'en-tête des capsules 8–24 (branche vibe/titre-capsules-9plus-6a39ed)
 - Les capsules 8–24 avaient le sous-titre dans un `<p class="lead">` séparé (avec « · » parasite) : déplacé dans le `<small>` de l'en-tête, comme les capsules 1–7 → « ← Accueil · La QF pour tous · Capsule N sur 24 · environ X min » sur les 24 capsules. Capsule 8 : « Capsule 8 sur 24 (bilan) ». Vérifié en navigateur (24/24, capture), e2e 137/137 PASS. Logo inline de l'en-tête (comme capsule 7) ajouté aux capsules 8–24 : en-tête identique « logo · ← Accueil · La QF pour tous · Capsule N sur 24 · environ X min » sur les 24 capsules.
 
