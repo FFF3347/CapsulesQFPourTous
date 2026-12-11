@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## V2.2 RC2+ — POC variante React (branche V2, PR #1)
+- `react/` : POC React 18 + Vite du portail, buildé en **site statique autonome** (`dist-react/index.html` unique, JS/CSS inlinés, script classique compatible file://). Données : 24 capsules (`react/src/capsules.js`). Fonctions : 4 modes (défaut Découverte), recherche acronymes/synonymes, familles, liens relatifs. Vérifié hors ligne en file:// : 0 requête externe, 0 erreur JS, navigation vers capsules OK. Test : `tests/e2e/test_react_poc.py` (137/137 PASS). Hors ZIP pédagogique ; portail vanilla = référence.
+
 ## V2.2 RC2+ — affichage portail (branche V2, PR #1)
 - Portail : grille des capsules plus dense (`minmax(150px,1fr)`, conteneur élargi à 1280 px) → 1/2/4/6/7 colonnes selon 320/375/768/1024/1440+ px ; titres de familles masqués dans les modes filtrés ; `overflow-wrap:anywhere` + `min-width:0` sur les cartes (plus de débordement à 320–375 px).
 - Mode par défaut à l'ouverture : **Découverte (1–8)**.
