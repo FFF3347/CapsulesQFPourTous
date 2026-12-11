@@ -6,7 +6,7 @@ Capsules de formation « La QF pour tous » — fichiers HTML autonomes, sans d�
 
 - **Télécharger l'archive ZIP** (toutes les capsules, prêtes à l'emploi) : [dist/CapsulesQFPourTous.zip](https://github.com/FFF3347/CapsulesQFPourTous/blob/main/dist/CapsulesQFPourTous.zip)
 - **En ligne** : [https://fff3347.github.io/CapsulesQFPourTous/](https://fff3347.github.io/CapsulesQFPourTous/) (GitHub Pages)
-- **En local** : ouvrir `index.html` dans un navigateur : la page d'accueil donne accès aux 24 capsules.
+- **En local** : ouvrir `index.html` dans un navigateur : la page d'accueil donne accès aux 24 capsules, à la recherche hors ligne, au bilan avancé (`bilan-avance.html`) et au mode Diagnostic QF (`diagnostic.html`).
 Garder tous les fichiers dans le même dossier pour que les liens fonctionnent.
 Aucun fichier ne nécessite Internet (seuls les liens « Sources » ouvrent des sites externes).
 

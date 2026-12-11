@@ -1,0 +1,73 @@
+# CHANGELOG
+
+## V2.2 RC2+ — carte portail : éclair à gauche (branche V2, PR #1)
+- Dans les 24 cartes du portail, l'icône éclair est déplacée **avant le numéro** (plus compacte, 24 px) : le bloc texte récupère toute la largeur restante (mesuré : 186–259 px de texte contre ~108 px avant). `flex:1` restreint au bloc texte. Vérifié en capture d'écran, 0 erreur JS, e2e 137/137 PASS.
+
+## V2.2 RC2+ — audit global (branche V2, PR #1)
+- `docs/AUDIT_GLOBAL_RC2.md` + `tools/perf_audit.py` : qualité (137/137 e2e, axe 27/27 = 0 violation, mutation PASS, référentiel 27/27), rapidité (16–17 ms moy. HTTP/file://, 0 erreur JS, 1,38 Mo/27 pages, ZIP 761 kO), exhaustivité (matrice fonctionnalité × tests), efficacité (hors ligne 0 requête externe). Verdict : RC2 qualifiée techniquement ; reste arbitrages V01–V12 + merge manuel via l'interface web (CLI/API refusés côté serveur).
+
+## V2.2 RC2+ — bouton Accueil persistant (branche V2, PR #1)
+- Dans les capsules 9–24 (et bilan/diagnostic), le lien « ← Accueil » de l'en-tête était à l'intérieur de la 1re section : invisible dès le 2e écran. Ajout d'un bouton **« ← Accueil » permanent dans la barre de navigation** des 26 pages. Vérifié : visible sur tous les écrans des 24 capsules, clic ramène à index.html. Test e2e `test_bouton_accueil_persistant` : 137/137 PASS.
+
+## V2.2 RC2+ — hauteur des cartes du portail (branche V2, PR #1)
+- Cartes : `align-self:start` (hauteur = contenu, plus d'étirement forcé par rangée) + `minmax(280px,1fr)` → 1/1/2/3/4 colonnes à 320/375/768/1024/1290+ px, hauteurs mesurées 154–326 px (contre 473–719 px à 7 colonnes étroites). Vérifié en capture d'écran + navigateur. Tests : 136/136 PASS.
+
+## V2.2 RC2+ — POC variante React (branche V2, PR #1)
+- `react/` : POC React 18 + Vite du portail, buildé en **site statique autonome** (`dist-react/index.html` unique, JS/CSS inlinés, script classique compatible file://). Données : 24 capsules (`react/src/capsules.js`). Fonctions : 4 modes (défaut Découverte), recherche acronymes/synonymes, familles, liens relatifs. Vérifié hors ligne en file:// : 0 requête externe, 0 erreur JS, navigation vers capsules OK. Test : `tests/e2e/test_react_poc.py` (137/137 PASS). Hors ZIP pédagogique ; portail vanilla = référence.
+
+## V2.2 RC2+ — affichage portail (branche V2, PR #1)
+- Portail : grille des capsules plus dense (`minmax(150px,1fr)`, conteneur élargi à 1280 px) → 1/2/4/6/7 colonnes selon 320/375/768/1024/1440+ px ; titres de familles masqués dans les modes filtrés ; `overflow-wrap:anywhere` + `min-width:0` sur les cartes (plus de débordement à 320–375 px).
+- Mode par défaut à l'ouverture : **Découverte (1–8)**.
+- Tests : statiques PASS, e2e **136/136 PASS** (Chromium), ZIP 29 fichiers SHA-256.
+
+## v2.2 RC2 — branche `v2-fiabilisation-industrialisation` (PR #1, non fusionnée)
+- LOT 1 : `docs/RAPPORT_VERIFICATION_DOCUMENTAIRE.md` — références publiques vérifiées (Légifrance, CRE 2025-78, EUR-Lex 2024/2853, CNIL 2012-404, Enedis/AFNOR publics) pour V01–V12 ; normes payantes citées sans contournement ; vérification documentaire ≠ approbation métier.
+- LOT 2 : `docs/SYNTHESE_ARBITRAGES.md` — classement A/B/C (1 A, 6 B, 5 C) + propositions de décision argumentées ; cohérence V06 vérifiée.
+- LOT 3 : `docs/RAPPORT_CONFIDENTIALITE_DIFFUSION.md` — **GitHub Pages actif et public** sur la branche V2 (fff3347.github.io/CapsulesQFPourTous/) ; contenus internes exposés listés (équipes, DR 40/64/65, exemple industriel, docs/) ; recommandations sans action (visibilité inchangée).
+- LOT 4 : axe-core 27/27 pages 0 violation (`docs/RAPPORT_ACCESSIBILITE.md`) ; smoke multi-navigateurs Chromium/Firefox/WebKit en CI (`tests/e2e/test_browsers.py`, `docs/RAPPORT_COMPATIBILITE_NAVIGATEURS.md`) ; mutation étendue à l'indemnisation (capsule 6 `ind()` lit `QF_REF.params`) — PASS.
+- LOT 5 : `docs/tableau-de-bord-validation.html` — outil hors ligne (filtres domaine/risque/catégorie/décision, décisions+commentaire+date, avancement, export/import JSON, impression) ; testé en navigateur, aucune décision pré-remplie.
+- CI : `e2e.yml` installe chromium+firefox+webkit et lance le smoke multi-navigateurs.
+
+## v2.2 RC1 — branche `v2-fiabilisation-industrialisation` (PR #1, non fusionnée)
+- **A27** : distinction explicite CMA réglementaire (1 sortie de plage/an) vs NF EN 50160 (95 % des moyennes 10 min/semaine) dans capsules 5/12, diagnostic, quiz bilan et référentiel JSON (params ajoutés).
+- **A28** : simulateurs simD/simA consomment `QF_REF.params` ; `tools/test_mutation.py` (copie isolée, restore, hash dépôt) : PASS.
+- **A29** : e2e élargi — quiz des 24 capsules, bilans 10/20/64, cas limites sim, interactions clavier, responsive 27×5, ZIP extrait, hors ligne 27 pages. **114/114 PASS**.
+- **A30** : axe-core 4.14.1 vendorisé + tests a11y : 0 violation sur 6 pages après correction hiérarchie de titres (h1→h2) ; aucune conformité RGAA revendiquée.
+- Bug responsive 320 px corrigé (règle CSS globale `overflow-wrap`).
+- LOT 2 : `docs/MATRICE_PEDAGOGIQUE.md`. LOT 3 : `docs/DOSSIER_VALIDATION_METIER.md` (12 fiches V01–V12) + `docs/dossier-validation-metier.html` (imprimable, hors ZIP). LOT 4 : kit expérimentation (`docs/kit-experimentation/` : guides participant/animateur + questionnaire avant/après, anonyme, hors ligne). LOT 5 : `docs/CHECKLIST_MEP.md` + `docs/RAPPORT_QUALIFICATION_RC1.md`.
+- CI : `tests.yml` exécute aussi le test de mutation ; `e2e.yml` inchangé (114 tests).
+
+## v2.1 — branche `v2-fiabilisation-industrialisation` (en cours, PR #1 à valider humainement)
+- Mission V2.1 : correction des anomalies A17–A26 du contre-audit (note 87,2/100) — voir docs/AUDIT_QF.md.
+- A17 bilan avancé : machine à états corrigée (écran `scr` / question `qi` / `answered`), blocage avant réponse, scores par famille + liens directs vers les capsules.
+- A18 force majeure / indemnisation : formulations harmonisées (événement exceptionnel ≠ force majeure juridique), simulateur avec avertissement éligibilité vs montant simulé (capsules 6, 10, 24).
+- A19 simD : plage 0,1 ms–6 h (log), saisie numérique, diagramme durée/profondeur, qualification CTB/CB/CL/creux.
+- A20 simE : effacement fenêtré (P_après = max(0, P_avant − P_effacement) dans la fenêtre), énergie intégrée, nouveau pic réel, mode report.
+- A21 simC : cos φ explicite, S = P / cos φ, kW/kVA affichés séparément, taux de pilotage réglable, courbe 24 h.
+- A22 recherche : requête non mutée, synonymes en OU, mots entiers, accents normalisés, classement par pertinence, message « aucun résultat », compatibilité filtres de parcours.
+- A23 simB : même amplitude de référence (30) pour fondamentale et harmoniques, 3 courbes simultanées.
+- A24 simA : tension amont réglable, ρ documenté, mode avancé cos φ + réactance, SVG borné, mention mesure CMA (moyennes 10 min) dans capsule 12 et diagnostic.
+- A25 référentiel réellement injecté : `tools/build.py` valide le schéma JSON et injecte `var QF_REF` (idempotent) dans les 27 pages ; `tools/check_referentiel.py` compare bloc par bloc (plus de recherche de mots-clés) ; `tools/build_zip.py` lance le build avant le ZIP.
+- A26 nettoyage : tableaux morts SV/SIT/PH supprimés des 16 capsules générées et du diagnostic (conservés dans la capsule 7 qui les exploite).
+- Bugs réels détectés par les tests e2e et corrigés : élément `#bar` manquant (18 pages), `<select id="sit">` laissé avec un `%s` non rendu (diagnostic), `</html>` placé avant la dernière section de la capsule 8.
+- P4 tests fonctionnels réels : `tests/e2e/test_e2e.py` (Playwright, 42 tests — 27 pages en file:// et HTTP, navigation complète, quiz, bilan, recherche, 5 simulateurs en numérique, 11 situations diagnostic, hors ligne, liens, responsive 320–1440, clavier, ZIP SHA-256 + extraction) + workflow `.github/workflows/e2e.yml`. Exécutés localement : 42/42 OK.
+- `tests/run_tests.py` étendu : présence de QF_REF dans chaque page, SHA-256 membre par membre du ZIP vs dépôt.
+- Pieds de version des capsules : « Version 2.1 — 10/12/2026 ». ZIP régénéré (29 fichiers).
+- Repo toujours privé, aucune fusion dans main, aucune publication.
+- Bugs signales corrigés : bouton « Voir mon résultat » des quiz (done=null -> score affiche) et logo absent de la page d'accueil (base64 invalide remplace).
+- Ordre des capsules : la recherche ne réordonne plus le DOM (ordre géré en CSS via `order`) ; modes Découverte (1–8), Approfondissement (9–24) et nouveau « Parcours numéroté (1→24) » strictement croissants. Tests e2e : 45/45.
+
+## v2.0 — branche `v2-fiabilisation-industrialisation` (en cours, PR à valider)
+- Phases 3–9 : portail refondu (6 familles, 3 modes, recherche hors ligne), bilan avancé (64 questions), Diagnostic QF, 5 simulateurs + SVG, sections Expert, pieds de version, référentiel JSON + CI GitHub Actions + génération auto du ZIP.
+- Correction des 16 anomalies du cahier des charges (voir docs/AUDIT_QF.md).
+- Fix bug d'affichage des accents (`\uXXXX` littéraux hors scripts).
+- Tests automatisés : `tests/run_tests.py` (syntaxe JS, liens, offline, tracking, accents, ZIP).
+- Documentation : docs/AUDIT_QF.md, REFERENTIEL_METIER.md, VALIDATION_METIER.md, ARCHITECTURE.md, TESTS.md, MAINTENANCE.md.
+- ZIP régénéré (27 fichiers).
+
+## v1.1 — main (10/12/2026)
+- 16 capsules d'approfondissement (9–24), portail et README mis à jour, ZIP.
+
+## v1.0 — main (09/12/2026)
+- Publication initiale : 8 capsules + index + README.
+- Corrections relecture expert (BT/HTA, Uc, CTB/creux, sympathie, facteurs externes, engagements, indemnisation, contacts, bilan) + fix apostrophes JS.

@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Dossier de validation métier — V2.2 RC1</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1a2233}h1{font-size:1.6rem}h2{font-size:1.15rem;border-bottom:2px solid #1d4ed8;padding-bottom:4px;margin-top:28px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:top;text-align:left}td:first-child{width:220px;font-weight:600;background:#f1f5f9}@media print{body{margin:0} h2{page-break-after:avoid} table{page-break-inside:avoid}}</style></head><body>
+<h1>Dossier de validation métier — Capsules QF V2.2 RC1</h1>
+<p><b>Réservé aux responsables du projet — ne pas diffuser avec le ZIP pédagogique.</b> Aucun champ décision/commentaire/date n'est renseigné : aucune validation humaine fictive. Source : <code>docs/DOSSIER_VALIDATION_METIER.md</code>.</p>
+<h2>V01 — Responsabilités d'élagage</h2><table>
+<tr><td>Question à arbitrer</td><td>quelles sont les responsabilités d'élagage selon la configuration de l'ouvrage (lignes HTA/BT, domaine public/privé) ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsule 23 (élagage), capsule 4 (végétation)</td></tr>
+<tr><td>Formulation actuelle</td><td>« responsabilités selon la configuration de l'ouvrage et la réglementation applicable »</td></tr>
+<tr><td>Formulation alternative proposée</td><td>à définir par le référent prévention (ex. seuils de distance, périodicité, qui mandate)</td></tr>
+<tr><td>Source documentaire</td><td>réglementation applicable (à citer précisément) + référentiel interne prévention</td></tr>
+<tr><td>Référence exacte</td><td>à compléter</td></tr>
+<tr><td>Niveau de risque</td><td>Élevé (sécurité des personnes)</td></tr>
+<tr><td>Validateur pressenti</td><td>référent prévention/sécurité</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V02 — Distances de sécurité et consignes officielles</h2><table>
+<tr><td>Question à arbitrer</td><td>quelles distances de sécurité et consignes officielles intégrer (fil tombé, arc, incendie) ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsule 23 (consignes « ne jamais toucher/arroser »), diagnostic (situation « danger »)</td></tr>
+<tr><td>Formulation actuelle</td><td>consignes de bon sens (s'éloigner, signaler, ne jamais arroser/toucher)</td></tr>
+<tr><td>Formulation alternative proposée</td><td>intégrer les consignes officielles exactes du référentiel sécurité</td></tr>
+<tr><td>Source documentaire</td><td>référentiel prévention/sécurité Enedis</td></tr>
+<tr><td>Référence exacte</td><td>à compléter</td></tr>
+<tr><td>Niveau de risque</td><td>Élevé</td></tr>
+<tr><td>Validateur pressenti</td><td>référent prévention/sécurité</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V03 — Délais de prévenance des coupures programmées</h2><table>
+<tr><td>Question à arbitrer</td><td>quels délais de prévenance selon le type de client, les modalités et les exceptions ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsule 9 (coupures programmées), référentiel JSON `prevenance_travaux`</td></tr>
+<tr><td>Formulation actuelle</td><td>« non chiffré ici — à valider métier »</td></tr>
+<tr><td>Formulation alternative proposée</td><td>chiffrer par segment client (C5/C4/C2/C1) et type de travaux</td></tr>
+<tr><td>Source documentaire</td><td>contrats CARD/CART, TURPE, procédure interne</td></tr>
+<tr><td>Référence exacte</td><td>à compléter</td></tr>
+<tr><td>Niveau de risque</td><td>Moyen</td></tr>
+<tr><td>Validateur pressenti</td><td>référent qualité de service</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V04 — Règle de décompte des coupures (fenêtres temporelles)</h2><table>
+<tr><td>Question à arbitrer</td><td>quelles fenêtres temporelles de décompte par contrat et par indicateur (CARD : 2 min avant / 1 h après) ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsule 11 (recherche de défaut), capsule 20 (cadre réglementaire)</td></tr>
+<tr><td>Formulation actuelle</td><td>« règle CARD précisée (fenêtres 2 min / 1 h) ; ne pas généraliser aux autres indicateurs »</td></tr>
+<tr><td>Formulation alternative proposée</td><td>lister les règles par contrat/indicateur si elles diffèrent</td></tr>
+<tr><td>Source documentaire</td><td>contrat CARD, textes TURPE/CRE</td></tr>
+<tr><td>Référence exacte</td><td>à compléter</td></tr>
+<tr><td>Niveau de risque</td><td>Moyen</td></tr>
+<tr><td>Validateur pressenti</td><td>référent QF / juridique</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V05 — Noms d'équipes internes et organisations DR</h2><table>
+<tr><td>Question à arbitrer</td><td>ACIS, AARC, MOAD, COACH, IP, Agence végétation, Hypervision, Bases AI — noms et périmètres exacts pour la DR 40/64/65 ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsules 7, 3, 22 (tableaux « qui contacter »)</td></tr>
+<tr><td>Formulation actuelle</td><td>noms internes + « Toute la DR (40, 64, 65) » avec note « exemple local, organisations variables »</td></tr>
+<tr><td>Formulation alternative proposée</td><td>valider ou corriger chaque nom/périmètre dans l'annuaire interne</td></tr>
+<tr><td>Source documentaire</td><td>annuaire interne / RH</td></tr>
+<tr><td>Référence exacte</td><td>à compléter</td></tr>
+<tr><td>Niveau de risque</td><td>Faible à Moyen (opérationnel)</td></tr>
+<tr><td>Validateur pressenti</td><td>annuaire interne / RH</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V06 — Cycles de ré-enclenchement selon le taux de souterrain</h2><table>
+<tr><td>Question à arbitrer</td><td>règle exacte des cycles (R + L1/L2) selon le taux de souterrain (95 % / 70 %) ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsule 3 (« rapides »)</td></tr>
+<tr><td>Formulation actuelle</td><td>« plus de 95 % de souterrain : déclenchement définitif direct ; entre 70 et 95 % : un cycle lent L1 puis définitif ; moins de 70 % : cycle complet R + L1 »</td></tr>
+<tr><td>Formulation alternative proposée</td><td>confirmer les seuils et la séquence auprès de la conduite HTA</td></tr>
+<tr><td>Source documentaire</td><td>procédure conduite HTA</td></tr>
+<tr><td>Référence exacte</td><td>à compléter</td></tr>
+<tr><td>Niveau de risque</td><td>Moyen</td></tr>
+<tr><td>Validateur pressenti</td><td>conduite HTA</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V07 — Seuils CMA et zones EMERAUDE</h2><table>
+<tr><td>Question à arbitrer</td><td>seuils CMA exacts (6 CL / 35 CB / 780 min / 1 sortie de plage ; 5 % continuité → PEIM ; 3 % tension) et périmètre des zones EMERAUDE ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsules 5, 8, 12, référentiel JSON `cma_seuils`, `cma_pourcentages`</td></tr>
+<tr><td>Formulation actuelle</td><td>seuils tels que listés, source décret 2007-1826 → Code de l'énergie D. 322-1 à D. 322-10 + arrêté 24/12/2007</td></tr>
+<tr><td>Formulation alternative proposée</td><td>à confirmer, notamment la distinction CMA tension (1 sortie/an) vs NF EN 50160 (95 %/semaine) — clarifiée en V2.2 (A27)</td></tr>
+<tr><td>Source documentaire</td><td>Code de l'énergie D. 322-1 à D. 322-10, arrêté du 24/12/2007 modifié</td></tr>
+<tr><td>Référence exacte</td><td>D. 322-1 s. ; arrêté 24/12/2007 (version consolidée)</td></tr>
+<tr><td>Niveau de risque</td><td>Élevé (obligation réglementaire)</td></tr>
+<tr><td>Validateur pressenti</td><td>CRE / référent QF</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V08 — Barème d'indemnisation et puissance souscrite pondérée</h2><table>
+<tr><td>Question à arbitrer</td><td>barème exact (2 € HT/kVA ≤ 36 kVA ; 3,5 € HT/kVA pondérée > 36 kVA et HTA) et définition opérationnelle de la puissance pondérée (dénivelé marché d'affaires) ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsules 6, 8, 24, simulateur indemnisation, référentiel JSON `indemnisation_bareme`</td></tr>
+<tr><td>Formulation actuelle</td><td>« BT ≤ 36 kVA : 2 € HT/kVA (puissance souscrite) ; BT > 36 kVA et HTA : 3,5 € HT/kVA de puissance souscrite pondérée ; C5 : pondérée = souscrite »</td></tr>
+<tr><td>Formulation alternative proposée</td><td>préciser le calcul de la pondération pour les clients en dénivelé (ex. irriguants)</td></tr>
+<tr><td>Source documentaire</td><td>délibération CRE n° 2025-78 (TURPE 7) § 10.2 + référentiel interne dénivelé</td></tr>
+<tr><td>Référence exacte</td><td>TURPE 7 § 10.2 (01/08/2025)</td></tr>
+<tr><td>Niveau de risque</td><td>Élevé (montants versés aux clients)</td></tr>
+<tr><td>Validateur pressenti</td><td>délibération CRE + référentiel interne</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V09 — Chiffres TURPE 7 (critère B, résultats annuels)</h2><table>
+<tr><td>Question à arbitrer</td><td>objectifs à jour (critère B 61,61 min en 2025, 60,45 min en 2028) et résultats 2025 à intégrer ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsule 5, référentiel JSON `critere_b`</td></tr>
+<tr><td>Formulation actuelle</td><td>« objectif TURPE 7 : 61,61 min (2025), 60,45 min (2028) — à actualiser chaque année »</td></tr>
+<tr><td>Formulation alternative proposée</td><td>mise à jour annuelle systématique</td></tr>
+<tr><td>Source documentaire</td><td>délibérations CRE TURPE</td></tr>
+<tr><td>Référence exacte</td><td>CRE n° 2025-78</td></tr>
+<tr><td>Niveau de risque</td><td>Faible</td></tr>
+<tr><td>Validateur pressenti</td><td>CRE</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V10 — Directive (UE) 2024/2853 (responsabilité produits défectueux)</h2><table>
+<tr><td>Question à arbitrer</td><td>dispositions transitoires, transposition française et produits concernés au 09/12/2026 ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsule 1, capsule 24, référentiel JSON `directive_produits`</td></tr>
+<tr><td>Formulation actuelle</td><td>« 85/374/CEE jusqu'au 08/12/2026 ; (UE) 2024/2853 à partir du 09/12/2026 »</td></tr>
+<tr><td>Formulation alternative proposée</td><td>préciser la transposition nationale et le périmètre</td></tr>
+<tr><td>Source documentaire</td><td>EUR-Lex JOUE L 2024/2853 + droit français de transposition</td></tr>
+<tr><td>Référence exacte</td><td>JOUE L 2024/2853</td></tr>
+<tr><td>Niveau de risque</td><td>Élevé (responsabilité juridique)</td></tr>
+<tr><td>Validateur pressenti</td><td>référent juridique</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V11 — Droit de diffusion des logos/illustrations du support interne 03/2025</h2><table>
+<tr><td>Question à arbitrer</td><td>le support « La QF pour tous » (03/2025) et ses illustrations peuvent-ils être diffusés tels quels ?</td></tr>
+<tr><td>Capsules/sections</td><td>toutes (pied « Illustrations et formulations : support “La QF pour tous”. Liens à contrôler avant diffusion. »)</td></tr>
+<tr><td>Formulation actuelle</td><td>mentions de source + avertissement de contrôle avant diffusion</td></tr>
+<tr><td>Formulation alternative proposée</td><td>après validation, retirer/reformuler la mention</td></tr>
+<tr><td>Source documentaire</td><td>propriétaire du support interne</td></tr>
+<tr><td>Référence exacte</td><td>à compléter</td></tr>
+<tr><td>Niveau de risque</td><td>Moyen (droits de diffusion)</td></tr>
+<tr><td>Validateur pressenti</td><td>propriétaire du support</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+<h2>V12 — Données Linky : granularités, accès, durées de conservation</h2><table>
+<tr><td>Question à arbitrer</td><td>quelles granularités de courbes, quels accès (client/GRD/tiers) et quelles durées de conservation (RGPD) ?</td></tr>
+<tr><td>Capsules/sections</td><td>capsule 21, diagnostic (flicker)</td></tr>
+<tr><td>Formulation actuelle</td><td>« courbe à la demi-heure ; données personnelles (RGPD) ; accès via l'espace client ; la courbe 30 min ne détecte pas nécessairement un creux bref »</td></tr>
+<tr><td>Formulation alternative proposée</td><td>compléter avec les durées de conservation et les droits d'accès détaillés</td></tr>
+<tr><td>Source documentaire</td><td>CNIL / DPO, contrat d'accès aux données</td></tr>
+<tr><td>Référence exacte</td><td>à compléter</td></tr>
+<tr><td>Niveau de risque</td><td>Moyen (données personnelles)</td></tr>
+<tr><td>Validateur pressenti</td><td>CNIL / DPO</td></tr>
+<tr><td>Décision</td><td>☐ validé ☐ rejeté ☐ à compléter</td></tr>
+</table>
+</body></html>

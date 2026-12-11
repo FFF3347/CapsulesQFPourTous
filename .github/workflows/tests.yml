@@ -1,0 +1,33 @@
+name: tests
+on:
+  push:
+    branches: [main, v2-fiabilisation-industrialisation]
+  pull_request:
+    branches: [main]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests de non-régression
+        run: python3 tests/run_tests.py
+      - name: Vérification cohérence référentiel
+        run: python3 tools/check_referentiel.py
+      - name: Test de mutation du référentiel (copie isolée)
+        run: python3 tools/test_mutation.py
+  zip:
+    runs-on: ubuntu-latest
+    needs: tests
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v2-fiabilisation-industrialisation'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Génération du ZIP
+        run: python3 tools/build_zip.py
+      - name: Archive du ZIP en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CapsulesQFPourTous.zip
+          path: dist/CapsulesQFPourTous.zip

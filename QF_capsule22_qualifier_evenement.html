@@ -94,22 +94,23 @@ svg.ch{width:100%;background:var(--card);border:1px solid var(--line);border-rad
 tr.hl td{background:var(--okbg)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .tabs .btn.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+h1,h2,h3{overflow-wrap:break-word}img,svg,table,code,pre{max-width:100%;overflow-wrap:break-word}
 </style>
 </head>
-<main>
+<main role="main">
 <section>
 <header><small><a href="index.html" style="color:inherit;text-decoration:none">← Accueil</a></small>
 <h1>Qualifier un événement chez le client</h1>
-<p class="lead">· La QF pour tous · Capsule 22 sur 24 · environ 9 min</p></header>
+<p class="lead">· La QF pour tous · Capsule 22 sur 24 · environ 9 min</p><div id="track"><div id="bar"></div></div></header>
 <p class="lead">Un client appelle pour un incident : quelles informations récolter pour bien le qualifier ?</p>
-<h3>À la fin de cette capsule, vous saurez :</h3>
+<h2>À la fin de cette capsule, vous saurez :</h2>
 <ul><li>récolter les bonnes informations (heure, durée, profondeur, photos)</li><li>appliquer les seuils de classement (CTB/CB/CL, creux)</li><li>savoir quand saisir la conduite HTA</li></ul>
 <p>Vous allez lire et vous tester. Rien n'est enregistré : cette page fonctionne hors ligne.</p>
 </section>
 <section hidden>
 <h2>La fiche réflexe</h2>
 <p>Heure de début et de fin, durée, ce qui s'est passé (arrêt complet ou baisse), appareils touchés, photos horodatées, tension mesurée si possible.</p>
-</section>
+<p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Qualification durée × profondeur"><rect x="10" y="10" width="130" height="50" fill="var(--card)" stroke="var(--line)"/><text x="16" y="30" font-size="10">durée (axe X)</text><text x="16" y="44" font-size="10">profondeur (axe Y)</text><circle cx="80" cy="35" r="6" fill="var(--ko)"/><text x="92" y="38" font-size="10">CTB / creux</text><circle cx="120" cy="50" r="6" fill="var(--blue)"/><text x="130" y="53" font-size="10">CB / CL</text></svg></p></section>
 <section hidden>
 <h2>Classer l'événement</h2>
 <p>Coupure : Ur < 10 % de Uc — CTB < 1 s, CB 1 s à 3 min, CL > 3 min. Creux : Ur entre 1 et 90 % de Uc, 10 ms à 3 min. La profondeur et la durée décident.</p>
@@ -117,6 +118,24 @@ tr.hl td{background:var(--okbg)}
 <section hidden>
 <h2>Quand saisir la conduite HTA ?</h2>
 <p>En cas de dépassement des seuils de catégorisation en creux de tension (variation de tension anormale sur un départ), ou de donnée incohérente : signaler à la conduite HTA (ACIS). Au moindre doute sur la pré-analyse : COACH.</p>
+</section>
+<section hidden>
+<h2>Simulateur : qualifier un événement (durée × profondeur)</h2>
+<div class="card">
+<p>Unité interne unique : la durée en <b>millisecondes</b>. Le curseur est logarithmique (0,1 ms à 6 h) ; la saisie numérique permet les valeurs limites exactes.</p>
+<p><label for="qD">Durée (log) : <input id="qD" type="range" min="0" max="100" value="55"></label> <span id="qDv"></span></p>
+<p><label for="qDn">Durée exacte (ms) : <input id="qDn" type="number" min="0.1" step="0.1" value="400" style="width:110px"></label></p>
+<p><label for="qU">Tension résiduelle Ur (% de Uc) : <input id="qU" type="range" min="0" max="100" value="5"></label> <span id="qUv"></span>%</p>
+<p id="qOut" class="big" aria-live="polite"></p>
+<svg id="qSvg" viewBox="0 0 320 170" style="width:100%" role="img" aria-label="Diagramme durée × profondeur avec zones de classement"></svg>
+<p class="note">Seuils de classement (référentiel CRE / arrêté 24/12/2007 / NF EN 50160) : coupure si Ur &lt; 10 % Uc (CTB &lt; 1 s, CB 1 s–3 min, CL &gt; 3 min) ; creux si 10 % ≤ Ur &lt; 90 % et 10 ms ≤ t ≤ 3 min. Chevauchement : entre 1 s et 3 min, une valeur Ur &lt; 10 % classe en coupure, Ur ≥ 10 % en creux. La frontière exacte de 3 min varie selon les documents. Ce simulateur est pédagogique : il ne constitue pas une qualification réglementaire.</p>
+</div>
+</section>
+
+
+<section hidden>
+<h2>Pour aller plus loin (mode Expert)</h2>
+<div class="card"><p>Précisions normatives, exceptions contractuelles et limites méthodologiques : voir le référentiel métier centralisé (<code>docs/REFERENTIEL_METIER.md</code>) et les points à valider (<code>docs/VALIDATION_METIER.md</code>).</p></div>
 </section>
 <section hidden>
 <h2>Testez-vous</h2>
@@ -135,8 +154,9 @@ tr.hl td{background:var(--okbg)}
 </ul>
 <p class="src">Illustrations et formulations : support « La QF pour tous ». Liens à contrôler avant diffusion.</p>
 </section>
+<p class="src">Version 2.1 — 10/12/2026 — Statut : à valider métier (docs/VALIDATION_METIER.md) — Référentiel : docs/REFERENTIEL_METIER.md</p>
 </main>
-<nav><div><button class="btn" id="prev">← Précédent</button><button class="btn main" id="next">Suivant →</button></div></nav>
+<nav><div><a class="btn" href="index.html" aria-label="Retour à l'accueil du portail">← Accueil</a><button class="btn" id="prev" aria-label="Écran précédent">← Précédent</button><button class="btn main" id="next" aria-label="Écran suivant">Suivant →</button></div></nav>
 <script>
 
 var $=function(s){return document.querySelector(s)},S=[].slice.call(document.querySelectorAll('section')),cur=0;
@@ -149,12 +169,47 @@ el.innerHTML='<p><b>'+(many?'Question '+(i+1)+'/'+qs.length+'<br>':'')+q.q+'</b>
 [].forEach.call(el.querySelectorAll('.opt'),function(b){b.onclick=function(){var k=+b.dataset.k,ok=k==q.a;if(ok)sc++;
 [].forEach.call(el.querySelectorAll('.opt'),function(x,j){x.disabled=true;if(j==q.a)x.classList.add('ok');else if(x==b)x.classList.add('ko')});
 el.querySelector('.fb').innerHTML='<p>'+(ok?'✅ Bien vu. ':'❌ Pas tout à fait. ')+q.e+'</p>'+(many?'<button class="btn main" id="nq">'+(i<qs.length-1?'Question suivante':'Voir mon résultat')+'</button>':'');
-if(many)$('#nq').onclick=function(){i++;if(i<qs.length)show();else done(sc)}}})})()}
+if(many)$('#nq').onclick=function(){i++;if(i<qs.length)show();else if(done)done(sc);else el.querySelector('.fb').innerHTML+='<p><b>Score : '+sc+' / '+qs.length+'</b></p>';}}})})()}
 
-var SV=[["COACH", "Suivi des indicateurs, expertise, rapports à l'externe, etc. L'équipe d'Hypervision est aussi en appui sur l'expertise.", "Chaque fois qu'il y a le moindre doute sur votre pré-analyse.", "Toute la DR (40, 64, 65)"], ["ACIS", "« Conduire » le réseau HTA (équipe conduite HTA).", "Données incohérentes ou information sur une modification de schéma en cours.", "Toute la DR (40, 64, 65)"], ["IP", "Correspondant auprès des collectivités locales.", "Dès qu'une réclamation concerne une collectivité ou un syndicat d'énergie.", "Un IP par département (40, 64, 65)"], ["MOAD-HTA", "Décider du développement du réseau HTA.", "Contrainte sur le réseau HTA.", "Par département"], ["MOAD-BT", "Décider du développement du réseau BT.", "Contrainte sur le réseau BT.", "Par département"], ["Agence végétation", "Gestion de l'élagage.", "Cas avéré de déficit d'élagage : photo du client, visite terrain, etc.", "Toute la DR (40, 64, 65)"], ["Hypervision", "Protection avifaune.", "Cas avéré d'oiseaux sur les lignes ou à proximité.", "Toute la DR (40, 64, 65)"], ["AARC / IPMA", "Relation avec les clients PRO sur toute la DR (pôle marché d'affaires).", "Pour avis ou information sur une réclamation remontée par un pro, plus particulièrement un industriel, ou pour une campagne d'analyse réseau.", "Toute la DR (40, 64, 65)"], ["Bases AI", "Entretenir et développer le réseau, donner les accès, entre autres.", "Cas avéré de défaillance réseau, nécessité d'une visite terrain.", "Par département"]],SIT=["J'ai un doute sur ma pré-analyse", "Des données semblent incohérentes, ou un schéma est en cours de modification", "Une réclamation concerne une collectivité ou un syndicat d'énergie", "Contrainte sur le réseau HTA", "Contrainte sur le réseau BT (chute de tension avérée)", "Déficit d'élagage avéré", "Oiseaux avérés sur les lignes ou à proximité", "Réclamation d'un professionnel, notamment un industriel", "Défaillance réseau avérée, visite terrain nécessaire"],PH=[['Rapides','COACH / Agence végétation / Hypervision / ACIS / Bases AI','Élagage / Protections avifaune / Visite terrain'],['Coupures longues','COACH / MOAD-HTA','OMT / Structure'],['Chute de tension avérée','MOAD-BT','Renforcement']];
 
 function init(){
 quiz($('#q1'),[{q:'400 ms avec Ur < 10 % de Uc :',o:['Un creux de tension','Une coupure très brève (CTB)','Une coupure longue'],a:1,e:'Interruption < 1 s : CTB, continuité d\'alimentation.'},{q:'Un creux de tension se situe entre :',o:['0 et 1 % de Uc','1 et 90 % de Uc, 10 ms à 3 min','90 et 110 % de Uc'],a:1,e:'Creux : Ur entre 1 et 90 % de Uc, durée 10 ms à 3 min.'},{q:'Dépassement des seuils de catégorisation en creux sur un départ : on saisit :',o:['L\'agence végétation','La conduite HTA','Hypervision'],a:1,e:'Signalement à la conduite HTA en cas de dépassement des seuils.'}],null);
 }
+function fmtD(t){ if(t<1) return (t*1000).toFixed(1)+' µs'; if(t<1000) return t.toFixed(1)+' ms'; if(t<60000) return (t/1000).toFixed(2)+' s'; if(t<3600000) return (t/60000).toFixed(2)+' min'; return (t/3600000).toFixed(2)+' h'; }
+var DMIN=0.1, DRANGE=8.334; // log10(6h / 0,1ms)
+function dFromSlider(v){ return DMIN*Math.pow(10, v/100*DRANGE); }
+function sliderFromD(t){ return 100*Math.log10(t/DMIN)/DRANGE; }
+function simD(){
+  var t=Math.max(0.1, parseFloat(document.getElementById('qDn').value)||400);
+  document.getElementById('qD').value=sliderFromD(t);
+  var ur=+$('#qU').value;
+  $('#qDv').textContent=fmtD(t); $('#qUv').textContent=ur;
+  var pr=(typeof QF_REF!=='undefined'&&QF_REF.params)||{};
+  var CTCB=pr.ctb_max_ms||1000, CCB=pr.cb_max_ms||180000, URC=pr.ur_coupure_pct||10, URMIN=pr.creux_ur_min_pct||1, URMAX=pr.creux_ur_max_pct||90, TMIN=pr.creux_min_ms||10, TMAX=pr.creux_max_ms||180000;
+  var m;
+  if(ur<URC){ m=t<CTCB?"Coupure très brève (CTB, < 1 s) — continuité d'alimentation":(t<=CCB?"Coupure brève (CB, 1 s–3 min)":"Coupure longue (CL, > 3 min)"); }
+  else if(ur<URMAX){ m=(t>=TMIN&&t<=TMAX)?"Creux de tension (10 ms–3 min, Ur "+URC+"–"+URMAX+" % Uc)":"Hors définition du creux (durée) — tenue de tension ou transitoire"; }
+  else { m="Pas de creux (Ur ≥ 90 % Uc) — variation de tension ordinaire"; }
+  $('#qOut').textContent=m;
+  // diagramme : x = log durée, y = Ur
+  var x=10+Math.min(1,Math.log10(t/DMIN)/DRANGE)*280, y=150-ur*1.35;
+  var x10=10+Math.log10(10/DMIN)/DRANGE*280, x180=10+Math.log10(180000/DMIN)/DRANGE*280;
+  var y10=150-10*1.35, y90=150-90*1.35;
+  $('#qSvg').innerHTML=
+   '<rect x="10" y="'+y90+'" width="300" height="'+(y10-y90)+'" fill="#eef4ff"/>'+
+   '<rect x="'+x10+'" y="'+y90+'" width="'+(x180-x10)+'" height="'+(y10-y90)+'" fill="#fff3e0"/>'+
+   '<rect x="10" y="'+y10+'" width="300" height="'+(150-y10)+'" fill="#fdecea"/>'+
+   '<line x1="10" y1="150" x2="310" y2="150" stroke="var(--ink)"/><line x1="10" y1="10" x2="10" y2="150" stroke="var(--ink)"/>'+
+   '<text x="12" y="20" font-size="9" fill="var(--mut)">Ur % Uc</text><text x="250" y="165" font-size="9" fill="var(--mut)">durée (log)</text>'+
+   '<text x="15" y="'+(y90+12)+'" font-size="9" fill="var(--mut)">variation ordinaire</text>'+
+   '<text x="'+(x10+4)+'" y="'+(y90+24)+'" font-size="9" fill="var(--mut)">creux</text>'+
+   '<text x="15" y="'+(y10-4)+'" font-size="9" fill="var(--mut)">coupure (CTB/CB/CL)</text>'+
+   '<circle cx="'+x+'" cy="'+y+'" r="5" fill="var(--blue)" stroke="#fff"/>';
+}
+['qD','qU','qDn'].forEach(function(id){$('#'+id).oninput=function(){ if(id==='qDn'){ var t=Math.max(0.1,parseFloat($('#qDn').value)||0.1); } simD(); }; $('#'+id).onchange=simD;});
+simD();
+
+
+/*QF_REF_BEGIN*/var QF_REF={"projet": "La QF pour tous", "version": "2.2", "dateVerification": "2026-12-10", "regles": [{"id": "tension_bt_plage", "label": "NF EN 50160 (norme) : 95 % des valeurs moyennes 10 min sur une semaine dans la plage BT", "value": "230 V ±10 % (207–253 V)", "unit": "V", "scope": "BT, France métropolitaine", "source": {"title": "NF EN 50160 (clause BT) + arrêté du 24/12/2007", "reference": "NF EN 50160 ; arrêté 24/12/2007", "url": "https://www.afnor.org/", "effectiveDate": "en vigueur", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": "Critère normatif NF EN 50160 — distinct du critère réglementaire CMA (1 sortie de plage/an)"}}, {"id": "tension_tri_nominale", "label": "Tension nominale triphasé BT", "value": "400 V", "unit": "V", "scope": "BT", "source": {"title": "NF EN 50160", "reference": "EN 50160", "url": "https://www.afnor.org/", "effectiveDate": "en vigueur", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": "410 V est une valeur historique"}}, {"id": "tension_hta", "label": "Tension HTA de référence", "value": "20 kV (tension contractuelle Uc)", "unit": "kV", "scope": "HTA, contrats", "source": {"title": "Arrêté du 24/12/2007, contrats CARD/CART", "reference": "arrêté 24/12/2007", "url": "https://www.legifrance.gouv.fr/", "effectiveDate": "en vigueur", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": ""}}, {"id": "coupure_ctb", "label": "Coupure très brève (CTB)", "value": "< 1 s, Ur < 10 % Uc", "unit": "s / % Uc", "scope": "classification CRE", "source": {"title": "CRE — présentation des réseaux ; arrêté 24/12/2007", "reference": "arrêté 24/12/2007 art. 2", "url": "https://www.cre.fr/", "effectiveDate": "en vigueur", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": "CTB non comptabilisée comme coupure dans les indicateurs réglementaires"}}, {"id": "coupure_cb", "label": "Coupure brève (CB)", "value": "1 s à 3 min", "unit": "s", "scope": "classification CRE", "source": {"title": "arrêté du 24/12/2007", "reference": "art. 2", "url": "https://www.legifrance.gouv.fr/", "effectiveDate": "en vigueur", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": ""}}, {"id": "coupure_cl", "label": "Coupure longue (CL)", "value": "> 3 min", "unit": "min", "scope": "classification CRE", "source": {"title": "arrêté du 24/12/2007", "reference": "art. 2", "url": "https://www.legifrance.gouv.fr/", "effectiveDate": "en vigueur", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": "frontière 3 min selon la convention retenue"}}, {"id": "creux_tension", "label": "Creux de tension", "value": "Ur entre 1 % et 90 % de Uc, 10 ms à 3 min", "unit": "% Uc / ms", "scope": "NF EN 50160 / CRE", "source": {"title": "NF EN 50160", "reference": "EN 50160", "url": "https://www.afnor.org/", "effectiveDate": "en vigueur", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": ""}}, {"id": "cma_seuils", "label": "Seuils « client mal alimenté » (année)", "value": "> 6 CL, ou > 35 CB, ou > 780 min cumulées de CL, ou 1 sortie de plage de tension", "unit": "nb / min", "scope": "décret Qualité → Code énergie D. 322-1 à D. 322-10", "source": {"title": "Code de l'énergie D. 322-1 à D. 322-10 (ex-décret 2007-1826) + arrêté 24/12/2007", "reference": "D. 322-1 s.", "url": "https://www.legifrance.gouv.fr/", "effectiveDate": "en vigueur", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": "CMA tension = 1 sortie de plage de tension dans l'année (hors circonstances exceptionnelles), valeurs moyennes 10 min au point de livraison — ne pas confondre avec le critère 95 %/semaine de la NF EN 50160"}}, {"id": "cma_pourcentages", "label": "Seuils de CMA à l'échelle de la concession", "value": "5 % (continuité) → PEIM ; 3 % (tension)", "unit": "%", "scope": "concession", "source": {"title": "arrêté du 24/12/2007 modifié", "reference": "arrêté 24/12/2007", "url": "https://www.legifrance.gouv.fr/", "effectiveDate": "depuis 01/01/2013 (décret 28/08/2012)", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": ""}}, {"id": "critere_b", "label": "Critère B (durée moyenne de coupure par client BT, CL uniquement)", "value": "objectif TURPE 7 : 61,61 min (2025), 60,45 min (2028)", "unit": "min/an", "scope": "national, TURPE 7", "source": {"title": "Délibération CRE n° 2025-78 (TURPE 7 HTA-BT)", "reference": "2025-78", "url": "https://www.cre.fr/", "effectiveDate": "depuis 01/08/2025", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": "à actualiser chaque année"}}, {"id": "indemnisation_declenchement", "label": "Indemnisation forfaitaire : déclenchement", "value": "> 5 h imputables au réseau public ; tranches de 5 h agrégées par incident ; plafond 40 tranches (200 h)", "unit": "h", "scope": "tous clients, y compris événements exceptionnels (sauf exclusion 20 %)", "source": {"title": "Délibération CRE n° 2025-78 (TURPE 7) § 10.2 ; mécanisme issu de la délibération du 21/01/2021 (annexe 7)", "reference": "TURPE 7 § 10.2", "url": "https://www.cre.fr/", "effectiveDate": "01/08/2025", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": ""}}, {"id": "indemnisation_bareme", "label": "Barème indemnisation par tranche de 5 h", "value": "BT ≤ 36 kVA : 2 € HT/kVA (puissance souscrite) ; BT > 36 kVA et HTA : 3,5 € HT/kVA de puissance souscrite pondérée", "unit": "€ HT / kVA / tranche", "scope": "TURPE 7 ; C5 : pondérée = souscrite (pas de dénivelé)", "source": {"title": "Délibération CRE n° 2025-78 (TURPE 7) § 10.2", "reference": "TURPE 7 § 10.2", "url": "https://www.cre.fr/", "effectiveDate": "01/08/2025", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": "notion de dénivelé/puissance pondérée : référentiel interne à valider (V08)"}}, {"id": "indemnisation_exclusion_20", "label": "Exclusion de la pénalité forfaitaire", "value": "> 20 % de l'ensemble des consommateurs finals alimentés directement ou indirectement par le réseau public de transport, territoire métropolitain continental", "unit": "%", "scope": "TURPE 7 § 10.2", "source": {"title": "Délibération CRE n° 2025-78 (TURPE 7) § 10.2", "reference": "TURPE 7 § 10.2", "url": "https://www.cre.fr/", "effectiveDate": "01/08/2025", "checkedDate": "2026-12-10"}, "validation": {"status": "vérifié sur source officielle", "notes": ""}}, {"id": "evenement_exceptionnel", "label": "Événement exceptionnel (indicateurs)", "value": "> 100 000 clients coupés", "unit": "clients", "scope": "indicateurs qualité ; force majeure juridique = appréciation au cas par cas", "source": {"title": "textes TURPE / CRE", "reference": "TURPE", "url": "https://www.cre.fr/", "effectiveDate": "en vigueur", "checkedDate": "2026-12-10"}, "validation": {"status": "à valider", "notes": "ne pas confondre qualification d'événement exceptionnel et force majeure juridique"}}, {"id": "directive_produits", "label": "Directive responsabilité produits défectueux", "value": "85/374/CEE jusqu'au 08/12/2026 ; (UE) 2024/2853 à partir du 09/12/2026", "unit": "-", "scope": "UE ; transposition FR à valider", "source": {"title": "Directive (UE) 2024/2853, EUR-Lex", "reference": "JOUE L 2024/2853", "url": "https://eur-lex.europa.eu/", "effectiveDate": "09/12/2026", "checkedDate": "2026-12-10"}, "validation": {"status": "à valider", "notes": "V10 : dispositions transitoires / transposition"}}, {"id": "clients_types", "label": "Segmentation clients", "value": "C5 ≤ 36 kVA (tarif Bleu) ; C4 36–250 kVA (historique) ; C3 n'existe plus (HTA sur index non autorisé) ; C2 = sites HTA en contrat unique ; C1 = contrat CARD", "unit": "-", "scope": "terminologie interne", "source": {"title": "pratique métier", "reference": "-", "url": "", "effectiveDate": "2026", "checkedDate": "2026-12-10"}, "validation": {"status": "à valider", "notes": "V07"}}, {"id": "elagage", "label": "Responsabilités d'élagage", "value": "selon la configuration de l'ouvrage et la réglementation applicable", "unit": "-", "scope": "lignes HTA/BT", "source": {"title": "à préciser", "reference": "", "url": "", "effectiveDate": "", "checkedDate": "2026-12-10"}, "validation": {"status": "à valider", "notes": "V01/V02 : référent prévention/sécurité"}}, {"id": "prevenance_travaux", "label": "Délais de prévenance des coupures programmées", "value": "non chiffré ici", "unit": "j", "scope": "selon type de client et contrat", "source": {"title": "à préciser", "reference": "", "url": "", "effectiveDate": "", "checkedDate": "2026-12-10"}, "validation": {"status": "à valider", "notes": "V03"}}], "params": {"bt_plage_min_v": 207, "bt_plage_max_v": 253, "ctb_max_ms": 1000, "cb_max_ms": 180000, "ur_coupure_pct": 10, "creux_ur_min_pct": 1, "creux_ur_max_pct": 90, "creux_min_ms": 10, "creux_max_ms": 180000, "indem_tranche_h": 5, "indem_plafond_tranches": 40, "indem_eur_kva_le36": 2, "indem_eur_kva_gt36": 3.5, "indem_seuil_kva": 36}};/*QF_REF_END*/
 init();go(0);
 </script>
