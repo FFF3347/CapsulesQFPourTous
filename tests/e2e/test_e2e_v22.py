@@ -209,9 +209,7 @@ def test_hors_ligne_toutes_pages(browser):
 
 
 # ---------------------------------------------------------------- A30 accessibilite axe-core
-@pytest.mark.parametrize('f', ['index.html', 'bilan-avance.html', 'diagnostic.html',
-                               'QF_capsule1_electricite_produit.html', 'QF_capsule12_tenue_tension.html',
-                               'QF_capsule22_qualifier_evenement.html'])
+@pytest.mark.parametrize('f', PAGES)
 def test_axe_core(browser, http_base, f):
     ctx, page, _ = open_clean(browser, http_base + '/' + f)
     page.add_script_tag(path=AXE)

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tableau de bord de validation — Capsules QF V2.2 RC2</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:1100px;margin:20px auto;padding:0 14px;color:#1a2233}
+h1{font-size:1.5rem} .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0;padding:10px;background:#f1f5f9;border-radius:8px}
+select,input,textarea,button{font:inherit;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px}
+button{cursor:pointer;background:#1d4ed8;color:#fff;border:0}
+button.ghost{background:#fff;color:#1d4ed8;border:1px solid #1d4ed8}
+.fiche{border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin:12px 0}
+.fiche h2{font-size:1.1rem;margin:0 0 6px}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.8rem;margin-right:6px}
+.catA{background:#dcfce7}.catB{background:#fef9c3}.catC{background:#fee2e2}
+.risque{background:#e0e7ff}
+table{border-collapse:collapse;width:100%;margin:6px 0}td{border-top:1px solid #e2e8f0;padding:5px 6px;vertical-align:top}td:first-child{width:200px;font-weight:600;color:#475569}
+.dec{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1}
+#prog{font-weight:700}
+@media print{.bar,.dec button,.no-print{display:none}.fiche{page-break-inside:avoid}}
+</style></head><body>
+<h1>Tableau de bord de validation métier — Capsules QF V2.2 RC2</h1>
+<p>Outil <b>hors ligne</b> de préparation et de validation — distinct du portail pédagogique. Aucune transmission vers un serveur ; les décisions restent en local (export JSON possible). <b>Aucune décision n'est pré-remplie.</b> Source : <code>docs/DOSSIER_VALIDATION_METIER.md</code>.</p>
+<div class="bar">
+ <label>Domaine <select id="fDom"><option value="">Tous</option></select></label>
+ <label>Risque <select id="fRisk"><option value="">Tous</option></select></label>
+ <label>Catégorie <select id="fCat"><option value="">Toutes</option><option value="A">A — vérifiable publiquement</option><option value="B">B — complément métier</option><option value="C">C — validation interne impérative</option></select></label>
+ <label>Décision <select id="fDec"><option value="">Toutes</option><option>validé</option><option>à corriger</option><option>à compléter</option><option>en attente</option></select></label>
+ <span id="prog"></span>
+ <button id="bExport">Exporter JSON</button>
+ <button class="ghost" id="bImport">Importer JSON</button><input type="file" id="fImport" accept="application/json" hidden>
+ <button class="ghost" onclick="window.print()">Imprimer</button>
+</div>
+<div id="list"></div>
+<script>
+var FICHES=[{"id": "V01", "titre": "Responsabilités d'élagage", "question": "quelles sont les responsabilités d'élagage selon la configuration de l'ouvrage (lignes HTA/BT, domaine public/privé) ?", "capsules": "capsule 23 (élagage), capsule 4 (végétation)", "actuelle": "« responsabilités selon la configuration de l'ouvrage et la réglementation applicable »", "proposee": "à définir par le référent prévention (ex. seuils de distance, périodicité, qui mandate)", "source": "réglementation applicable (à citer précisément) + référentiel interne prévention", "reference": "à compléter", "risque": "Élevé", "validateur": "référent prévention/sécurité", "cat": "C", "domaine": "Prévention"}, {"id": "V02", "titre": "Distances de sécurité et consignes officielles", "question": "quelles distances de sécurité et consignes officielles intégrer (fil tombé, arc, incendie) ?", "capsules": "capsule 23 (consignes « ne jamais toucher/arroser »), diagnostic (situation « danger »)", "actuelle": "consignes de bon sens (s'éloigner, signaler, ne jamais arroser/toucher)", "proposee": "intégrer les consignes officielles exactes du référentiel sécurité", "source": "référentiel prévention/sécurité Enedis", "reference": "à compléter", "risque": "Élevé", "validateur": "référent prévention/sécurité", "cat": "C", "domaine": "Prévention"}, {"id": "V03", "titre": "Délais de prévenance des coupures programmées", "question": "quels délais de prévenance selon le type de client, les modalités et les exceptions ?", "capsules": "capsule 9 (coupures programmées), référentiel JSON `prevenance_travaux`", "actuelle": "« non chiffré ici — à valider métier »", "proposee": "chiffrer par segment client (C5/C4/C2/C1) et type de travaux", "source": "contrats CARD/CART, TURPE, procédure interne", "reference": "à compléter", "risque": "Moyen", "validateur": "référent qualité de service", "cat": "B", "domaine": "Qualité de service"}, {"id": "V04", "titre": "Règle de décompte des coupures (fenêtres temporelles)", "question": "quelles fenêtres temporelles de décompte par contrat et par indicateur (CARD : 2 min avant / 1 h après) ?", "capsules": "capsule 11 (recherche de défaut), capsule 20 (cadre réglementaire)", "actuelle": "« règle CARD précisée (fenêtres 2 min / 1 h) ; ne pas généraliser aux autres indicateurs »", "proposee": "lister les règles par contrat/indicateur si elles diffèrent", "source": "contrat CARD, textes TURPE/CRE", "reference": "à compléter", "risque": "Moyen", "validateur": "référent QF / juridique", "cat": "B", "domaine": "QF / juridique"}, {"id": "V05", "titre": "Noms d'équipes internes et organisations DR", "question": "ACIS, AARC, MOAD, COACH, IP, Agence végétation, Hypervision, Bases AI — noms et périmètres exacts pour la DR 40/64/65 ?", "capsules": "capsules 7, 3, 22 (tableaux « qui contacter »)", "actuelle": "noms internes + « Toute la DR (40, 64, 65) » avec note « exemple local, organisations variables »", "proposee": "valider ou corriger chaque nom/périmètre dans l'annuaire interne", "source": "annuaire interne / RH", "reference": "à compléter", "risque": "Faible à Moyen", "validateur": "annuaire interne / RH", "cat": "C", "domaine": "Organisation interne"}, {"id": "V06", "titre": "Cycles de ré-enclenchement selon le taux de souterrain", "question": "règle exacte des cycles (R + L1/L2) selon le taux de souterrain (95 % / 70 %) ?", "capsules": "capsule 3 (« rapides »)", "actuelle": "« plus de 95 % de souterrain : déclenchement définitif direct ; entre 70 et 95 % : un cycle lent L1 puis définitif ; moins de 70 % : cycle complet R + L1 »", "proposee": "confirmer les seuils et la séquence auprès de la conduite HTA", "source": "procédure conduite HTA", "reference": "à compléter", "risque": "Moyen", "validateur": "conduite HTA", "cat": "C", "domaine": "Exploitation HTA"}, {"id": "V07", "titre": "Seuils CMA et zones EMERAUDE", "question": "seuils CMA exacts (6 CL / 35 CB / 780 min / 1 sortie de plage ; 5 % continuité → PEIM ; 3 % tension) et périmètre des zones EMERAUDE ?", "capsules": "capsules 5, 8, 12, référentiel JSON `cma_seuils`, `cma_pourcentages`", "actuelle": "seuils tels que listés, source décret 2007-1826 → Code de l'énergie D. 322-1 à D. 322-10 + arrêté 24/12/2007", "proposee": "à confirmer, notamment la distinction CMA tension (1 sortie/an) vs NF EN 50160 (95 %/semaine) — clarifiée en V2.2 (A27)", "source": "Code de l'énergie D. 322-1 à D. 322-10, arrêté du 24/12/2007 modifié", "reference": "D. 322-1 s. ; arrêté 24/12/2007 (version consolidée)", "risque": "Élevé", "validateur": "CRE / référent QF", "cat": "B", "domaine": "Réglementation"}, {"id": "V08", "titre": "Barème d'indemnisation et puissance souscrite pondérée", "question": "barème exact (2 € HT/kVA ≤ 36 kVA ; 3,5 € HT/kVA pondérée > 36 kVA et HTA) et définition opérationnelle de la puissance pondérée (dénivelé marché d'affaires) ?", "capsules": "capsules 6, 8, 24, simulateur indemnisation, référentiel JSON `indemnisation_bareme`", "actuelle": "« BT ≤ 36 kVA : 2 € HT/kVA (puissance souscrite) ; BT > 36 kVA et HTA : 3,5 € HT/kVA de puissance souscrite pondérée ; C5 : pondérée = souscrite »", "proposee": "préciser le calcul de la pondération pour les clients en dénivelé (ex. irriguants)", "source": "délibération CRE n° 2025-78 (TURPE 7) § 10.2 + référentiel interne dénivelé", "reference": "TURPE 7 § 10.2 (01/08/2025)", "risque": "Élevé", "validateur": "délibération CRE + référentiel interne", "cat": "B", "domaine": "Indemnisation"}, {"id": "V09", "titre": "Chiffres TURPE 7 (critère B, résultats annuels)", "question": "objectifs à jour (critère B 61,61 min en 2025, 60,45 min en 2028) et résultats 2025 à intégrer ?", "capsules": "capsule 5, référentiel JSON `critere_b`", "actuelle": "« objectif TURPE 7 : 61,61 min (2025), 60,45 min (2028) — à actualiser chaque année »", "proposee": "mise à jour annuelle systématique", "source": "délibérations CRE TURPE", "reference": "CRE n° 2025-78", "risque": "Faible", "validateur": "CRE", "cat": "A", "domaine": "Réglementation"}, {"id": "V10", "titre": "Directive (UE) 2024/2853 (responsabilité produits défectueux)", "question": "dispositions transitoires, transposition française et produits concernés au 09/12/2026 ?", "capsules": "capsule 1, capsule 24, référentiel JSON `directive_produits`", "actuelle": "« 85/374/CEE jusqu'au 08/12/2026 ; (UE) 2024/2853 à partir du 09/12/2026 »", "proposee": "préciser la transposition nationale et le périmètre", "source": "EUR-Lex JOUE L 2024/2853 + droit français de transposition", "reference": "JOUE L 2024/2853", "risque": "Élevé", "validateur": "référent juridique", "cat": "B", "domaine": "Juridique"}, {"id": "V11", "titre": "Droit de diffusion des logos/illustrations du support interne 03/2025", "question": "le support « La QF pour tous » (03/2025) et ses illustrations peuvent-ils être diffusés tels quels ?", "capsules": "toutes (pied « Illustrations et formulations : support “La QF pour tous”. Liens à contrôler avant diffusion. »)", "actuelle": "mentions de source + avertissement de contrôle avant diffusion", "proposee": "après validation, retirer/reformuler la mention", "source": "propriétaire du support interne", "reference": "à compléter", "risque": "Moyen", "validateur": "propriétaire du support", "cat": "C", "domaine": "Droits de diffusion"}, {"id": "V12", "titre": "Données Linky : granularités, accès, durées de conservation", "question": "quelles granularités de courbes, quels accès (client/GRD/tiers) et quelles durées de conservation (RGPD) ?", "capsules": "capsule 21, diagnostic (flicker)", "actuelle": "« courbe à la demi-heure ; données personnelles (RGPD) ; accès via l'espace client ; la courbe 30 min ne détecte pas nécessairement un creux bref »", "proposee": "compléter avec les durées de conservation et les droits d'accès détaillés", "source": "CNIL / DPO, contrat d'accès aux données", "reference": "à compléter", "risque": "Moyen", "validateur": "CNIL / DPO", "cat": "B", "domaine": "Données personnelles"}];
+var state={};
+function save(){try{localStorage.setItem('qf_validation_v22',JSON.stringify(state));}catch(e){}}
+function load(){try{var s=localStorage.getItem('qf_validation_v22');if(s)state=JSON.parse(s);}catch(e){}}
+load();
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){
+ var fd=document.getElementById('fDom').value, fr=document.getElementById('fRisk').value,
+     fc=document.getElementById('fCat').value, fdec=document.getElementById('fDec').value;
+ var n=0, tot=FICHES.length, done=0, el=document.getElementById('list'); el.innerHTML='';
+ FICHES.forEach(function(f){
+  var st=state[f.id]||{};
+  if(st.decision==='validé')done++;
+  if(fd&&f.domaine!==fd)return; if(fr&&f.risque!==fr)return; if(fc&&f.cat!==fc)return;
+  if(fdec&&(st.decision||'en attente')!==fdec)return;
+  n++;
+  var d=document.createElement('div'); d.className='fiche';
+  d.innerHTML='<h2>'+esc(f.id)+' — '+esc(f.titre)+
+   ' <span class="badge cat'+f.cat+'">cat. '+f.cat+'</span><span class="badge risque">'+esc(f.risque)+'</span></h2>'+
+   '<table>'+
+   '<tr><td>Question à arbitrer</td><td>'+esc(f.question)+'</td></tr>'+
+   '<tr><td>Capsules concernées</td><td>'+esc(f.capsules)+'</td></tr>'+
+   '<tr><td>Formulation actuelle</td><td>'+esc(f.actuelle)+'</td></tr>'+
+   '<tr><td>Formulation recommandée</td><td>'+esc(f.proposee)+'</td></tr>'+
+   '<tr><td>Source / référence</td><td>'+esc(f.source)+' — '+esc(f.reference)+'</td></tr>'+
+   '<tr><td>Validateur pressenti (rôle)</td><td>'+esc(f.validateur)+'</td></tr></table>'+
+   '<div class="dec">Décision : <select data-id="'+f.id+'" class="dec-sel"><option value="">— en attente —</option><option>validé</option><option>à corriger</option><option>à compléter</option></select>'+
+   ' Commentaire : <input data-id="'+f.id+'" class="dec-com" value="'+esc(st.comment||'')+'" size="30">'+
+   ' Date : <input data-id="'+f.id+'" class="dec-date" type="date" value="'+esc(st.date||'')+'"></div>';
+  el.appendChild(d);
+  var sel=d.querySelector('.dec-sel'); sel.value=st.decision||'';
+  sel.onchange=function(){state[f.id]=state[f.id]||{};state[f.id].decision=sel.value;save();render();};
+  d.querySelector('.dec-com').oninput=function(){state[f.id]=state[f.id]||{};state[f.id].comment=this.value;save();};
+  d.querySelector('.dec-date').onchange=function(){state[f.id]=state[f.id]||{};state[f.id].date=this.value;save();};
+ });
+ document.getElementById('prog').textContent='Avancement : '+done+'/'+tot+' validées — '+n+' fiche(s) affichée(s)';
+}
+['fDom','fRisk','fCat','fDec'].forEach(function(id){document.getElementById(id).onchange=render;});
+(function(){
+ var doms={},risks={};
+ FICHES.forEach(function(f){doms[f.domaine]=1;risks[f.risque]=1;});
+ Object.keys(doms).sort().forEach(function(x){var o=document.createElement('option');o.textContent=x;document.getElementById('fDom').appendChild(o);});
+ Object.keys(risks).sort().forEach(function(x){var o=document.createElement('option');o.textContent=x;document.getElementById('fRisk').appendChild(o);});
+})();
+document.getElementById('bExport').onclick=function(){
+ var blob=new Blob([JSON.stringify({version:'2.2-RC2',exportedAt:new Date().toISOString(),decisions:state},null,2)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='validation-capsules-qf.json';a.click();
+};
+document.getElementById('bImport').onclick=function(){document.getElementById('fImport').click();};
+document.getElementById('fImport').onchange=function(){
+ var r=new FileReader(); r.onload=function(){try{var d=JSON.parse(r.result); state=d.decisions||d; save(); render();}catch(e){alert('JSON invalide');}}; r.readAsText(this.files[0]);
+};
+render();
+</script></body></html>

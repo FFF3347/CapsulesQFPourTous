@@ -28,6 +28,11 @@ externes bloquées) ; liens internes ; responsive 320/375/768/1024/1440 px ; nav
 ZIP : SHA-256 par membre vs dépôt + test après extraction. Captures d'écran dans `tests/e2e/artifacts/`.
 CI : `.github/workflows/e2e.yml` (Chromium uniquement en CI ; Firefox/WebKit possibles en local).
 
+## V2.2 RC2 — ajouts
+- axe-core sur **27/27 pages** : 0 violation (rapports `tests/e2e/artifacts/axe-*.json`). Voir `docs/RAPPORT_ACCESSIBILITE.md` (aucune conformité RGAA revendiquée).
+- `tests/e2e/test_browsers.py` : smoke multi-navigateurs (BROWSERS env) — Chromium exécuté localement ; Firefox/WebKit en CI (dépendances système manquantes dans le sandbox, documenté dans `docs/RAPPORT_COMPATIBILITE_NAVIGATEURS.md`).
+- `tools/test_mutation.py` étendu à l'indemnisation (capsule 6) : PASS.
+
 ## V2.2 RC1 — ajouts
 - `tools/test_mutation.py` : test de mutation du référentiel en copie isolée (simD/simA consomment `QF_REF.params` ; restore sans résidu ; dépôt réel intact par hash) — **PASS**.
 - `tests/e2e/test_e2e_v22.py` (A29/A30) : quiz des 24 capsules, bilans 10/20/64 (score exact + familles + liens), cas limites des 5 simulateurs, interactions clavier/curseur, responsive 27 pages × 5 largeurs, ZIP extrait fonctionnel, hors ligne 27 pages, axe-core 4.14.1 (vendorisé dans `tests/e2e/vendor/`) sur 6 pages : **0 violation** après correction de la hiérarchie de titres. Fixtures navigateur/HTTP centralisées dans `tests/e2e/conftest.py`.

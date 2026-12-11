@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## v2.2 RC2 — branche `v2-fiabilisation-industrialisation` (PR #1, non fusionnée)
+- LOT 1 : `docs/RAPPORT_VERIFICATION_DOCUMENTAIRE.md` — références publiques vérifiées (Légifrance, CRE 2025-78, EUR-Lex 2024/2853, CNIL 2012-404, Enedis/AFNOR publics) pour V01–V12 ; normes payantes citées sans contournement ; vérification documentaire ≠ approbation métier.
+- LOT 2 : `docs/SYNTHESE_ARBITRAGES.md` — classement A/B/C (1 A, 6 B, 5 C) + propositions de décision argumentées ; cohérence V06 vérifiée.
+- LOT 3 : `docs/RAPPORT_CONFIDENTIALITE_DIFFUSION.md` — **GitHub Pages actif et public** sur la branche V2 (fff3347.github.io/CapsulesQFPourTous/) ; contenus internes exposés listés (équipes, DR 40/64/65, exemple industriel, docs/) ; recommandations sans action (visibilité inchangée).
+- LOT 4 : axe-core 27/27 pages 0 violation (`docs/RAPPORT_ACCESSIBILITE.md`) ; smoke multi-navigateurs Chromium/Firefox/WebKit en CI (`tests/e2e/test_browsers.py`, `docs/RAPPORT_COMPATIBILITE_NAVIGATEURS.md`) ; mutation étendue à l'indemnisation (capsule 6 `ind()` lit `QF_REF.params`) — PASS.
+- LOT 5 : `docs/tableau-de-bord-validation.html` — outil hors ligne (filtres domaine/risque/catégorie/décision, décisions+commentaire+date, avancement, export/import JSON, impression) ; testé en navigateur, aucune décision pré-remplie.
+- CI : `e2e.yml` installe chromium+firefox+webkit et lance le smoke multi-navigateurs.
+
 ## v2.2 RC1 — branche `v2-fiabilisation-industrialisation` (PR #1, non fusionnée)
 - **A27** : distinction explicite CMA réglementaire (1 sortie de plage/an) vs NF EN 50160 (95 % des moyennes 10 min/semaine) dans capsules 5/12, diagnostic, quiz bilan et référentiel JSON (params ajoutés).
 - **A28** : simulateurs simD/simA consomment `QF_REF.params` ; `tools/test_mutation.py` (copie isolée, restore, hash dépôt) : PASS.

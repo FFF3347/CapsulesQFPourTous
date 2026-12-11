@@ -337,6 +337,11 @@
     "creux_ur_min_pct": 1,
     "creux_ur_max_pct": 90,
     "creux_min_ms": 10,
-    "creux_max_ms": 180000
+    "creux_max_ms": 180000,
+    "indem_tranche_h": 5,
+    "indem_plafond_tranches": 40,
+    "indem_eur_kva_le36": 2,
+    "indem_eur_kva_gt36": 3.5,
+    "indem_seuil_kva": 36
   }
 }
