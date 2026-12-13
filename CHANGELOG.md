@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## V2.2 RC2+ — sécurité CI (branche vibe/titre-capsules-9plus-6a39ed)
+- Scan Semgrep `auto` exécuté localement : 7 warnings (tags d'actions flottants `@v4` dans les workflows) → **corrigés** (actions épinglées par SHA complet) ; rescan : 0 finding. Aucun problème XSS/JS détecté dans les 27 pages HTML.
+- Nouveau workflow `.github/workflows/security.yml` (semgrep auto, non bloquant, artefact JSON) sur PR et push.
+
 ## V2.2 RC2+ — en-tête persistant sur tous les écrans (branche vibe/titre-capsules-9plus-6a39ed)
 - Le `<header>` (logo + Accueil + sous-titre) était à l'intérieur de la 1re section : invisible dès l'écran 2. Sorti hors des sections dans les 18 pages concernées (capsules 8–24, bilan, diagnostic). Vérifié : header visible sur **tous les écrans des 26 pages**, 0 erreur JS, e2e 137/137 PASS.
 
