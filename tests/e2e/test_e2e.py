@@ -229,7 +229,7 @@ def test_liens_internes(browser, http_base):
     ctx, page, _ = open_clean(browser, http_base + '/index.html')
     hrefs = page.eval_on_selector_all('a[href]', 'els => els.map(e => e.getAttribute("href"))')
     for h in hrefs:
-        if h and h.endswith('.html'):
+        if h and h.endswith('.html') and not h.startswith('http'):
             r = page.request.get(http_base + '/' + h)
             assert r.ok, 'lien casse: %s (%d)' % (h, r.status)
     ctx.close()
