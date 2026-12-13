@@ -1,0 +1,20 @@
+name: security (semgrep, non bloquant)
+on:
+  pull_request:
+  push:
+    branches: [main, vibe/*]
+permissions: {contents: read}
+jobs:
+  semgrep:
+    name: Scan semgrep (auto)
+    runs-on: ubuntu-latest
+    continue-on-error: true   # scan informatif : ne bloque pas la PR
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.x'}
+      - run: python3 -m pip install semgrep
+      - run: semgrep scan --config auto --json --output semgrep-results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with: {name: semgrep-results, path: semgrep-results.json}

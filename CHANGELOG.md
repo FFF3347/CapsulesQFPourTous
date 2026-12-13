@@ -1,4 +1,24 @@
+## [2.2 RC2+] — 13/12/2026 — Fiche V10 : corrections réglementaires (directive (UE) 2024/2853)
+- Distinction systématique : échéance européenne 09/12/2026 (art. 22) / dispositions transitoires (art. 2 champ temporel, art. 21 abrogation 85/374/CEE avec maintien pour produits antérieurs) / application effective en droit français à confirmer / PJL Sénat nº 192 déposé le 25/11/2026 (projet, non adopté), art. 25 : habilitation à transposer par ordonnance dans les 9 mois suivant la promulgation (habilitation ≠ transposition).
+- Capsules 1 et 24 : nouvelle formulation pédagogique (art. 1245-2 Code civil « l'électricité est considérée comme un produit ») ; quiz capsule 1 actualisé ; sources mises à jour (EUR-Lex ELI, Sénat, Code civil) dans les 27 pages.
+- JSON `directive_produits` : value/reference/effectiveDate/checkedDate/notes selon spec ; statut « à valider » conservé ; 3 sources officielles ajoutées (Sénat ×2, Code civil).
+- Docs synchronisées (dossier MD + HTML, synthèse — V10 reste catégorie B, risque Élevé, référent juridique, aucune décision renseignée, rapports, tableau de bord, README). QF_REF resynchronisé (27 pages) ; ZIP régénéré.
+
+## [2.2 RC2+] — 11/12/2026 — Sources cliquables A/B
+- Contrôle web final des fiches A/B (V03, V04, V07, V08, V09, V10, V12) sur sources publiques officielles (Légifrance, CRE, EUR-Lex, CNIL, Enedis).
+- `src/data/qf-referentiel.json` : URL profonde par règle + nouveau bloc `sources_officielles` (17 liens vérifiés) ; réinjection QF_REF dans les 27 pages.
+- Produit : bloc « Sources officielles » (12 liens cliquables) ajouté dans les 26 pages capsules/bilan/diagnostic + section dédiée sur le portail.
+- Docs : liens directs ajoutés dans DOSSIER_VALIDATION_METIER.md (fiches A/B), SYNTHESE_ARBITRAGES.md, README.md.
+- Aucune décision humaine préremplie ; normes payantes (NF EN 50160) citées, non contournées.
+
 # CHANGELOG
+
+## V2.2 RC2+ — finition visuelle « glamour » (branche vibe/titre-capsules-9plus-6a39ed)
+- Portail : bandeau d'en-tête en dégradé bleu, cartes avec hover (lift + ombre), focus visible (outline ambre), `prefers-reduced-motion` respecté. Capsules/bilan/diagnostic : en-tête en dégradé subtil, hover cartes, focus visible. 100 % CSS inline (hors ligne, aucune police externe). Vérifié en captures : sobre/pro, axe 27/27 pages = 0 violation (contraste OK), e2e 137/137 PASS.
+
+## V2.2 RC2+ — sécurité CI (branche vibe/titre-capsules-9plus-6a39ed)
+- Scan Semgrep `auto` exécuté localement : 7 warnings (tags d'actions flottants `@v4` dans les workflows) → **corrigés** (actions épinglées par SHA complet) ; rescan : 0 finding. Aucun problème XSS/JS détecté dans les 27 pages HTML.
+- Nouveau workflow `.github/workflows/security.yml` (semgrep auto, non bloquant, artefact JSON) sur PR et push.
 
 ## V2.2 RC2+ — en-tête persistant sur tous les écrans (branche vibe/titre-capsules-9plus-6a39ed)
 - Le `<header>` (logo + Accueil + sous-titre) était à l'intérieur de la 1re section : invisible dès l'écran 2. Sorti hors des sections dans les 18 pages concernées (capsules 8–24, bilan, diagnostic). Vérifié : header visible sur **tous les écrans des 26 pages**, 0 erreur JS, e2e 137/137 PASS.

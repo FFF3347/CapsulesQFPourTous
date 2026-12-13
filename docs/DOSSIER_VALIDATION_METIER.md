@@ -41,6 +41,7 @@ Légende des risques : **Élevé** = engage la responsabilité juridique/sécuri
 - **Formulation alternative proposée** : chiffrer par segment client (C5/C4/C2/C1) et type de travaux
 - **Source documentaire** : contrats CARD/CART, TURPE, procédure interne
 - **Référence exacte** : à compléter
+- **Lien direct (vérifié le 11/12/2026)** : Enedis — coupure de courant (prévenance pratiquée ≥ 5 jours ouvrés) : https://www.enedis.fr/reagir-coupure-de-courant ; Code de l’énergie D. 322-10 : https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000023983208/LEGISCTA000031748541/2019-10-11 (article exact à compléter par le référent)
 - **Niveau de risque** : Moyen
 - **Validateur pressenti** : référent qualité de service
 - **Décision** : ☐ validé ☐ rejeté ☐ à compléter
@@ -54,6 +55,7 @@ Légende des risques : **Élevé** = engage la responsabilité juridique/sécuri
 - **Formulation alternative proposée** : lister les règles par contrat/indicateur si elles diffèrent
 - **Source documentaire** : contrat CARD, textes TURPE/CRE
 - **Référence exacte** : à compléter
+- **Lien direct (vérifié le 11/12/2026)** : Modèle de contrat CARD (Enedis) : https://www.enedis.fr/media/1895/download ; annexe CG CARD-I HTA (CRE 2025-94) : https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250327_2025-94_CARD-I_HTA_Enedis_Annexe_CG.pdf ; arrêté du 18/02/2010 (coupures secondaires < 1 h) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021867732
 - **Niveau de risque** : Moyen
 - **Validateur pressenti** : référent QF / juridique
 - **Décision** : ☐ validé ☐ rejeté ☐ à compléter
@@ -93,6 +95,7 @@ Légende des risques : **Élevé** = engage la responsabilité juridique/sécuri
 - **Formulation alternative proposée** : à confirmer, notamment la distinction CMA tension (1 sortie/an) vs NF EN 50160 (95 %/semaine) — clarifiée en V2.2 (A27)
 - **Source documentaire** : Code de l'énergie D. 322-1 à D. 322-10, arrêté du 24/12/2007 modifié
 - **Référence exacte** : D. 322-1 s. ; arrêté 24/12/2007 (version consolidée)
+- **Lien direct (vérifié le 11/12/2026)** : Code de l’énergie D. 322-1 à D. 322-10 : https://www.legifrance.gouv.fr/codes/id/LEGISCTA000031748521 ; décret n° 2007-1826 : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000017754536/2020-11-16/ ; arrêté du 24/12/2007 : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000017755016 ; arrêté modificatif du 07/01/2013 (art. 7 : 6 CL / 35 CB / 780 min) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000026952055
 - **Niveau de risque** : Élevé (obligation réglementaire)
 - **Validateur pressenti** : CRE / référent QF
 - **Décision** : ☐ validé ☐ rejeté ☐ à compléter
@@ -106,6 +109,7 @@ Légende des risques : **Élevé** = engage la responsabilité juridique/sécuri
 - **Formulation alternative proposée** : préciser le calcul de la pondération pour les clients en dénivelé (ex. irriguants)
 - **Source documentaire** : délibération CRE n° 2025-78 (TURPE 7) § 10.2 + référentiel interne dénivelé
 - **Référence exacte** : TURPE 7 § 10.2 (01/08/2025)
+- **Lien direct (vérifié le 11/12/2026)** : Délibération CRE n° 2025-78 du 13/03/2025 (TURPE 7 HTA-BT, § 10.2) : https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250313_2025-78_Post-CSE_TURPE_7_HTA-BT.pdf ; page Enedis indemnisation > 5 h : https://www.enedis.fr/reagir-coupure-de-courant
 - **Niveau de risque** : Élevé (montants versés aux clients)
 - **Validateur pressenti** : délibération CRE + référentiel interne
 - **Décision** : ☐ validé ☐ rejeté ☐ à compléter
@@ -119,6 +123,7 @@ Légende des risques : **Élevé** = engage la responsabilité juridique/sécuri
 - **Formulation alternative proposée** : mise à jour annuelle systématique
 - **Source documentaire** : délibérations CRE TURPE
 - **Référence exacte** : CRE n° 2025-78
+- **Lien direct (vérifié le 11/12/2026)** : Délibération CRE n° 2025-78 du 13/03/2025 (TURPE 7 HTA-BT, critère B : 61,61 min en 2025 → 60,45 min en 2028) : https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250313_2025-78_Post-CSE_TURPE_7_HTA-BT.pdf ; modification 2026-33 : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053653688
 - **Niveau de risque** : Faible
 - **Validateur pressenti** : CRE
 - **Décision** : ☐ validé ☐ rejeté ☐ à compléter
@@ -126,12 +131,13 @@ Légende des risques : **Élevé** = engage la responsabilité juridique/sécuri
 - **Date de validation** :
 
 ## Fiche V10 — Directive (UE) 2024/2853 (responsabilité produits défectueux)
-- **Question à arbitrer** : dispositions transitoires, transposition française et produits concernés au 09/12/2026 ?
+- **Question à arbitrer** : distinguer (1) l’échéance européenne de transposition du 09/12/2026 (art. 22), (2) les dispositions transitoires européennes (art. 2 (champ temporel) et art. 21 : 85/374/CEE abrogée avec effet au 09/12/2026 mais continue de s’appliquer aux produits mis sur le marché ou mis en service avant cette date), (3) l’application effective du nouveau régime en droit français — à confirmer, et (4) l’état du projet de loi n° 192 déposé au Sénat le 25/11/2026 (projet, non adopté), dont l’article 25 prévoit une habilitation à transposer par ordonnance dans les neuf mois suivant la promulgation (l’habilitation n’est pas une transposition effective).
 - **Capsules/sections** : capsule 1, capsule 24, référentiel JSON `directive_produits`
-- **Formulation actuelle** : « 85/374/CEE jusqu'au 08/12/2026 ; (UE) 2024/2853 à partir du 09/12/2026 »
-- **Formulation alternative proposée** : préciser la transposition nationale et le périmètre
-- **Source documentaire** : EUR-Lex JOUE L 2024/2853 + droit français de transposition
-- **Référence exacte** : JOUE L 2024/2853
+- **Formulation actuelle** : « Échéance européenne : 09/12/2026 ; application française à confirmer »
+- **Formulation alternative proposée** : « En droit français, l’électricité est considérée comme un produit (article 1245-2 du Code civil). La directive (UE) 2024/2853 maintient cette qualification. Son échéance européenne de transposition est fixée au 9 décembre 2026. Les modalités d’application du nouveau régime en France restent à confirmer par le référent juridique. »
+- **Source documentaire** : EUR-Lex JOUE L 2024/2853 (art. 2, 4, 21 et 22) + PJL Sénat n° 192 art. 25 + Code civil art. 1245-2
+- **Référence exacte** : Directive (UE) 2024/2853, art. 2 (champ temporel), art. 4 (définitions), art. 21 (abrogation et disposition transitoire), art. 22 (transposition) ; PJL Sénat n° 192, art. 25
+- **Lien direct (vérifié le 13/12/2026)** : Directive (UE) 2024/2853 (texte intégral) : https://eur-lex.europa.eu/eli/dir/2024/2853/oj ; JOUE L 2024/2853 (Légifrance) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050712681 ; PJL Sénat n° 192 (déposé le 25/11/2026, non adopté), art. 25 : https://www.senat.fr/leg/pjl26-192.html et https://www.senat.fr/dossier-legislatif/pjl26-192.html ; Code civil art. 1245-2 : https://www.legifrance.gouv.fr/codes/id/LEGISCTA000032021490/ (vérifié le 13/12/2026)
 - **Niveau de risque** : Élevé (responsabilité juridique)
 - **Validateur pressenti** : référent juridique
 - **Décision** : ☐ validé ☐ rejeté ☐ à compléter
@@ -158,6 +164,7 @@ Légende des risques : **Élevé** = engage la responsabilité juridique/sécuri
 - **Formulation alternative proposée** : compléter avec les durées de conservation et les droits d'accès détaillés
 - **Source documentaire** : CNIL / DPO, contrat d'accès aux données
 - **Référence exacte** : à compléter
+- **Lien direct (vérifié le 11/12/2026)** : CNIL, délibération n° 2012-404 du 15/11/2012 (consentement exprès pour la collecte de la courbe de charge) : https://www.legifrance.gouv.fr/affichCnil.do?id=CNILTEXT000026958542 ; position CNIL stockage local Linky : https://www.cnil.fr/fr/compteurs-communicants-linky-la-position-de-la-cnil-sur-le-stockage-local-de-la-courbe-de-charge-0 ; art. L. 111-75 du code de l’énergie : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023985440
 - **Niveau de risque** : Moyen (données personnelles)
 - **Validateur pressenti** : CNIL / DPO
 - **Décision** : ☐ validé ☐ rejeté ☐ à compléter
