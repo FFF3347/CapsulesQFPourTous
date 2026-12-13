@@ -131,13 +131,13 @@ Légende des risques : **Élevé** = engage la responsabilité juridique/sécuri
 - **Date de validation** :
 
 ## Fiche V10 — Directive (UE) 2024/2853 (responsabilité produits défectueux)
-- **Question à arbitrer** : dispositions transitoires, transposition française et produits concernés au 09/12/2026 ?
+- **Question à arbitrer** : distinguer (1) l’échéance européenne de transposition du 09/12/2026 (art. 22), (2) les dispositions transitoires européennes (art. 2 (champ temporel) et art. 21 : 85/374/CEE abrogée avec effet au 09/12/2026 mais continue de s’appliquer aux produits mis sur le marché ou mis en service avant cette date), (3) l’application effective du nouveau régime en droit français — à confirmer, et (4) l’état du projet de loi n° 192 déposé au Sénat le 25/11/2026 (projet, non adopté), dont l’article 25 prévoit une habilitation à transposer par ordonnance dans les neuf mois suivant la promulgation (l’habilitation n’est pas une transposition effective).
 - **Capsules/sections** : capsule 1, capsule 24, référentiel JSON `directive_produits`
-- **Formulation actuelle** : « 85/374/CEE jusqu'au 08/12/2026 ; (UE) 2024/2853 à partir du 09/12/2026 »
-- **Formulation alternative proposée** : préciser la transposition nationale et le périmètre
-- **Source documentaire** : EUR-Lex JOUE L 2024/2853 + droit français de transposition
-- **Référence exacte** : JOUE L 2024/2853
-- **Lien direct (vérifié le 11/12/2026)** : Directive (UE) 2024/2853, texte intégral EUR-Lex (JOUE L 2024/2853, 18/11/2024 ; abrogation de 85/374/CEE avec effet au 09/12/2026, produits mis sur le marché avant cette date restent sous 85/374/CEE) : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32024L2853 ; JOUE sur Légifrance : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050712681
+- **Formulation actuelle** : « Échéance européenne : 09/12/2026 ; application française à confirmer »
+- **Formulation alternative proposée** : « En droit français, l’électricité est considérée comme un produit (article 1245-2 du Code civil). La directive (UE) 2024/2853 maintient cette qualification. Son échéance européenne de transposition est fixée au 9 décembre 2026. Les modalités d’application du nouveau régime en France restent à confirmer par le référent juridique. »
+- **Source documentaire** : EUR-Lex JOUE L 2024/2853 (art. 2, 4, 21 et 22) + PJL Sénat n° 192 art. 25 + Code civil art. 1245-2
+- **Référence exacte** : Directive (UE) 2024/2853, art. 2 (champ temporel), art. 4 (définitions), art. 21 (abrogation et disposition transitoire), art. 22 (transposition) ; PJL Sénat n° 192, art. 25
+- **Lien direct (vérifié le 13/12/2026)** : Directive (UE) 2024/2853 (texte intégral) : https://eur-lex.europa.eu/eli/dir/2024/2853/oj ; JOUE L 2024/2853 (Légifrance) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050712681 ; PJL Sénat n° 192 (déposé le 25/11/2026, non adopté), art. 25 : https://www.senat.fr/leg/pjl26-192.html et https://www.senat.fr/dossier-legislatif/pjl26-192.html ; Code civil art. 1245-2 : https://www.legifrance.gouv.fr/codes/id/LEGISCTA000032021490/ (vérifié le 13/12/2026)
 - **Niveau de risque** : Élevé (responsabilité juridique)
 - **Validateur pressenti** : référent juridique
 - **Décision** : ☐ validé ☐ rejeté ☐ à compléter

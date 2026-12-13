@@ -27,5 +27,5 @@ Statuts : `vérifié sur source officielle` / `à valider` (voir docs/VALIDATION
 - > 100 000 clients coupés : qualifié d'exceptionnel pour les indicateurs. Force majeure juridique : appréciation au cas par cas. Statut : corrigé (anomalie 08).
 
 ## Divers
-- Directive produits défectueux : 85/374/CEE jusqu'au 08/12/2026, puis (UE) 2024/2853. Statut : vérifié EUR-Lex ; transposition à valider (V10).
+- Directive produits défectueux : échéance européenne 09/12/2026 (art. 22) ; abrogation 85/374/CEE effet 09/12/2026 champ temporel art. 2 (après le 09/12/2026) avec transitoire art. 21 (produits avant cette date) ; droit français : art. 1245-2 Code civil en vigueur, application du nouveau régime à confirmer (PJL Sénat n° 192 art. 25, projet non adopté). Statut : vérifié EUR-Lex/Sénat/Légifrance le 13/12/2026 ; transposition à valider (V10).
 - Catégories clients : C5 ≤ 36 kVA (tarif Bleu, seul TRV subsistant) ; C4 36–250 kVA (historique) ; C3 n'existe plus (HTA sur index non autorisé) ; C2 = sites HTA en contrat unique ; C1 = contrat CARD. Statut : vérifié côté terminologie ; à valider métier (V07).

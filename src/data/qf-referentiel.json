@@ -1,7 +1,7 @@
 {
  "projet": "La QF pour tous",
  "version": "2.2",
- "dateVerification": "2026-12-11",
+ "dateVerification": "2026-12-13",
  "regles": [
   {
    "id": "tension_bt_plage",
@@ -258,19 +258,19 @@
   {
    "id": "directive_produits",
    "label": "Directive responsabilité produits défectueux",
-   "value": "85/374/CEE jusqu'au 08/12/2026 ; (UE) 2024/2853 à partir du 09/12/2026",
+   "value": "Échéance européenne : 09/12/2026 ; application française à confirmer",
    "unit": "-",
-   "scope": "UE ; transposition FR à valider",
+   "scope": "UE (art. 2 champ temporel, art. 4 définitions, art. 21 abrogation/transitoire, art. 22 transposition) ; droit français : application à confirmer (PJL Sénat n° 192, art. 25)",
    "source": {
-    "title": "Directive (UE) 2024/2853, EUR-Lex",
-    "reference": "JOUE L 2024/2853",
-    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32024L2853",
-    "effectiveDate": "09/12/2026",
-    "checkedDate": "2026-12-11"
+    "title": "Directive (UE) 2024/2853 (EUR-Lex) ; PJL Sénat n° 192 art. 25 (projet, non adopté) ; Code civil art. 1245-2",
+    "reference": "Directive (UE) 2024/2853, art. 2 (champ temporel), art. 4 (définitions), art. 21 (abrogation et disposition transitoire), art. 22 (transposition) ; PJL Sénat n° 192, art. 25",
+    "url": "https://eur-lex.europa.eu/eli/dir/2024/2853/oj",
+    "effectiveDate": "Application française à confirmer",
+    "checkedDate": "2026-12-13"
    },
    "validation": {
     "status": "à valider",
-    "notes": "V10 : dispositions transitoires / transposition"
+    "notes": "V10. Art. 2(1) : la directive s’applique aux produits mis sur le marché ou mis en service après le 9 décembre 2026 (corrigendum 07/05/2026 : à compter du 09/12/2026). Art. 4 : définitions. Art. 21 : la directive 85/374/CEE est abrogée avec effet au 09/12/2026, mais continue de s’appliquer aux produits mis sur le marché ou mis en service avant cette date (disposition transitoire). Art. 22 : transposition par les États membres au plus tard le 09/12/2026. État du droit français : projet de loi n° 192 (DDADUE) déposé au Sénat le 25/11/2026 — PROJET, non adopté — dont l’article 25 habilite le Gouvernement à transposer par ordonnance dans les neuf mois suivant la promulgation ; l’habilitation n’est pas une transposition effective. Application effective du nouveau régime en droit français à confirmer par le référent juridique."
    }
   },
   {
@@ -429,6 +429,21 @@
    "domaine": "Norme (payante, citée sans contournement)",
    "titre": "NF EN 50160 — catalogue AFNOR",
    "url": "https://www.afnor.org/"
+  },
+  {
+   "domaine": "Transposition nationale (projet, non adopté)",
+   "titre": "Projet de loi n° 192 (DDADUE) déposé au Sénat le 25/11/2026 — art. 25 : habilitation à transposer la directive (UE) 2024/2853 par ordonnance dans les 9 mois suivant la promulgation (texte du projet)",
+   "url": "https://www.senat.fr/leg/pjl26-192.html"
+  },
+  {
+   "domaine": "Transposition nationale (projet, non adopté)",
+   "titre": "Dossier législatif du PJL n° 192 (2026-2027), procédure accélérée engagée le 25/11/2026",
+   "url": "https://www.senat.fr/dossier-legislatif/pjl26-192.html"
+  },
+  {
+   "domaine": "Droit français en vigueur",
+   "titre": "Code civil, chapitre II : responsabilité du fait des produits défectueux (art. 1245 à 1245-17) — art. 1245-2 : « L’électricité est considérée comme un produit »",
+   "url": "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000032021490/"
   }
  ]
 }

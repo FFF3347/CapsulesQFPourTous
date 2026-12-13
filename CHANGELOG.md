@@ -1,3 +1,9 @@
+## [2.2 RC2+] — 13/12/2026 — Fiche V10 : corrections réglementaires (directive (UE) 2024/2853)
+- Distinction systématique : échéance européenne 09/12/2026 (art. 22) / dispositions transitoires (art. 2 champ temporel, art. 21 abrogation 85/374/CEE avec maintien pour produits antérieurs) / application effective en droit français à confirmer / PJL Sénat nº 192 déposé le 25/11/2026 (projet, non adopté), art. 25 : habilitation à transposer par ordonnance dans les 9 mois suivant la promulgation (habilitation ≠ transposition).
+- Capsules 1 et 24 : nouvelle formulation pédagogique (art. 1245-2 Code civil « l'électricité est considérée comme un produit ») ; quiz capsule 1 actualisé ; sources mises à jour (EUR-Lex ELI, Sénat, Code civil) dans les 27 pages.
+- JSON `directive_produits` : value/reference/effectiveDate/checkedDate/notes selon spec ; statut « à valider » conservé ; 3 sources officielles ajoutées (Sénat ×2, Code civil).
+- Docs synchronisées (dossier MD + HTML, synthèse — V10 reste catégorie B, risque Élevé, référent juridique, aucune décision renseignée, rapports, tableau de bord, README). QF_REF resynchronisé (27 pages) ; ZIP régénéré.
+
 ## [2.2 RC2+] — 11/12/2026 — Sources cliquables A/B
 - Contrôle web final des fiches A/B (V03, V04, V07, V08, V09, V10, V12) sur sources publiques officielles (Légifrance, CRE, EUR-Lex, CNIL, Enedis).
 - `src/data/qf-referentiel.json` : URL profonde par règle + nouveau bloc `sources_officielles` (17 liens vérifiés) ; réinjection QF_REF dans les 27 pages.
