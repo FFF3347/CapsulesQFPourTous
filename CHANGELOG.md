@@ -1,3 +1,8 @@
+## [2.2 RC2+] — 13/12/2026 — Bundle tout-en-un (prototype)
+- `tools/build_single.py` : génère `dist/tout-en-un.html` (2,3 Mo, 26 pages embarquées en <template> + scripts réexécutés à la navigation, routage par hash `#/page.html`, hors ligne file://, zéro dépendance runtime).
+- `tools/test_single.py` : contrôles du bundle (templates, scripts, routeur, hors ligne, cibles des liens #/, taille, syntaxe JS) — tous OK.
+- Artefact généré non commité (.gitignore) ; la version multi-pages reste la référence.
+
 ## [2.2 RC2+] — 13/12/2026 — Fiche V10 : corrections réglementaires (directive (UE) 2024/2853)
 - Distinction systématique : échéance européenne 09/12/2026 (art. 22) / dispositions transitoires (art. 2 champ temporel, art. 21 abrogation 85/374/CEE avec maintien pour produits antérieurs) / application effective en droit français à confirmer / PJL Sénat nº 192 déposé le 25/11/2026 (projet, non adopté), art. 25 : habilitation à transposer par ordonnance dans les 9 mois suivant la promulgation (habilitation ≠ transposition).
 - Capsules 1 et 24 : nouvelle formulation pédagogique (art. 1245-2 Code civil « l'électricité est considérée comme un produit ») ; quiz capsule 1 actualisé ; sources mises à jour (EUR-Lex ELI, Sénat, Code civil) dans les 27 pages.
