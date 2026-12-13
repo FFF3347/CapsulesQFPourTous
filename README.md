@@ -40,3 +40,12 @@ Approfondissements (capsules 9 à 24) :
 24. `QF_capsule24_dommages_assurance.html`
 
 Voir aussi `LISEZMOI.txt`.
+
+## Sources officielles (liens cliquables, vérifiées le 11/12/2026)
+- **Qualité réglementaire** : Code de l'énergie [D. 322-1 à D. 322-10](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000031748521) · [décret n° 2007-1826](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000017754536/2020-11-16/) · [arrêté du 24/12/2007](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000017755016) · [arrêté du 07/01/2013](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000026952055) · [arrêté du 18/02/2010](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021867732)
+- **TURPE / régulation** : [délibération CRE n° 2025-78 — TURPE 7 (critère B, §10.2 indemnisation)](https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250313_2025-78_Post-CSE_TURPE_7_HTA-BT.pdf) · [délibération CRE n° 2026-33](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053653688)
+- **Contrats d'accès** : [modèle CARD Enedis](https://www.enedis.fr/media/1895/download) · [annexe CG CARD-I HTA — CRE 2025-94](https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250327_2025-94_CARD-I_HTA_Enedis_Annexe_CG.pdf)
+- **Droit UE** : [directive (UE) 2024/2853 — EUR-Lex](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32024L2853) · [JOUE L 2024/2853 — Légifrance](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050712681)
+- **Données Linky** : [CNIL délibération 2012-404](https://www.legifrance.gouv.fr/affichCnil.do?id=CNILTEXT000026958542) · [position CNIL stockage local](https://www.cnil.fr/fr/compteurs-communicants-linky-la-position-de-la-cnil-sur-le-stockage-local-de-la-courbe-de-charge-0) · [art. L. 111-75](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023985440)
+- **Information clients** : [Enedis — coupure de courant, indemnisation > 5 h](https://www.enedis.fr/reagir-coupure-de-courant)
+- **Norme** : [NF EN 50160 — AFNOR (payante, citée sans contournement)](https://www.afnor.org/)

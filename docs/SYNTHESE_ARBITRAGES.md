@@ -31,3 +31,19 @@ Pour le responsable du projet. **Aucune décision ci-dessous n'est présentée c
 ## Cohérence vérifiée
 - V06 : la séquence de ré-enclenchement est identique dans la fiche et la capsule 3 (pas de contradiction).
 - A27 : les formulations CMA/NF EN 50160 sont désormais cohérentes entre capsules, diagnostic, bilan et référentiel JSON.
+
+## Sources officielles cliquables (vérifiées le 11/12/2026)
+- Code de l'énergie D. 322-1 à D. 322-10 : https://www.legifrance.gouv.fr/codes/id/LEGISCTA000031748521
+- Décret n° 2007-1826 (niveaux de qualité) : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000017754536/2020-11-16/
+- Arrêté du 24/12/2007 (prescriptions techniques, seuils CMA) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000017755016
+- Arrêté du 07/01/2013 (art. 7 : 6 CL / 35 CB / 780 min) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000026952055
+- Arrêté du 18/02/2010 (définitions CTB/CB/CL ; coupures secondaires < 1 h) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021867732
+- Délibération CRE n° 2025-78 (TURPE 7 HTA-BT : critère B 61,61→60,45 min ; §10.2 indemnisation) : https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250313_2025-78_Post-CSE_TURPE_7_HTA-BT.pdf
+- Délibération CRE n° 2026-33 (modif. TURPE 7, indicateurs qualité) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053653688
+- Modèle de contrat CARD Enedis (décompte coupures 2 min / 1 h) : https://www.enedis.fr/media/1895/download
+- Annexe CG CARD-I HTA (CRE n° 2025-94) : https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250327_2025-94_CARD-I_HTA_Enedis_Annexe_CG.pdf
+- Directive (UE) 2024/2853 (EUR-Lex, texte intégral) : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32024L2853 — JOUE L 2024/2853 (Légifrance) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050712681
+- CNIL délibération n° 2012-404 (Linky, consentement courbe de charge) : https://www.legifrance.gouv.fr/affichCnil.do?id=CNILTEXT000026958542 — position CNIL stockage local : https://www.cnil.fr/fr/compteurs-communicants-linky-la-position-de-la-cnil-sur-le-stockage-local-de-la-courbe-de-charge-0
+- Art. L. 111-75 code de l'énergie (données de comptage) : https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023985440
+- Enedis, coupure de courant / indemnisation > 5 h : https://www.enedis.fr/reagir-coupure-de-courant
+- NF EN 50160 (norme payante AFNOR, citée sans contournement) : https://www.afnor.org/

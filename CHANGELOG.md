@@ -1,3 +1,10 @@
+## [2.2 RC2+] — 11/12/2026 — Sources cliquables A/B
+- Contrôle web final des fiches A/B (V03, V04, V07, V08, V09, V10, V12) sur sources publiques officielles (Légifrance, CRE, EUR-Lex, CNIL, Enedis).
+- `src/data/qf-referentiel.json` : URL profonde par règle + nouveau bloc `sources_officielles` (17 liens vérifiés) ; réinjection QF_REF dans les 27 pages.
+- Produit : bloc « Sources officielles » (12 liens cliquables) ajouté dans les 26 pages capsules/bilan/diagnostic + section dédiée sur le portail.
+- Docs : liens directs ajoutés dans DOSSIER_VALIDATION_METIER.md (fiches A/B), SYNTHESE_ARBITRAGES.md, README.md.
+- Aucune décision humaine préremplie ; normes payantes (NF EN 50160) citées, non contournées.
+
 # CHANGELOG
 
 ## V2.2 RC2+ — finition visuelle « glamour » (branche vibe/titre-capsules-9plus-6a39ed)
