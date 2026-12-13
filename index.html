@@ -129,6 +129,18 @@ footer .logos .chip img{height:42px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cap .ct{display:block;font-size:1.02rem;margin:0 0 2px}
 h1,h2,h3,p,small,b,code,pre{overflow-wrap:break-word}.cap *{overflow-wrap:anywhere}.cap>span{min-width:0}.cap>span:last-of-type{flex:1}.cap .num{flex:none}img,svg,table{max-width:100%}
+/* --- V2.2 RC2+ : finition visuelle (glamour, sobre, accessible) --- */
+header.top{background:linear-gradient(135deg,#16324f 0%,#1d4ed8 70%,#38bdf8 100%);color:#fff;border-radius:0 0 18px 18px;padding:18px 18px 14px;margin:0 -18px 8px}
+header.top .logos .chip img{background:#fff}
+header.top h1{color:#fff}
+header.top .lead{color:#dbeafe}
+.cap{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.cap:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,50,79,.16);border-color:var(--blue)}
+.cap:focus-visible,.btn:focus-visible,#search:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.btn{transition:background .15s ease,transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.badge,.modes button{border-radius:999px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <main style="padding-bottom:30px" role="main">
