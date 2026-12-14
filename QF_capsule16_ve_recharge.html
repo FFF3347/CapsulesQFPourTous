@@ -136,7 +136,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,butt
 </section>
 <section hidden>
 <h2>Les puissances de recharge</h2>
-<p>Borne domestique 7 kW (monophasé), borne accélérée jusqu'à 22 kW (triphasé). Une borne 22 kW tire plus qu'une maison entière : l'impact sur le départ BT est réel.</p>
+<p>Borne domestique 7 kW (monophasé), borne accélérée jusqu'à 22 kW en AC triphasé (la prise Type 2 monte à 43 kW en AC, 400 V/63 A ; en DC Combo CCS : 50 kW et plus). Une borne 22 kW tire plus qu'une maison entière : l'impact sur le départ BT est réel.</p>
 <p style="text-align:center"><svg viewBox="0 0 300 70" role="img" aria-label="Borne de recharge VE sur départ BT"><rect x="20" y="15" width="35" height="40" fill="var(--blue)"/><text x="25" y="40" fill="#fff" font-size="10">IRVE</text><path d="M55 35 h30 l15 -12 v24 z" fill="var(--ok)"/><rect x="110" y="20" width="50" height="30" fill="var(--card)" stroke="var(--line)"/><text x="115" y="38" font-size="10">VE 22 kW</text><line x1="160" y1="35" x2="290" y2="35" stroke="var(--ink)" stroke-width="2"/><text x="200" y="28" font-size="10">départ BT</text></svg></p></section>
 <section hidden>
 <h2>Le risque : dépassement de puissance</h2>
@@ -175,7 +175,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,butt
 <section hidden>
 <h2>Ce qu'il faut retenir</h2>
 <div class="card">
-<p>• Bornes : 7 kW domestique, jusqu'à 22 kW en accéléré.</p><p>• Risque : surcharge du départ BT et dépassements de puissance souscrite.</p><p>• Solutions : pilotage, délestage, IRVE, renforcement MOAD-BT si besoin.</p>
+<p>• Bornes : 7 kW domestique, 22 kW en AC triphasé (43 kW max en AC sur Type 2), DC Combo CCS ≥ 50 kW.</p><p>• Risque : surcharge du départ BT et dépassements de puissance souscrite.</p><p>• Solutions : pilotage, délestage, IRVE, renforcement MOAD-BT si besoin.</p>
 </div>
 </section>
 <section hidden>
@@ -204,7 +204,7 @@ if(many)el.querySelector('#nq').onclick=function(){i++;if(i<qs.length)show();els
 
 
 function init(){
-quiz($('#q1'),[{q:'Dix bornes de 22 kW sur un même départ BT : le risque principal est :',o:['Une coupure longue','Une surcharge / des dépassements de puissance','Un creux de tension bref'],a:1,e:'La puissance appelée peut dépasser les limites du départ.'},{q:'La puissance d\'une borne de recharge accélérée peut atteindre :',o:['3,7 kW','22 kW','43 kW'],a:1,e:'Jusqu\'à 22 kW en triphasé (voire 43 kW en DC).'},{q:'Pour éviter la surcharge, on peut conseiller :',o:['Rien','Le pilotage de la recharge et le délestage','De débrancher le compteur'],a:1,e:'IRVE et pilotage permettent de lisser la charge.'}],null);
+quiz($('#q1'),[{q:'Dix bornes de 22 kW sur un même départ BT : le risque principal est :',o:['Une coupure longue','Une surcharge / des dépassements de puissance','Un creux de tension bref'],a:1,e:'La puissance appelée peut dépasser les limites du départ.'},{q:'La puissance d\'une borne de recharge accélérée peut atteindre :',o:['3,7 kW','22 kW','43 kW'],a:1,e:'Jusqu\'à 22 kW en AC triphasé (32 A) ; la prise Type 2 accepte jusqu\'à 43 kW en AC (400 V, 63 A). En DC (Combo CCS), ce sont 50 kW et plus.'},{q:'Pour éviter la surcharge, on peut conseiller :',o:['Rien','Le pilotage de la recharge et le délestage','De débrancher le compteur'],a:1,e:'IRVE et pilotage permettent de lisser la charge.'}],null);
 }
 function simC(){
   var n=+$('#vN').value, p=+$('#vP').value, s=+$('#vS').value/100, c=+$('#vC').value, t=+$('#vT').value, fp=+$('#vFP').value/100, rate=+$('#vRate').value/100;
