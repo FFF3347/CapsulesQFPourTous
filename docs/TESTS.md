@@ -47,3 +47,7 @@ CI : `.github/workflows/e2e.yml` (Chromium uniquement en CI ; Firefox/WebKit pos
 - Les dépendances de test (playwright, pytest) ne sont PAS requises pour les utilisateurs finaux (pages 100 % statiques).
 - En CI, seul Chromium est testé ; Firefox/WebKit restent possibles en local.
 - La validité métier des contenus n'est pas testable automatiquement : voir docs/VALIDATION_METIER.md (V01–V12 conservés en V2.1).
+
+## Bundle tout-en-un
+- Génération : `python3 tools/build_single.py` → `dist/tout-en-un.html` (artefact non commité).
+- Contrôles : `python3 tools/test_single.py` (templates/scripts embarqués, routeur hash, aucune ressource externe, liens #/ valides, taille, `node --check` du routeur).
