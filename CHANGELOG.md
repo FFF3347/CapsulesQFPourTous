@@ -1,3 +1,11 @@
+## [2.2] — 14/12/2026 — Mise à jour globale (accueil, doc, nettoyage)
+- Pieds de version uniformisés « Version 2.2 — 14/12/2026 » (26 pages + portail).
+- Capsule 8 : ID dupliqués nq/go1/go2 remplacés par des classes (HTML valide, note de scan retirée).
+- Sommaire cliquable injecté dans les 26 pages ; bouton « Imprimer / PDF » sur le bilan avancé (CSS print : toutes les sections visibles).
+- Portail : section « Nouveautés », liens « Version tout-en-un » et « Kit d'expérimentation ».
+- Bundle tout-en-un : recherche transversale (pages contenant le terme), inclus dans le ZIP, testé en CI (build_single + test_single).
+- Nettoyage : branches fusionnées supprimées côté distant.
+
 ## [2.2 RC2+] — 13/12/2026 — Bundle tout-en-un (prototype)
 - `tools/build_single.py` : génère `dist/tout-en-un.html` (2,3 Mo, 26 pages embarquées en <template> + scripts réexécutés à la navigation, routage par hash `#/page.html`, hors ligne file://, zéro dépendance runtime).
 - `tools/test_single.py` : contrôles du bundle (templates, scripts, routeur, hors ligne, cibles des liens #/, taille, syntaxe JS) — tous OK.
