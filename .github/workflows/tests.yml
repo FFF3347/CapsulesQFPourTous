@@ -13,7 +13,10 @@ jobs:
         with:
           node-version: '22'
       - name: Tests de non-régression
-        run: python3 tests/run_tests.py
+        run: |
+        python3 tests/run_tests.py
+        python3 tools/build_single.py
+        python3 tools/test_single.py
       - name: Vérification cohérence référentiel
         run: python3 tools/check_referentiel.py
       - name: Test de mutation du référentiel (copie isolée)
