@@ -1,0 +1,722 @@
+{
+ "meta": {
+  "projet": "La QF pour tous — CapsulesQFPourTous",
+  "branche": "vibe/data-map-6a39ed",
+  "dateAnalyse": "2026-12-14",
+  "versionProjet": "2.2",
+  "commit": "43c95b0",
+  "generePar": "docs/data-map (manuel) + vérifié par tools/inventory_data.py",
+  "reglesComptage": "1 nœud = 1 donnée ou groupe de données homogène (fichier, bloc ou concept) ; les nœuds 'manquantes' comptent dans le patrimoine cible, pas dans le patrimoine existant",
+  "codeCouleur": {
+   "exploitee": "🟢",
+   "sous-exploitée": "🟠",
+   "non-exploitée": "🔴",
+   "manquante": "🟣",
+   "à qualifier": "⚪"
+  }
+ },
+ "nodes": [
+  {
+   "id": "regles-qf",
+   "famille": "Référentiel métier",
+   "sousFamille": "Règles QF",
+   "label": "18 règles réglementaires/métier",
+   "description": "Seuils CMA, critère B, barème indemnisation, directive 2024/2853, etc. — cœur du produit",
+   "source": "src/data/qf-referentiel.json (regles)",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/src/data/qf-referentiel.json",
+   "type": "JSON",
+   "exploitation": "exploitee",
+   "criticite": "stratégique",
+   "strategique": true,
+   "sensibilite": "interne (publié via Pages)",
+   "consommateurs": [
+    "tools/build.py",
+    "27 pages (QF_REF)",
+    "tools/check_referentiel.py"
+   ],
+   "relations": [
+    "params-qf",
+    "sources-officielles",
+    "qf-ref-embarque"
+   ],
+   "transformations": "Sérialisé en JSON, injecté tel quel dans QF_REF",
+   "qualite": "Haute — statuts de validation explicites, sources cliquables",
+   "potentiel": "Élevée : base de tous les quiz/simulateurs",
+   "recommandation": "Maintenir la validation humaine V01–V12"
+  },
+  {
+   "id": "params-qf",
+   "famille": "Référentiel métier",
+   "sousFamille": "Paramètres chiffrés",
+   "label": "14 paramètres numériques",
+   "description": "Plages tension, durées coupures, barème indemnisation (indem_*)",
+   "source": "src/data/qf-referentiel.json (params)",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/src/data/qf-referentiel.json",
+   "type": "JSON (nombres)",
+   "exploitation": "exploitee",
+   "criticite": "stratégique",
+   "strategique": true,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "qf-ref-embarque"
+   ],
+   "transformations": "Lus par simA/simD/ind() avec repli ||",
+   "qualite": "Haute — test de mutation prouve leur usage réel",
+   "potentiel": "Très élevée : pilotent les 5 simulateurs",
+   "recommandation": "Documenter chaque unité ; versionner les changements"
+  },
+  {
+   "id": "sources-officielles",
+   "famille": "Référentiel métier",
+   "sousFamille": "Sources officielles",
+   "label": "20 sources publiques avec URL",
+   "description": "Légifrance, CRE, EUR-Lex, Sénat, CNIL, Enedis, AFNOR",
+   "source": "src/data/qf-referentiel.json (sources_officielles)",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/src/data/qf-referentiel.json",
+   "type": "JSON (url)",
+   "exploitation": "exploitee",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "publique",
+   "consommateurs": [],
+   "relations": [
+    "regles-qf",
+    "qf-ref-embarque"
+   ],
+   "transformations": "Aucune (références)",
+   "qualite": "Haute — vérifiées le 13/12/2026",
+   "potentiel": "Élevée : base de confiance réglementaire",
+   "recommandation": "Ajouter date de péremption + contrôle périodique des liens (e2e)"
+  },
+  {
+   "id": "qf-ref-embarque",
+   "famille": "Référentiel métier",
+   "sousFamille": "QF_REF embarqué",
+   "label": "Copie QF_REF dans les 27 pages",
+   "description": "Bloc /*QF_REF_BEGIN*/ injecté par build.py entre les marqueurs",
+   "source": "QF_capsule*.html, index.html, bilan-avance.html, diagnostic.html",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/QF_capsule*.html, index.html, bilan-avance.html, diagnostic.html",
+   "type": "JS embarqué",
+   "exploitation": "sous-exploitée",
+   "criticite": "haute",
+   "strategique": true,
+   "sensibilite": "interne (publié)",
+   "consommateurs": [
+    "quiz",
+    "simulateurs simA–E",
+    "ind()"
+   ],
+   "relations": [
+    "regles-qf",
+    "params-qf"
+   ],
+   "transformations": "Copie sérialisée (redondance maîtrisée par build idempotent)",
+   "qualite": "Haute si build exécuté ; risque de désynchro si édition manuelle",
+   "potentiel": "Moyenne : redondance nécessaire pour file://",
+   "recommandation": "check_referentiel en CI (déjà en place)"
+  },
+  {
+   "id": "pages-capsules",
+   "famille": "Contenu pédagogique",
+   "sousFamille": "Capsules",
+   "label": "24 capsules HTML autonomes",
+   "description": "Textes, quiz, simulateurs, sommaires",
+   "source": "QF_capsule1..24_*.html",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/QF_capsule1..24_*.html",
+   "type": "HTML+CSS+JS inline",
+   "exploitation": "exploitee",
+   "criticite": "stratégique",
+   "strategique": true,
+   "sensibilite": "publique (Pages)",
+   "consommateurs": [
+    "portail",
+    "bundle",
+    "zip"
+   ],
+   "relations": [
+    "qf-ref-embarque",
+    "images-base64"
+   ],
+   "transformations": "Aucune",
+   "qualite": "Haute — 137 tests e2e + axe 27/27",
+   "potentiel": "Très élevée : cœur de la formation",
+   "recommandation": "Poursuivre les validations métier"
+  },
+  {
+   "id": "portail",
+   "famille": "Contenu pédagogique",
+   "sousFamille": "Portail",
+   "label": "index.html — accueil, recherche, modes, nouveautés",
+   "description": "Grille 24 cartes, 4 modes, recherche sans mutation DOM",
+   "source": "index.html",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/index.html",
+   "type": "HTML+CSS+JS",
+   "exploitation": "exploitee",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "publique",
+   "consommateurs": [],
+   "relations": [
+    "pages-capsules",
+    "zip",
+    "bundle"
+   ],
+   "transformations": "Aucune",
+   "qualite": "Haute",
+   "potentiel": "Élevée",
+   "recommandation": "Ajouter stats d'usage si un jour en ligne"
+  },
+  {
+   "id": "outils",
+   "famille": "Contenu pédagogique",
+   "sousFamille": "Outils bilan/diagnostic",
+   "label": "bilan-avance.html (64 questions) + diagnostic.html (11 situations)",
+   "description": "Auto-évaluation et orientation",
+   "source": "bilan-avance.html, diagnostic.html",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/bilan-avance.html, diagnostic.html",
+   "type": "HTML+JS",
+   "exploitation": "exploitee",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "publique",
+   "consommateurs": [],
+   "relations": [
+    "qf-ref-embarque",
+    "zip"
+   ],
+   "transformations": "Aucune",
+   "qualite": "Haute",
+   "potentiel": "Élevée",
+   "recommandation": "Export PDF du bilan (ajouté PR#8)"
+  },
+  {
+   "id": "images-base64",
+   "famille": "Contenu pédagogique",
+   "sousFamille": "Médias embarqués",
+   "label": "44 images PNG en base64",
+   "description": "Illustrations des capsules (autonomie file://)",
+   "source": "QF_capsule*.html (data: URI)",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/QF_capsule*.html",
+   "type": "PNG base64 inline",
+   "exploitation": "exploitee",
+   "criticite": "moyenne",
+   "strategique": false,
+   "sensibilite": "publique",
+   "consommateurs": [],
+   "relations": [
+    "pages-capsules"
+   ],
+   "transformations": "Aucune (embarquées)",
+   "qualite": "Haute",
+   "potentiel": "Moyenne (poids ~1,5 Mo)",
+   "recommandation": "Compresser/optimiser si le poids devient gênant"
+  },
+  {
+   "id": "fiches-v01-v12",
+   "famille": "Validation métier",
+   "sousFamille": "Fiches V01–V12",
+   "label": "12 fiches de validation (A/B/C)",
+   "description": "Questions, formulations, sources, risques, validateurs",
+   "source": "docs/DOSSIER_VALIDATION_METIER.md + docs/dossier-validation-metier.html + docs/tableau-de-bord-validation.html (var FICHES)",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/docs/DOSSIER_VALIDATION_METIER.md + docs/dossier-validation-metier.html + docs/tableau-de-bord-validation.html",
+   "type": "Markdown/HTML/JS",
+   "exploitation": "exploitee",
+   "criticite": "stratégique",
+   "strategique": true,
+   "sensibilite": "confidentielle (réservée responsables)",
+   "consommateurs": [
+    "tableau-de-bord"
+   ],
+   "relations": [
+    "regles-qf"
+   ],
+   "transformations": "Aucune",
+   "qualite": "Haute",
+   "potentiel": "Très élevée : bloque la libération juridique",
+   "recommandation": "Finaliser les 12 décisions humaines"
+  },
+  {
+   "id": "decisions-validation",
+   "famille": "Validation métier",
+   "sousFamille": "Décisions de validation",
+   "label": "Champs décision/commentaire/date dans le tableau de bord",
+   "description": "Actuellement vides ; stockées en localStorage + export/import JSON",
+   "source": "docs/tableau-de-bord-validation.html",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/docs/tableau-de-bord-validation.html",
+   "type": "JSON (localStorage)",
+   "exploitation": "sous-exploitée",
+   "criticite": "haute",
+   "strategique": true,
+   "sensibilite": "confidentielle",
+   "consommateurs": [],
+   "relations": [
+    "fiches-v01-v12"
+   ],
+   "transformations": "Export/import JSON manuel",
+   "qualite": "Nulle aujourd'hui (aucune décision saisie)",
+   "potentiel": "Élevée : c'est le point bloquant",
+   "recommandation": "Persistance centralisée (fichier JSON commité ou SI interne)"
+  },
+  {
+   "id": "zip",
+   "famille": "Distribution",
+   "sousFamille": "Archive ZIP",
+   "label": "dist/CapsulesQFPourTous.zip — 898 Ko, 30 fichiers",
+   "description": "Package hors ligne pédagogique (inclut le bundle)",
+   "source": "dist/CapsulesQFPourTous.zip",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/dist/CapsulesQFPourTous.zip",
+   "type": "ZIP",
+   "exploitation": "exploitee",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "publique",
+   "consommateurs": [],
+   "relations": [
+    "pages-capsules",
+    "bundle"
+   ],
+   "transformations": "Généré par tools/build_zip.py (SHA-256 vérifié)",
+   "qualite": "Haute — hash vérifié fichier par fichier",
+   "potentiel": "Élevée",
+   "recommandation": "Vérifier le hash à chaque release"
+  },
+  {
+   "id": "bundle",
+   "famille": "Distribution",
+   "sousFamille": "Tout-en-un",
+   "label": "dist/tout-en-un.html — 2,3 Mo, 26 pages",
+   "description": "Bundle standalone, routage par hash, recherche transversale",
+   "source": "dist/tout-en-un.html",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/dist/tout-en-un.html",
+   "type": "HTML unique",
+   "exploitation": "exploitee",
+   "criticite": "moyenne",
+   "strategique": false,
+   "sensibilite": "publique",
+   "consommateurs": [],
+   "relations": [
+    "pages-capsules",
+    "portail"
+   ],
+   "transformations": "Généré par tools/build_single.py (templates + scripts réexécutés)",
+   "qualite": "Haute — test_single.py + CI",
+   "potentiel": "Élevée",
+   "recommandation": "Ajouter test navigateur e2e du bundle"
+  },
+  {
+   "id": "tests-e2e",
+   "famille": "Tests & qualité",
+   "sousFamille": "Suite e2e",
+   "label": "137 tests Playwright (3 fichiers) + axe-core vendored 638 Ko",
+   "description": "Fonctionnels, a11y 27 pages, multi-navigateurs (CI)",
+   "source": "tests/e2e/test_e2e.py, test_e2e_v22.py, test_browsers.py",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/tests/e2e/test_e2e.py, test_e2e_v22.py, test_browsers.py",
+   "type": "Python (Playwright)",
+   "exploitation": "exploitee",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "pages-capsules",
+    "outils"
+   ],
+   "transformations": "Exécutés en CI (chromium+firefox+webkit)",
+   "qualite": "Haute",
+   "potentiel": "Élevée",
+   "recommandation": "Étendre au bundle tout-en-un"
+  },
+  {
+   "id": "artifacts-rapports",
+   "famille": "Tests & qualité",
+   "sousFamille": "Artefacts de test",
+   "label": "Rapports axe JSON + screenshots (générés, non commités)",
+   "description": "Preuves a11y générées à chaque run e2e",
+   "source": "tests/e2e/artifacts/ (gitignore)",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/tests/e2e/artifacts/",
+   "type": "JSON/PNG",
+   "exploitation": "non-exploitée",
+   "criticite": "moyenne",
+   "strategique": false,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "tests-e2e"
+   ],
+   "transformations": "Générés par pytest",
+   "qualite": "Éphémère (pas versionné)",
+   "potentiel": "Faible en l'état",
+   "recommandation": "Conserver les rapports axe comme preuves de conformité"
+  },
+  {
+   "id": "scan-coherence",
+   "famille": "Tests & qualité",
+   "sousFamille": "Scan de cohérence",
+   "label": "tools/scan_coherence.py — 12 contrôles",
+   "description": "Liens, versions, QF_REF, git propre, etc.",
+   "source": "tools/scan_coherence.py",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/tools/scan_coherence.py",
+   "type": "Python",
+   "exploitation": "exploitee",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "regles-qf",
+    "pages-capsules"
+   ],
+   "transformations": "Exécuté localement + manuellement",
+   "qualite": "Haute",
+   "potentiel": "Élevée",
+   "recommandation": "L'intégrer au workflow tests.yml"
+  },
+  {
+   "id": "test-mutation",
+   "famille": "Tests & qualité",
+   "sousFamille": "Test de mutation",
+   "label": "tools/test_mutation.py",
+   "description": "Prouve que params pilotent vraiment les simulateurs",
+   "source": "tools/test_mutation.py",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/tools/test_mutation.py",
+   "type": "Python",
+   "exploitation": "exploitee",
+   "criticite": "moyenne",
+   "strategique": false,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "params-qf"
+   ],
+   "transformations": "Exécuté localement",
+   "qualite": "Haute",
+   "potentiel": "Moyenne",
+   "recommandation": "Ajouter au CI"
+  },
+  {
+   "id": "workflows",
+   "famille": "CI/CD",
+   "sousFamille": "Workflows GitHub Actions",
+   "label": "3 workflows : tests, e2e, security (semgrep non bloquant)",
+   "description": "Actions épinglées par SHA",
+   "source": ".github/workflows/tests.yml, e2e.yml, security.yml",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/.github/workflows/tests.yml, e2e.yml, security.yml",
+   "type": "YAML",
+   "exploitation": "exploitee",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "tests-e2e",
+    "scan-coherence"
+   ],
+   "transformations": "Déclenchés sur push/PR",
+   "qualite": "Haute",
+   "potentiel": "Élevée",
+   "recommandation": "Ajouter test_data_map + test_single (fait PR#8 pour single)"
+  },
+  {
+   "id": "docs-md",
+   "famille": "Documentation",
+   "sousFamille": "Rapports & guides",
+   "label": "17 rapports Markdown (audit, validation, rapports RC, confidentialité...)",
+   "description": "Mémoire du projet",
+   "source": "docs/*.md",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/docs/*.md",
+   "type": "Markdown",
+   "exploitation": "exploitee",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "confidentielle (publiés via Pages — décision en attente)",
+   "consommateurs": [],
+   "relations": [
+    "fiches-v01-v12"
+   ],
+   "transformations": "Aucune",
+   "qualite": "Haute",
+   "potentiel": "Élevée",
+   "recommandation": "Décision visibilité Pages (prio 1)"
+  },
+  {
+   "id": "kit-experimentation",
+   "famille": "Documentation",
+   "sousFamille": "Kit d'expérimentation",
+   "label": "3 guides (animateur, participant, évaluation)",
+   "description": "Atelier de validation terrain",
+   "source": "docs/kit-experimentation/",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/docs/kit-experimentation/",
+   "type": "Markdown",
+   "exploitation": "sous-exploitée",
+   "criticite": "moyenne",
+   "strategique": false,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "docs-md"
+   ],
+   "transformations": "Aucune",
+   "qualite": "Haute",
+   "potentiel": "Moyenne — lien portail ajouté (PR#8)",
+   "recommandation": "Lancer un atelier et capitaliser les retours"
+  },
+  {
+   "id": "changelog",
+   "famille": "Documentation",
+   "sousFamille": "CHANGELOG",
+   "label": "Historique des versions",
+   "description": "Historique textuel des changements de version",
+   "source": "CHANGELOG.md",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/CHANGELOG.md",
+   "type": "Markdown",
+   "exploitation": "exploitee",
+   "criticite": "moyenne",
+   "strategique": false,
+   "sensibilite": "publique",
+   "consommateurs": [
+    "portail (section Nouveautés)"
+   ],
+   "relations": [],
+   "transformations": "Aucune",
+   "qualite": "Haute",
+   "potentiel": "Moyenne",
+   "recommandation": "Automatiser depuis les commits"
+  },
+  {
+   "id": "resultats-cre-annuels",
+   "famille": "Données manquantes",
+   "sousFamille": "Résultats annuels CRE",
+   "label": "Résultats réels du critère B (2025…) à intégrer annuellement",
+   "description": "CRE (délibérations, rapports qualité Enedis)",
+   "source": "externe (CRE/Enedis)",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/externe",
+   "type": "—",
+   "exploitation": "manquante",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "publique",
+   "consommateurs": [],
+   "relations": [
+    "regles-qf"
+   ],
+   "transformations": "Manuelle (copie depuis source officielle)",
+   "qualite": "—",
+   "potentiel": "Bloque l'actualisation annuelle du critère B",
+   "recommandation": "Automatiser la récupération + alerte annuelle"
+  },
+  {
+   "id": "persistance-decisions",
+   "famille": "Données manquantes",
+   "sousFamille": "Persistance des décisions",
+   "label": "Stockage centralisé des décisions V01–V12 (aujourd’hui localStorage local)",
+   "description": "Persistance fiable et partageable des décisions de validation",
+   "source": "—",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/—",
+   "type": "—",
+   "exploitation": "manquante",
+   "criticite": "stratégique",
+   "strategique": true,
+   "sensibilite": "confidentielle",
+   "consommateurs": [],
+   "relations": [
+    "decisions-validation"
+   ],
+   "transformations": "—",
+   "qualite": "—",
+   "potentiel": "Bloque la clôture de la validation métier",
+   "recommandation": "Fichier JSON versionné ou outil interne"
+  },
+  {
+   "id": "historique-referentiel",
+   "famille": "Données manquantes",
+   "sousFamille": "Historique du référentiel",
+   "label": "Évolution des règles/params dans le temps",
+   "description": "Détectable via git log sur le JSON, mais jamais exploité",
+   "source": "Git (local)",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/Git",
+   "type": "—",
+   "exploitation": "manquante",
+   "criticite": "moyenne",
+   "strategique": false,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "regles-qf",
+    "params-qf"
+   ],
+   "transformations": "git log sur src/data/qf-referentiel.json",
+   "qualite": "—",
+   "potentiel": "Moyenne",
+   "recommandation": "Générer un diff annuel automatique"
+  },
+  {
+   "id": "zones-emeraude",
+   "famille": "Données manquantes",
+   "sousFamille": "Périmètre zones EMERAUDE",
+   "label": "Liste des zones et seuils associés (fiche V07)",
+   "description": "Donnée interne requise pour finaliser V07",
+   "source": "Référentiel interne Enedis",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/Référentiel interne Enedis",
+   "type": "—",
+   "exploitation": "manquante",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "confidentielle",
+   "consommateurs": [],
+   "relations": [
+    "regles-qf"
+   ],
+   "transformations": "—",
+   "qualite": "—",
+   "potentiel": "Bloque V07",
+   "recommandation": "Référent QF à fournir"
+  },
+  {
+   "id": "definition-ponderation",
+   "famille": "À qualifier",
+   "sousFamille": "Puissance souscrite pondérée",
+   "label": "Définition opérationnelle (dénivelé) — fiche V08",
+   "description": "Notion de pondération utilisée dans le barème > 36 kVA/HTA",
+   "source": "Référentiel interne",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/Référentiel interne",
+   "type": "—",
+   "exploitation": "à qualifier",
+   "criticite": "haute",
+   "strategique": false,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "params-qf"
+   ],
+   "transformations": "—",
+   "qualite": "—",
+   "potentiel": "Bloque V08",
+   "recommandation": "Document interne à produire"
+  },
+  {
+   "id": "equipes-dr",
+   "famille": "À qualifier",
+   "sousFamille": "Noms/périmètres équipes DR",
+   "label": "ACIS, AARC, MOAD, COACH… pour DR 40/64/65 — fiche V05",
+   "description": "Noms et périmètres à confirmer auprès de l’annuaire",
+   "source": "Annuaire interne",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/Annuaire interne",
+   "type": "—",
+   "exploitation": "à qualifier",
+   "criticite": "moyenne",
+   "strategique": false,
+   "sensibilite": "interne",
+   "consommateurs": [],
+   "relations": [
+    "pages-capsules"
+   ],
+   "transformations": "—",
+   "qualite": "—",
+   "potentiel": "Moyenne",
+   "recommandation": "Valider avec l’annuaire"
+  },
+  {
+   "id": "logs-usage",
+   "famille": "Données manquantes",
+   "sousFamille": "Logs d’usage",
+   "label": "Aucune collecte (choix hors ligne volontaire)",
+   "description": "Zéro collecte aujourd’hui ; à documenter comme décision produit",
+   "source": "—",
+   "github": "https://github.com/FFF3347/CapsulesQFPourTous/blob/main/—",
+   "type": "—",
+   "exploitation": "manquante",
+   "criticite": "faible",
+   "strategique": false,
+   "sensibilite": "publique (anonymisée si un jour)",
+   "consommateurs": [],
+   "relations": [
+    "pages-capsules"
+   ],
+   "transformations": "Volontaire : aucune",
+   "qualite": "—",
+   "potentiel": "Faible",
+   "recommandation": "Documenter le choix « zéro collecte »"
+  }
+ ],
+ "relations": [
+  {
+   "from": "regles-qf",
+   "to": "qf-ref-embarque",
+   "type": "injecte",
+   "label": "build.py sérialise regles+params+sources dans QF_REF (27 pages)"
+  },
+  {
+   "from": "params-qf",
+   "to": "qf-ref-embarque",
+   "type": "injecte",
+   "label": "idem (params)"
+  },
+  {
+   "from": "qf-ref-embarque",
+   "to": "pages-capsules",
+   "type": "consomme",
+   "label": "quiz, simA–E, ind() lisent QF_REF.params"
+  },
+  {
+   "from": "qf-ref-embarque",
+   "to": "outils",
+   "type": "consomme",
+   "label": "bilan/diagnostic lisent QF_REF"
+  },
+  {
+   "from": "pages-capsules",
+   "to": "bundle",
+   "type": "genere",
+   "label": "build_single.py embarque les 26 pages en <template>"
+  },
+  {
+   "from": "pages-capsules",
+   "to": "zip",
+   "type": "genere",
+   "label": "build_zip.py embarque les pages (SHA-256)"
+  },
+  {
+   "from": "bundle",
+   "to": "zip",
+   "type": "genere",
+   "label": "build_zip.py inclut dist/tout-en-un.html (PR#8)"
+  },
+  {
+   "from": "fiches-v01-v12",
+   "to": "decisions-validation",
+   "type": "alimente",
+   "label": "le tableau de bord instancie les fiches"
+  },
+  {
+   "from": "tests-e2e",
+   "to": "pages-capsules",
+   "type": "teste",
+   "label": "137 tests + axe 27 pages"
+  },
+  {
+   "from": "scan-coherence",
+   "to": "qf-ref-embarque",
+   "type": "controle",
+   "label": "vérifie la synchro JSON ↔ 27 pages"
+  },
+  {
+   "from": "test-mutation",
+   "to": "params-qf",
+   "type": "teste",
+   "label": "prouve l'impact des params sur les simulateurs"
+  },
+  {
+   "from": "workflows",
+   "to": "tests-e2e",
+   "type": "declenche",
+   "label": "CI e2e multi-navigateurs"
+  },
+  {
+   "from": "regles-qf",
+   "to": "docs-md",
+   "type": "documente",
+   "label": "rapports de vérification documentaire"
+  }
+ ]
+}
