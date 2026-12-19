@@ -1,3 +1,9 @@
+## [2.2 RC2+] — 14/12/2026 — Audit global V2.2 + documentation
+- `docs/AUDIT_GLOBAL_V22.md` : audit global en lecture seule — cohérence 12/12 OK, 71 liens externes testés (0 mort ; 403 Légifrance/CNIL = anti-bot, pas des liens morts), 0 ressource externe au runtime (hors ligne confirmé), axe 27/27 = 0 violation, 6,0 Mo hors .git, 0 secret, CI verte sur main et PR #9 ; suggestions priorisées.
+- `README.md` : nouvelles sections Documentation (`docs/`), Outils (`tools/`), Tests & CI, Cartographie des données (PR #9).
+- `docs/MAINTENANCE.md` : procédure de veille mensuelle manuelle des liens externes.
+- Aucune fonctionnalité modifiée ; aucun merge effectué.
+
 ## [2.2 RC2+] — 13/12/2026 — Bundle tout-en-un (prototype)
 - `tools/build_single.py` : génère `dist/tout-en-un.html` (2,3 Mo, 26 pages embarquées en <template> + scripts réexécutés à la navigation, routage par hash `#/page.html`, hors ligne file://, zéro dépendance runtime).
 - `tools/test_single.py` : contrôles du bundle (templates, scripts, routeur, hors ligne, cibles des liens #/, taille, syntaxe JS) — tous OK.
