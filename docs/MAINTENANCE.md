@@ -23,3 +23,19 @@ Conserver le format : sections paginées, quiz, « Ce qu'il faut retenir », sou
 
 ## Versionnage
 Chaque capsule doit afficher version/date/statut de validation (phase 7 en cours). Statuts : Brouillon / À valider / Vérifié sur source officielle / Validé métier (après confirmation humaine).
+
+## Nettoyage et compression du dépôt
+
+Le contenu tracké est volontairement minimal (5,6 Mo) : aucune dépendance embarquée, artefacts de test et caches ignorés.
+
+**Ce qui est exclu du dépôt** (`.gitignore`) : `node_modules/`, `dist-react/`, `__pycache__/`, `*.pyc`, `.pytest_cache/`, `tests/e2e/artifacts/` (screenshots + rapports axe régénérés par les e2e), `dist/tout-en-un.html` en version non trackée (la version trackée est générée par `tools/build_single.py`).
+
+**Nettoyage local** (effet local uniquement — le dépôt distant n'est pas réécrit) :
+```bash
+rm -rf .pytest_cache tests/e2e/artifacts      # artefacts régénérables
+git remote prune origin                      # refs distantes obsolètes
+git gc --aggressive --prune=now              # repack complet, objets détachés supprimés
+```
+Dernier nettoyage (14/12/2026) : `.git` local 45 Mo → **20 Mo** (0 objet loose, 1 pack de 19,6 Mo). Le contenu distant côté GitHub reflète les fichiers trackés, pas les objets locaux.
+
+**Règles** : ne jamais réécrire l'historique ni supprimer de contenu tracké sans accord explicite ; préférer `.gitignore` + suppression des artefacts régénérables ; mesurer avant/après avec `git count-objects -vH` et `du -sh .git`.

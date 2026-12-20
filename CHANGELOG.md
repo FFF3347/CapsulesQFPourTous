@@ -1,3 +1,8 @@
+## [2.2 RC2+] — 14/12/2026 — Nettoyage/compression du dépôt + doc
+- `.git` local : 45 Mo → **20 Mo** (`git gc --aggressive --prune=now` ; 0 objet loose, 1 pack 19,6 Mo). Artefacts locaux régénérables supprimés (`.pytest_cache/`, `tests/e2e/artifacts/`). Aucun contenu tracké supprimé, aucun historique réécrit — le dépôt distant est inchangé.
+- Contenu tracké : 5,6 Mo (vérifié : 0 `node_modules`, 0 artefacts trackés).
+- `docs/MAINTENANCE.md` : nouvelle procédure « Nettoyage et compression du dépôt » (commandes, exclusions `.gitignore`, mesures avant/après, règles).
+
 ## [2.2 RC2+] — 13/12/2026 — Bundle tout-en-un (prototype)
 - `tools/build_single.py` : génère `dist/tout-en-un.html` (2,3 Mo, 26 pages embarquées en <template> + scripts réexécutés à la navigation, routage par hash `#/page.html`, hors ligne file://, zéro dépendance runtime).
 - `tools/test_single.py` : contrôles du bundle (templates, scripts, routeur, hors ligne, cibles des liens #/, taille, syntaxe JS) — tous OK.
