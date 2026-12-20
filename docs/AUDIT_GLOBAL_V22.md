@@ -29,7 +29,7 @@
 
 ### 2.3 Performance
 - Poids total hors `.git` : **6,0 Mo** (images base64 embarquées : 0,65 Mo ; bundle `dist/tout-en-un.html` : 2,3 Mo ; ZIP : 899 Ko ; page la plus lourde : capsule 1, 249 Ko).
-- `.git` local à 45 Mo à cause du fetch shallow de la session d'audit — **sans impact sur le dépôt distant**.
+- `.git` local à 45 Mo à cause du fetch shallow de la session d'audit, puis **compacté à 20 Mo** (`git gc --aggressive --prune=now`, 14/12/2026 — procédure dans `docs/MAINTENANCE.md`, PR #11) — **sans impact sur le dépôt distant**.
 
 ### 2.4 Facilité d'utilisation
 - ✅ Recherche du portail côté client, quiz de la capsule 8 réparé (JS scopé au conteneur, vérifié), en-tête persistant sur les 26 pages.
