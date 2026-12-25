@@ -21,7 +21,7 @@ jobs:
         run: python3 tools/check_referentiel.py
       - name: Test de mutation du référentiel (copie isolée)
         run: python3 tools/test_mutation.py
-    zip:
+  zip:
       runs-on: ubuntu-latest
       needs: tests
       if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v2-fiabilisation-industrialisation'
