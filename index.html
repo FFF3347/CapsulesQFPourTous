@@ -161,7 +161,7 @@ header.top .lead{color:#dbeafe}
 <div id="sugg" aria-label="Suggestions de recherche"></div>
 <p id="noRes" hidden>Aucune capsule ne correspond. Essayez : CMA, CTB, creux, MALTEN, TURPE, Linky, indemnisation, irrigation, harmoniques, IRVE, élagage, force majeure.</p>
 
-<p style="margin-top:14px">Outils : <a class="btn" href="bilan-avance.html">Bilan avancé (64 questions)</a> · <a class="btn" href="diagnostic.html">Diagnostic QF (orientation)</a> · <a class="btn" href="dist/CapsulesQFPourTous.zip">Archive ZIP hors ligne</a></p>
+<p style="margin-top:14px">Outils : <a class="btn" href="bilan-avance.html">Bilan avancé (64 questions)</a> · <a class="btn" href="diagnostic.html">Diagnostic QF (orientation)</a> · <a class="btn" href="dist/CapsulesQFPourTous.zip">Archive ZIP hors ligne</a> · <a class="btn" href="dist/tout-en-un.html">Version tout-en-un (1 fichier)</a> · <a class="btn" href="docs/kit-experimentation/GUIDE_ANIMATEUR.md">Kit d’expérimentation</a></p>
 
 <div id="list">
 <h2 class="fam">Fondamentaux électriques</h2>
@@ -196,6 +196,7 @@ header.top .lead{color:#dbeafe}
 <a class="cap" data-fam="secu" data-mode="app" data-k="sécurité ligne danger élagage fil tombé arroser urgence" href="QF_capsule23_securite_lignes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="num">23</span><span><b class="ct">Sécurité autour des lignes</b><p>Ne jamais toucher/arroser une ligne, élagage.</p><small>Environ 7 min</small></span></a>
 
 </div>
+<section id="news" style="margin:24px 0"><h2>Nouveautés</h2><ul><li><b>14/12/2026 — V2.2</b> : actualisation réglementaire V10 (directive (UE) 2024/2853 art. 2/4/21/22 ; PJL Sénat n° 192 non adopté), 17 sources officielles cliquables, correctifs quiz « Voir mon résultat » (capsule 8) et IRVE (43 kW = AC Type 2, pas DC), version tout-en-un hors ligne, sommaires cliquables dans chaque capsule.</li></ul></section>
 <section id="sources" style="margin:24px 0">
 <h2>Sources officielles</h2>
 <p>Textes publics de référence (liens cliquables, consultables en ligne) :</p>
@@ -217,6 +218,7 @@ header.top .lead{color:#dbeafe}
 </ul>
 </section>
 </main>
+<footer><p class="src" style="margin:24px 16px">Version 2.2 — 14/12/2026 — autonome hors ligne (file://)</p></footer>
 <script>
 var SYNO = {cma:'client mal alimenté', ctb:'coupure très brève microcoupure', cb:'coupure brève', cl:'coupure longue', maltén:'mise à la terre équipotentielle du neutre compensé', turpe:'tarif d\'utilisation des réseaux publics', linky:'compteur communicant courbe de charge', irve:'infrastructure de recharge de véhicules électriques', pei:'peim programme exceptionnel d\'investissement et de maintenance', omt:'opération maintenance terrain', card:'contrat d\'accès au réseau de distribution', ur:'tension résiduelle', uc:'tension contractuelle nominale', thd:'taux de distorsion harmonique', cmdps:'dépassement de puissance souscrite', rgpd:'protection des données personnelles', ht:'haute tension', bt:'basse tension', hta:'haute tension a', grd:'gestionnaire de réseau de distribution', qs:'qualité de service', qf:'qualité de fourniture'};
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
