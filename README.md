@@ -49,3 +49,20 @@ Voir aussi `LISEZMOI.txt`.
 - **Données Linky** : [CNIL délibération 2012-404](https://www.legifrance.gouv.fr/affichCnil.do?id=CNILTEXT000026958542) · [position CNIL stockage local](https://www.cnil.fr/fr/compteurs-communicants-linky-la-position-de-la-cnil-sur-le-stockage-local-de-la-courbe-de-charge-0) · [art. L. 111-75](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023985440)
 - **Information clients** : [Enedis — coupure de courant, indemnisation > 5 h](https://www.enedis.fr/reagir-coupure-de-courant)
 - **Norme** : [NF EN 50160 — AFNOR (payante, citée sans contournement)](https://www.afnor.org/)
+
+## Documentation (`docs/`)
+- Référentiels et validation métier : `ARCHITECTURE.md`, `REFERENTIEL_METIER.md`, `VALIDATION_METIER.md`, `DOSSIER_VALIDATION_METIER.md`, `SYNTHESE_ARBITRAGES.md`
+- Rapports : `AUDIT_GLOBAL_RC2.md`, `AUDIT_GLOBAL_V22.md` (audit du 14/12/2026), `AUDIT_QF.md`, `RAPPORT_ACCESSIBILITE.md`, `RAPPORT_COMPATIBILITE_NAVIGATEURS.md`, `RAPPORT_CONFIDENTIALITE_DIFFUSION.md`, `RAPPORT_QUALIFICATION_RC1.md`, `RAPPORT_VERIFICATION_DOCUMENTAIRE.md`, `SCAN_COHERENCE.md`, `MAINTENANCE.md`, `TESTS.md`, `CHECKLIST_MEP.md`, `MATRICE_PEDAGOGIQUE.md`
+- `docs/kit-experimentation/` : guides animateur / participant / évaluation
+- `docs/tableau-de-bord-validation.html` + `docs/dossier-validation-metier.html` : arbitrages humains V01–V12 (champs décision/commentaire/date volontairement non préremplis)
+
+## Outils (`tools/`)
+- `build.py` (injection de QF_REF dans les 27 pages) · `build_zip.py` · `build_single.py` (bundle tout-en-un) · `check_referentiel.py` · `test_mutation.py` · `scan_coherence.py` · `perf_audit.py` — plus, livrés par la **PR #9** : inventory_data.py et test_data_map.py (cartographie des données)
+
+## Tests & CI
+- Local : `python3 tests/run_tests.py` · `python3 tools/check_referentiel.py` · `python3 tools/test_mutation.py` · `python3 tools/scan_coherence.py` · `python3 tools/build_single.py && python3 tools/test_single.py`
+- e2e Playwright + axe-core vendored : `tests/e2e/` (137 tests, 27 rapports axe = 0 violation)
+- CI `.github/workflows/` : `tests.yml`, `e2e.yml`, `security.yml` (semgrep, non bloquant) — actions épinglées par SHA
+
+## Cartographie des données
+- `docs/data-map/` (livrée par la **PR #9**, branche `vibe/data-map-6a39ed`) : carte interactive hors ligne (index.html), dictionnaire md/csv, flux Mermaid, audit/tableau de bord, roadmap, data-map.json + inventory_data.py / test_data_map.py (dans `tools/`)
