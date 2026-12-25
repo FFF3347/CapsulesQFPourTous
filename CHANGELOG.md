@@ -1,3 +1,8 @@
+## Illustrations lot 1 — capsules 11, 12, 13, 19, 22 (25/12/2026)
+- Cinq illustrations SVG maison (zéro licence, hors ligne), charte unique cohérente avec les capsules 1 à 5 : recherche de défaut HTA (11), courbe de tension BT 207–253 V (12), sinusoïdes harmoniques/flicker et spectre (13), chaîne des acteurs (19), matrice durée × profondeur (22).
+- Textes alternatifs descriptifs, légendes, lisibilité mobile et impression noir et blanc (libellés et motifs en plus des couleurs).
+- Validation visuelle par Fred avant merge ; tout-en-un et ZIP à régénérer par les outils du dépôt.
+
 ## [2.2] — 14/12/2026 — Mise à jour globale (accueil, doc, nettoyage)
 - Pieds de version uniformisés « Version 2.2 — 14/12/2026 » (26 pages + portail).
 - Capsule 8 : ID dupliqués nq/go1/go2 remplacés par des classes (HTML valide, note de scan retirée).
