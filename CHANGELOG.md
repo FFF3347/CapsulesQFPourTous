@@ -1,3 +1,7 @@
+## [2.2 RC2+] — 14/12/2026 — Nettoyage/compression du dépôt + doc
+- `.git` local : 45 Mo → **20 Mo** (`git gc --aggressive --prune=now` ; 0 objet loose, 1 pack 19,6 Mo). Artefacts locaux régénérables supprimés (`.pytest_cache/`, `tests/e2e/artifacts/`). Aucun contenu tracké supprimé, aucun historique réécrit — le dépôt distant est inchangé.
+- Contenu tracké : 5,6 Mo (vérifié : 0 `node_modules`, 0 artefacts trackés).
+- `docs/MAINTENANCE.md` : nouvelle procédure « Nettoyage et compression du dépôt » (commandes, exclusions `.gitignore`, mesures avant/après, règles).
 ## [2.2 RC2+] — 14/12/2026 — Audit global V2.2 + documentation
 - `docs/AUDIT_GLOBAL_V22.md` : audit global en lecture seule — cohérence 12/12 OK, 71 liens externes testés (0 mort ; 403 Légifrance/CNIL = anti-bot, pas des liens morts), 0 ressource externe au runtime (hors ligne confirmé), axe 27/27 = 0 violation, 6,0 Mo hors .git, 0 secret, CI verte sur main et PR #9 ; suggestions priorisées.
 - `README.md` : nouvelles sections Documentation (`docs/`), Outils (`tools/`), Tests & CI, Cartographie des données (PR #9).
