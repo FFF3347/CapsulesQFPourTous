@@ -4,7 +4,7 @@
   "branche": "vibe/data-map-6a39ed",
   "dateAnalyse": "2026-12-14",
   "versionProjet": "2.2",
-  "commit": "43c95b0",
+  "commit": "99a9055",
   "generePar": "docs/data-map (manuel) + vérifié par tools/inventory_data.py",
   "reglesComptage": "1 nœud = 1 donnée ou groupe de données homogène (fichier, bloc ou concept) ; les nœuds 'manquantes' comptent dans le patrimoine cible, pas dans le patrimoine existant",
   "codeCouleur": {
