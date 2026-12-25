@@ -111,7 +111,7 @@ ok('ZIP: %d fichiers, hashs identiques au dépôt' % len(z.namelist()))
 #    Cas connu non bloquant : capsule 8 (mega-quiz + cas fil rouge partagent
 #    nq/go1/go2 ; le quiz ecrit dans le conteneur passe en parametre, donc
 #    fonctionnellement OK, axe passe ; HTML non strictement valide).
-KNOWN_DUP = {'QF_capsule8_bilan.html': {'nq', 'go1', 'go2'}}
+KNOWN_DUP = {}
 for f in sorted(glob.glob('*.html')):
     s = open(f, encoding='utf-8').read()
     ids = re.findall(r'id="([^"]+)"', s)

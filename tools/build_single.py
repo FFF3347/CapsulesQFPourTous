@@ -82,6 +82,11 @@ function show(name){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',function(){show(cur());});
+var si=document.getElementById('search');
+if(si){si.addEventListener('input',function(){var q=si.value.trim().toLowerCase();var out=document.getElementById('xsearch');if(!out){out=document.createElement('div');out.id='xsearch';out.style.cssText='margin:8px 0';si.parentNode.appendChild(out);}
+if(q.length<2){out.innerHTML='';return;}
+var res=[];document.querySelectorAll('template').forEach(function(t){if(t.content.textContent.toLowerCase().indexOf(q)>=0)res.push(t.id.replace('tpl-',''));});
+out.innerHTML=res.length?'<p>Pages contenant « '+q+' » : '+res.map(function(n){return '<a href="#/'+n+'">'+n.replace('QF_capsule','Capsule ').replace(/_/g,' ').replace('.html','')+'</a>'}).join(' · ')+'</p>':'<p>Aucune page ne contient « '+q+' ».</p>';});}
 show(cur());
 })();
 """

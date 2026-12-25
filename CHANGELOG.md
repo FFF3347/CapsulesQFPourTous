@@ -3,6 +3,18 @@
 - `README.md` : nouvelles sections Documentation (`docs/`), Outils (`tools/`), Tests & CI, Cartographie des données (PR #9).
 - `docs/MAINTENANCE.md` : procédure de veille mensuelle manuelle des liens externes.
 - Aucune fonctionnalité modifiée ; aucun merge effectué.
+## [2.2 RC2+] — 14/12/2026 — Cartographie du patrimoine de données (docs/data-map/)
+- `docs/data-map/` : espace documentaire dédié — `data-map.json` (27 nœuds, 13 relations, métadonnées : commit 43c95b0, règles de comptage, code couleur 🟢🟠🔴🟣⚪ + ⭐ stratégique), `index.html` (carte mentale interactive 100 % hors ligne : zoom/pan, repli des branches, recherche, filtres, infobulles, panneau de détail, isolation de famille, export SVG/PNG, plein écran), `data-dictionary.md`/`.csv`, `data-flows.md` (diagrammes Mermaid + ruptures F1–F7), `data-audit.md` (tableau de bord avec règles de comptage explicites, anomalies vérifiées A1–A6 vs risques), `data-roadmap.md` (quick wins + feuille de route), `README.md`.
+- `tools/inventory_data.py` : inventaire automatique (33 fichiers data détectés, 0 non cartographié, 0 source déclarée manquante) — ne modifie jamais `data-map.json` (annotations métier préservées).
+- `tools/test_data_map.py` : contrôles de cohérence de la cartographie (16 OK) + intégration CI (workflow `tests`).
+- Aucun secret ni donnée personnelle dans les livrables (vérifié). Aucune fonctionnalité existante modifiée.
+## [2.2] — 14/12/2026 — Mise à jour globale (accueil, doc, nettoyage)
+- Pieds de version uniformisés « Version 2.2 — 14/12/2026 » (26 pages + portail).
+- Capsule 8 : ID dupliqués nq/go1/go2 remplacés par des classes (HTML valide, note de scan retirée).
+- Sommaire cliquable injecté dans les 26 pages ; bouton « Imprimer / PDF » sur le bilan avancé (CSS print : toutes les sections visibles).
+- Portail : section « Nouveautés », liens « Version tout-en-un » et « Kit d'expérimentation ».
+- Bundle tout-en-un : recherche transversale (pages contenant le terme), inclus dans le ZIP, testé en CI (build_single + test_single).
+- Nettoyage : branches fusionnées supprimées côté distant.
 
 ## [2.2 RC2+] — 13/12/2026 — Bundle tout-en-un (prototype)
 - `tools/build_single.py` : génère `dist/tout-en-un.html` (2,3 Mo, 26 pages embarquées en <template> + scripts réexécutés à la navigation, routage par hash `#/page.html`, hors ligne file://, zéro dépendance runtime).
