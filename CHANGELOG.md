@@ -1,3 +1,9 @@
+## Illustrations lot 1 — capsules 11, 12, 13, 19, 22 (25/12/2026)
+- Cinq illustrations SVG maison (zéro licence, hors ligne), charte unique cohérente avec les capsules 1 à 5 : recherche de défaut HTA (11), courbe de tension BT 207–253 V (12), sinusoïdes harmoniques/flicker et spectre (13), chaîne des acteurs (19), qualification par la tension résiduelle Ur, la durée ne distinguant ensuite que CTB/CB/CL (22).
+- Textes alternatifs descriptifs, légendes, lisibilité mobile et impression noir et blanc (libellés et motifs en plus des couleurs).
+- Capsule 22 corrigée après validation de Fred (28/12/2026) : le creux est qualifié par la tension résiduelle Ur, pas par la durée ; capsules 11, 12, 13, 19 validées, inchangées.
+- Validation visuelle par Fred avant merge ; tout-en-un et ZIP à régénérer par les outils du dépôt.
+
 ## [2.2 RC2+] — 14/12/2026 — Nettoyage/compression du dépôt + doc
 - `.git` local : 45 Mo → **20 Mo** (`git gc --aggressive --prune=now` ; 0 objet loose, 1 pack 19,6 Mo). Artefacts locaux régénérables supprimés (`.pytest_cache/`, `tests/e2e/artifacts/`). Aucun contenu tracké supprimé, aucun historique réécrit — le dépôt distant est inchangé.
 - Contenu tracké : 5,6 Mo (vérifié : 0 `node_modules`, 0 artefacts trackés).
