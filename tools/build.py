@@ -10,7 +10,7 @@ os.chdir(ROOT)
 REF_PATH = 'src/data/qf-referentiel.json'
 B_BEGIN = '/*QF_REF_BEGIN*/'
 B_END = '/*QF_REF_END*/'
-STATUS_OK = ('verifie sur source officielle', 'a valider', 'en attente de validation metier')
+STATUS_OK = ('verifie sur source officielle', 'a valider', 'en attente de validation metier', 'convention metier')
 
 errors = []
 

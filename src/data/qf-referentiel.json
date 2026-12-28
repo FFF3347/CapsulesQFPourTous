@@ -72,7 +72,7 @@
    },
    "validation": {
     "status": "vérifié sur source officielle",
-    "notes": "CTB non comptabilisée comme coupure dans les indicateurs réglementaires"
+    "notes": "CTB non comptabilisée comme coupure dans les indicateurs réglementaires ; durée < 1 s : arrêté du 24/12/2007 / référentiel CRE ; seuil Ur < 10 % Uc : convention métier arbitrée le 28/12/2026"
    }
   },
   {
@@ -114,19 +114,19 @@
   {
    "id": "creux_tension",
    "label": "Creux de tension",
-   "value": "Ur entre 1 % et 90 % de Uc, 10 ms à 3 min",
+   "value": "10 % ≤ Ur < 90 % de Uc, 10 ms ≤ t ≤ 3 min",
    "unit": "% Uc / ms",
-   "scope": "NF EN 50160 / CRE",
+   "scope": "convention métier arbitrée le 28/12/2026 (seuil bas 10 %)",
    "source": {
-    "title": "NF EN 50160",
-    "reference": "EN 50160",
-    "url": "https://www.afnor.org/",
-    "effectiveDate": "en vigueur",
-    "checkedDate": "2026-12-11"
+    "title": "Convention métier arbitrée le 28/12/2026 (seuil bas 10 %) ; NF EN 50160 / arrêté du 24/12/2007 / référentiel CRE cités pour le cadre, sans fixer ce seuil",
+    "reference": "convention métier 28/12/2026",
+    "url": "",
+    "effectiveDate": "28/12/2026 (arbitrage convention métier)",
+    "checkedDate": "2026-12-28"
    },
    "validation": {
-    "status": "vérifié sur source officielle",
-    "notes": ""
+    "status": "convention métier arbitrée le 28/12/2026",
+    "notes": "Seuil bas 10 % : convention métier arbitrée le 28/12/2026 (coupure Ur < 10 % Uc, creux 10 % ≤ Ur < 90 %, 10 ms ≤ t ≤ 3 min) ; ne pas attribuer ce seuil bas à la NF EN 50160, à l'arrêté du 24/12/2007 ni au référentiel CRE, cités pour ce qu'ils définissent réellement (plage de tension BT ; durées CTB/CB/CL)"
    }
   },
   {
@@ -334,7 +334,7 @@
   "ctb_max_ms": 1000,
   "cb_max_ms": 180000,
   "ur_coupure_pct": 10,
-  "creux_ur_min_pct": 1,
+  "creux_ur_min_pct": 10,
   "creux_ur_max_pct": 90,
   "creux_min_ms": 10,
   "creux_max_ms": 180000,
