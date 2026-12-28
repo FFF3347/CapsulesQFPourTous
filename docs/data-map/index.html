@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartographie des données — La QF pour tous</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14243b;--mut:#5a6b82;--line:#d5dde9;--blue:#1f5fd1;--navy:#0f2a4a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1827;--card:#16263b;--ink:#e6edf7;--mut:#9fb0c0;--line:#2a3d57;--blue:#6fa0f5;--navy:#e6edf7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{padding:10px 14px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{font-size:1.05rem;margin:0;flex:1}
+header small{opacity:.85}
+#toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+#toolbar input,#toolbar select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#wrap{display:flex;height:calc(100vh - 118px)}
+#stage{flex:1;overflow:hidden;position:relative;cursor:grab}
+#stage:active{cursor:grabbing}
+#svg{display:block}
+#legend{position:absolute;left:10px;bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.78rem;z-index:4;max-width:280px}
+#legend b{display:block;margin-bottom:4px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#side{width:330px;border-left:1px solid var(--line);background:var(--card);overflow:auto;padding:12px;display:none}
+#side h2{margin:.2em 0 .4em;font-size:1rem}
+#side dl{font-size:.82rem;margin:0}
+#side dt{font-weight:600;margin-top:6px}
+#side dd{margin:0 0 2px}
+#tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;padding:4px 8px;border-radius:6px;font-size:.75rem;display:none;z-index:6;max-width:260px}
+.node{cursor:pointer}
+.node rect{stroke-width:1.5}
+.node.strat rect{stroke-dasharray:5 3;stroke-width:2.5}
+.node text{pointer-events:none;font-size:12px}
+.edge{fill:none;stroke:var(--mut);stroke-width:1.2;opacity:.55}
+.fam rect{fill:var(--card)}
+.dim{opacity:.12}
+.coll{font-weight:700}
+@media(max-width:800px){#side{width:100%;border-left:none;border-top:1px solid var(--line)}#wrap{flex-direction:column;height:auto}#stage{height:60vh}}
+@media print{#toolbar,#legend{display:none}#side{display:block;width:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🗺️ Cartographie des données — La QF pour tous</h1>
+  <small id="meta"></small>
+</header>
+<div id="toolbar">
+  <input id="q" type="search" placeholder="Rechercher une donnée, un fichier, un mot-clé…" autocomplete="off">
+  <select id="fExpl"><option value="">Exploitation : tout</option></select>
+  <select id="fCrit"><option value="">Criticité : tout</option><option value="stratégique">stratégique</option><option value="haute">haute</option><option value="moyenne">moyenne</option><option value="faible">faible</option></select>
+  <label class="btn"><input type="checkbox" id="fStrat"> ⭐ stratégiques seules</label>
+  <select id="fFam"><option value="">Famille : tout</option></select>
+  <button class="btn" id="bReset">Réinitialiser</button>
+  <button class="btn" id="bExpand">Tout déplier</button>
+  <button class="btn" id="bSvg">Export SVG</button>
+  <button class="btn" id="bPng">Export PNG</button>
+  <button class="btn" id="bFs">Plein écran</button>
+</div>
+<div id="wrap">
+  <div id="stage"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="legend"></div>
+    <div id="tip"></div>
+  </div>
+  <div id="side"></div>
+</div>
+<script>
+fetch('data-map.json').then(r=>r.json()).then(D=>{init(D);}).catch(e=>{
+  document.getElementById('meta').textContent='Erreur de chargement de data-map.json : '+e;
+});
+
+function init(D){
+var EXPL=D.meta.codeCouleur;
+document.getElementById('meta').textContent='Analyse du '+D.meta.dateAnalyse+' · version '+D.meta.versionProjet+' · commit '+D.meta.commit+' · '+D.nodes.length+' données recensées';
+// filtres
+var fE=document.getElementById('fExpl'),fF=document.getElementById('fFam');
+Object.keys(EXPL).forEach(k=>{var o=document.createElement('option');o.value=k;o.textContent=EXPL[k]+' '+k;fE.appendChild(o);});
+var fams=[...new Set(D.nodes.map(n=>n.famille))];
+fams.forEach(f=>{var o=document.createElement('option');o.value=f;o.textContent=f;fF.appendChild(o);});
+
+// arborescence : racine -> familles -> nœuds
+var tree={id:'root',label:'Patrimoine de données',children:fams.map(f=>({id:'fam:'+f,label:f,fam:f,children:D.nodes.filter(n=>n.famille===f)}))};
+
+// layout
+var svg=document.getElementById('svg'),stage=document.getElementById('stage');
+var NS='http://www.w3.org/2000/svg';
+var W=260,H=34,GX=300,GY=10;
+var view={x:20,y:20,k:1};
+var positions={}; // id -> {x,y,node}
+var collapsed={};
+function layout(){
+  positions={};var y=0;
+  function place(n,depth){
+    if(depth>0){positions[n.id]={x:depth*GX,y:y};}
+    if(collapsed[n.id]||!n.children){n._leaf=true;if(depth>0)y+=H+GY;}else{n._leaf=false;}
+    if(n.children&&!collapsed[n.id]){n.children.forEach(c=>{place(c,depth+1);});y+= (depth===0? 26:0);}
+  }
+  // plus simple : parcours en profondeur avec feuilles
+  y=40;
+  function walk(n,depth){
+    if(depth>0){positions[n.id]={x:depth*GX,y:y};y+=H+GY;}
+    if(n.children&&!collapsed[n.id]){n.children.forEach(c=>walk(c,depth+1));}
+  }
+  walk(tree,0);
+  return y;
+}
+function nodeById(id){var f=null;(function r(n){if(n.id===id)f=n;(n.children||[]).forEach(r)})(tree);return f;}
+
+function render(){
+  var totalH=layout();
+  svg.setAttribute('width',(Math.max(...Object.values(positions).map(p=>p.x))+GX+40));
+  svg.setAttribute('height',Math.max(totalH+40,400));
+  svg.innerHTML='';
+  var g=document.createElementNS(NS,'g');g.setAttribute('transform','translate('+view.x+','+view.y+') scale('+view.k+')');svg.appendChild(g);
+  // arêtes
+  D.relations.forEach(r=>{
+    var a=positions[r.from],b=positions[r.to];
+    if(!a||!b)return;
+    var p=document.createElementNS(NS,'path');
+    p.setAttribute('d','M'+(a.x+W)+' '+(a.y+H/2)+' C '+(a.x+W+60)+' '+(a.y+H/2)+', '+(b.x-60)+' '+(b.y+H/2)+', '+b.x+' '+(b.y+H/2));
+    p.setAttribute('class','edge');g.appendChild(p);
+  });
+  // nœuds visibles
+  function draw(n){
+    var p=positions[n.id];if(!p)return;
+    var isFam=n.fam, isRoot=n.id==='root';
+    var el=document.createElementNS(NS,'g');
+    el.setAttribute('class','node'+(n.strategique?' strat':'')+(n.exploitation?'':' fam'));
+    el.dataset.id=n.id;
+    var rc=document.createElementNS(NS,'rect');
+    rc.setAttribute('x',p.x);rc.setAttribute('y',p.y);rc.setAttribute('width',W);rc.setAttribute('height',H);rc.setAttribute('rx',8);
+    var fill=isRoot?'var(--navy)':isFam?'var(--card)':EXPL[n.exploitation]||'#999';
+    rc.setAttribute('fill',fill);rc.setAttribute('stroke',isRoot?'none':'var(--line)');
+    el.appendChild(rc);
+    var tx=document.createElementNS(NS,'text');
+    tx.setAttribute('x',p.x+10);tx.setAttribute('y',p.y+H/2+4);
+    tx.setAttribute('fill',isRoot?'#fff':'var(--ink)');
+    var lbl=(isRoot?'🏠 ':'')+(n.strategique?'⭐ ':'')+n.label;
+    if(isFam)lbl='📁 '+n.label;
+    tx.textContent=lbl.length>34?lbl.slice(0,33)+'…':lbl;
+    el.appendChild(tx);
+    if(n.children){var c=document.createElementNS(NS,'text');c.setAttribute('x',p.x+W-16);c.setAttribute('y',p.y+H/2+4);c.setAttribute('class','coll');c.textContent=collapsed[n.id]?'▸':'▾';el.appendChild(c);}
+    el.addEventListener('click',ev=>{ev.stopPropagation();if(n.children){collapsed[n.id]=!collapsed[n.id];render();}else{select(n);}});
+    el.addEventListener('mousemove',ev=>{var t=document.getElementById('tip');t.style.display='block';t.style.left=(ev.clientX+12)+'px';t.style.top=(ev.clientY+12)+'px';t.textContent=(n.label||'')+' — '+(n.exploitation?EXPL[n.exploitation]+' '+n.exploitation+' · criticité '+n.criticite:'famille');});
+    el.addEventListener('mouseleave',()=>{document.getElementById('tip').style.display='none';});
+    g.appendChild(el);
+    if(n.children&&!collapsed[n.id])n.children.forEach(draw);
+  }
+  draw(tree);
+  applyFilters();
+}
+function applyFilters(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var fe=document.getElementById('fExpl').value,fc=document.getElementById('fCrit').value,fs=document.getElementById('fStrat').checked,ff=document.getElementById('fFam').value;
+  var keep=new Set();
+  D.nodes.forEach(n=>{
+    var ok=(!fe||n.exploitation===fe)&&(!fc||n.criticite===fc)&&(!fs||n.strategique)&&(!ff||n.famille===ff);
+    var hay=(n.id+' '+n.label+' '+n.description+' '+n.source+' '+n.sousFamille).toLowerCase();
+    if(q&&!hay.includes(q))ok=false;
+    if(ok)keep.add(n.id);
+  });
+  // garder aussi les familles concernées
+  var famKeep=new Set(D.nodes.filter(n=>keep.has(n.id)).map(n=>n.famille));
+  document.querySelectorAll('#svg .node').forEach(el=>{
+    var id=el.dataset.id,n=nodeById(id);
+    if(!n||!n.exploitation){el.classList.remove('dim');return;}
+    var ok=keep.has(id)||(n.fam&&famKeep.has(n.fam));
+    el.classList.toggle('dim',!ok);
+  });
+}
+function select(n){
+  var s=document.getElementById('side');s.style.display='block';
+  var h='';
+  h+='<h2>'+(n.strategique?'⭐ ':'')+(EXPL[n.exploitation]||'')+' '+n.label+'</h2>';
+  h+='<dl>';
+  h+='<dt>Famille</dt><dd>'+n.famille+' / '+n.sousFamille+'</dd>';
+  h+='<dt>Description</dt><dd>'+n.description+'</dd>';
+  h+='<dt>Source</dt><dd><code>'+(n.source||'—')+'</code>'+(n.github?' · <a href="'+n.github+'" target="_blank" rel="noopener">GitHub</a>':'')+'</dd>';
+  h+='<dt>Type</dt><dd>'+n.type+'</dd>';
+  h+='<dt>Exploitation / criticité</dt><dd>'+n.exploitation+' · '+n.criticite+(n.strategique?' · ⭐ stratégique':'')+'</dd>';
+  h+='<dt>Sensibilité</dt><dd>'+n.sensibilite+'</dd>';
+  h+='<dt>Consommateurs</dt><dd>'+(n.consommateurs.join(', ')||'—')+'</dd>';
+  h+='<dt>Transformations</dt><dd>'+n.transformations+'</dd>';
+  h+='<dt>Qualité</dt><dd>'+n.qualite+'</dd>';
+  h+='<dt>Potentiel</dt><dd>'+n.potentiel+'</dd>';
+  h+='<dt>Recommandation</dt><dd>'+n.recommandation+'</dd>';
+  if(n.relations.length){h+='<dt>Relations</dt><dd>'+n.relations.join(', ')+'</dd>';}
+  h+='</dl>';
+  h+='<button class="btn" id="bIso">Isoler la famille « '+n.famille+' »</button> ';
+  h+='<button class="btn" id="bClose">Fermer</button>';
+  s.innerHTML=h;
+  document.getElementById('bClose').onclick=()=>{s.style.display='none';};
+  document.getElementById('bIso').onclick=()=>{document.getElementById('fFam').value=n.famille;applyFilters();};
+}
+// pan & zoom
+var drag=null;
+stage.addEventListener('mousedown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};});
+window.addEventListener('mousemove',e=>{if(!drag)return;view.x=drag.vx+e.clientX-drag.x;view.y=drag.vy+e.clientY-drag.y;render();});
+window.addEventListener('mouseup',()=>{drag=null;});
+stage.addEventListener('wheel',e=>{e.preventDefault();var f=e.deltaY<0?1.1:0.9;view.k=Math.min(2.5,Math.max(0.3,view.k*f));render();},{passive:false});
+// contrôles
+document.getElementById('q').addEventListener('input',applyFilters);
+['fExpl','fCrit','fFam'].forEach(id=>document.getElementById(id).addEventListener('change',applyFilters));
+document.getElementById('fStrat').addEventListener('change',applyFilters);
+document.getElementById('bReset').onclick=()=>{document.getElementById('q').value='';document.getElementById('fExpl').value='';document.getElementById('fCrit').value='';document.getElementById('fFam').value='';document.getElementById('fStrat').checked=false;applyFilters();};
+document.getElementById('bExpand').onclick=()=>{collapsed={};render();};
+document.getElementById('bFs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();};
+document.getElementById('bSvg').onclick=()=>{
+  var c=svg.cloneNode(true);c.setAttribute('xmlns',NS);c.setAttribute('width',svg.getAttribute('width'));c.setAttribute('height',svg.getAttribute('height'));
+  var blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+c.outerHTML],{type:'image/svg+xml'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cartographie-donnees-'+D.meta.commit+'.svg';a.click();
+};
+document.getElementById('bPng').onclick=()=>{
+  var c=document.createElement('canvas');c.width=svg.getAttribute('width')*2;c.height=svg.getAttribute('height')*2;
+  var ctx=c.getContext('2d');ctx.scale(2,2);ctx.fillStyle=getComputedStyle(document.body).backgroundColor;ctx.fillRect(0,0,c.width,c.height);
+  var img=new Image();
+  img.onload=()=>{ctx.drawImage(img,0,0);var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='cartographie-donnees-'+D.meta.commit+'.png';a.click();};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.outerHTML);
+};
+// légende
+var lg=document.getElementById('legend');
+lg.innerHTML='<b>Légende</b>'+Object.keys(EXPL).map(k=>'<div><span class="sw" style="background:'+EXPL[k]+'"></span>'+EXPL[k]+' '+k+'</div>').join('')+'<div><span style="color:var(--mut)">⭐</span> donnée stratégique (bordure tiretée)</div><div style="margin-top:4px;color:var(--mut)">Glisser = déplacer · molette = zoom · clic branche = replier/déplier · clic donnée = détail</div>';
+stage.addEventListener('click',()=>{document.getElementById('side').style.display='none';});
+render();
+window.addEventListener('resize',render);
+}
+</script>
+</body>
+</html>
