@@ -114,19 +114,19 @@
   {
    "id": "creux_tension",
    "label": "Creux de tension",
-   "value": "Ur entre 1 % et 90 % de Uc, 10 ms à 3 min",
+   "value": "Ur entre 10 % et 90 % de Uc, 10 ms à 3 min",
    "unit": "% Uc / ms",
-   "scope": "NF EN 50160 / CRE",
+   "scope": "convention métier / CRE",
    "source": {
-    "title": "NF EN 50160",
+    "title": "Convention métier arbitrée le 28/12/2026 ; NF EN 50160 / CRE cités",
     "reference": "EN 50160",
     "url": "https://www.afnor.org/",
     "effectiveDate": "en vigueur",
-    "checkedDate": "2026-12-11"
+    "checkedDate": "2026-12-28"
    },
    "validation": {
     "status": "vérifié sur source officielle",
-    "notes": ""
+    "notes": "Seuil bas 10 % : convention métier arbitrée le 28/12/2026 (coupure Ur < 10 % Uc, creux 10 % ≤ Ur < 90 %)"
    }
   },
   {
@@ -334,7 +334,7 @@
   "ctb_max_ms": 1000,
   "cb_max_ms": 180000,
   "ur_coupure_pct": 10,
-  "creux_ur_min_pct": 1,
+  "creux_ur_min_pct": 10,
   "creux_ur_max_pct": 90,
   "creux_min_ms": 10,
   "creux_max_ms": 180000,

@@ -2,6 +2,7 @@
 - Cinq illustrations SVG maison (zéro licence, hors ligne), charte unique cohérente avec les capsules 1 à 5 : recherche de défaut HTA (11), courbe de tension BT 207–253 V (12), sinusoïdes harmoniques/flicker et spectre (13), chaîne des acteurs (19), qualification par la tension résiduelle Ur, la durée ne distinguant ensuite que CTB/CB/CL (22).
 - Textes alternatifs descriptifs, légendes, lisibilité mobile et impression noir et blanc (libellés et motifs en plus des couleurs).
 - Capsule 22 corrigée après validation de Fred (28/12/2026) : le creux est qualifié par la tension résiduelle Ur, pas par la durée ; capsules 11, 12, 13, 19 validées, inchangées.
+- Seuils capsule 22, convention métier 10 % arbitrée par Fred (28/12/2026) : coupure Ur < 10 % de Uc, creux 10 % ≤ Ur < 90 % (10 ms–3 min), CTB < 1 s / CB 1 s–3 min / CL > 3 min. Quiz et « Ce qu'il faut retenir » de la capsule 22, référentiel QF_REF (valeur + paramètre creux_ur_min_pct) et reprises de la même grille (capsules 2 et 8, bilan avancé, diagnostic) alignés sur 10–90 % ; contenu éditorial des capsules 11, 12, 13, 19 inchangé (seul le bloc QF_REF régénéré y est réinjecté).
 - Validation visuelle par Fred avant merge ; tout-en-un et ZIP à régénérer par les outils du dépôt.
 
 ## [2.2 RC2+] — 14/12/2026 — Nettoyage/compression du dépôt + doc

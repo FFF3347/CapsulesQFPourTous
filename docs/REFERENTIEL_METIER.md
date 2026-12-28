@@ -10,7 +10,7 @@ Statuts : `vérifié sur source officielle` / `à valider` (voir docs/VALIDATION
 
 ## Coupures (classement)
 - CTB : < 1 s (interruption, Ur < 10 % Uc). CB : 1 s à 3 min. CL : > 3 min. Source : arrêté du 24/12/2007 ; CRE. Statut : vérifié.
-- Creux de tension : Ur entre 1 % et 90 % de Uc, 10 ms à 3 min. Source : NF EN 50160 / CRE. Statut : vérifié.
+- Creux de tension : Ur entre 10 % et 90 % de Uc, 10 ms à 3 min. Seuil bas 10 % : convention métier arbitrée le 28/12/2026 (coupure : Ur < 10 % Uc) ; NF EN 50160 / CRE cités. Statut : convention métier.
 
 ## Engagements (décret Qualité → Code de l'énergie D. 322-1 à D. 322-10)
 - Client mal alimenté : > 6 CL, ou > 35 CB, ou > 780 min cumulées de CL, ou une sortie de plage de tension dans l'année.
