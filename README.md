@@ -66,3 +66,13 @@ Voir aussi `LISEZMOI.txt`.
 
 ## Cartographie des données
 - `docs/data-map/` (livrée par la **PR #9**, branche `vibe/data-map-6a39ed`) : carte interactive hors ligne (index.html), dictionnaire md/csv, flux Mermaid, audit/tableau de bord, roadmap, data-map.json + inventory_data.py / test_data_map.py (dans `tools/`)
+
+## Licence
+
+© 2026-2027 Frédéric LALANNE, titulaire des droits sur les éléments originaux de ce dépôt.
+
+- **Code** (code source et éléments logiciels originaux) : [PolyForm Noncommercial 1.0.0](LICENSE) — utilisation, modification et redistribution à des fins **non commerciales uniquement**, dans les conditions du texte officiel reproduit dans `LICENSE`.
+- **Contenus** (textes, documentation, contenus éditoriaux et visuels originaux) : [CC BY-NC-SA 4.0](LICENSE-CONTENTS.md) — attribution, usage non commercial, partage des adaptations dans les mêmes conditions (ShareAlike).
+- Dans les fichiers mixtes (HTML), le code relève de la première licence et les contenus de la seconde.
+- **Tout usage commercial est interdit sans autorisation écrite préalable de Frédéric LALANNE.**
+- Les éléments de tiers, notamment les sources officielles citées (Code de l'énergie, CRE, Enedis, CNIL, AFNOR, etc.), tout document de tiers, ainsi que les outils et bibliothèques de tiers (dont axe-core, vendored dans les tests e2e), restent soumis à leurs licences et droits respectifs, inchangés ; ils ne sont pas couverts par les licences ci-dessus.
