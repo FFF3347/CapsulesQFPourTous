@@ -1,3 +1,8 @@
+> **Licence tranchée — voir [`../LICENSE`](../LICENSE) et [`../LICENSE-CONTENTS.md`](../LICENSE-CONTENTS.md) à la racine de ce dépôt.**
+> Décision de Fred : code sous PolyForm Noncommercial 1.0.0, contenus sous CC BY-NC-SA 4.0, © 2026-2027 Frédéric LALANNE ; tout usage commercial est interdit sans autorisation écrite préalable de Frédéric LALANNE. Les propositions et mentions contraires ci-dessous (absence de licence, options MIT / EUPL-1.2 / GPL, licence « à choisir / à valider ») sont **périmées et ne font pas foi** ; ce document est conservé pour trace. Non-rétroactivité : voir la section « Licence » du [`README.md`](../README.md).
+
+---
+
 # Checklist sensibilité + politique licence — proposition P1/P3 (2027-01-02)
 
 > **Proposition à valider par Fred — rien n'est appliqué.** Aucune licence

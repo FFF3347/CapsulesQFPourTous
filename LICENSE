@@ -11,6 +11,10 @@ la présente licence vise les portions de code et l'autre les contenus.
 Tout usage commercial est interdit sans autorisation écrite préalable
 de Frédéric LALANNE.
 
+Non-rétroactivité : cette licence vaudra pour les versions diffusées à
+compter de la fusion de la PR qui l'introduit ; elle ne prétend pas
+régir rétroactivement les copies antérieures.
+
 Les éléments de tiers, notamment les outils et bibliothèques de tiers (dont axe-core, vendored dans les tests e2e), restent soumis à
 leurs licences et droits respectifs, inchangés ; ils ne sont pas couverts
 par la présente licence.

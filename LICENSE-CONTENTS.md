@@ -19,6 +19,10 @@ adaptations dans les mêmes conditions (ShareAlike).
 Tout usage commercial est interdit sans autorisation écrite préalable
 de Frédéric LALANNE.
 
+Non-rétroactivité : cette licence vaudra pour les versions diffusées à
+compter de la fusion de la PR qui l'introduit ; elle ne prétend pas
+régir rétroactivement les copies antérieures.
+
 Les éléments de tiers, notamment les sources officielles citées (Code de l'énergie, CRE, Enedis, CNIL, AFNOR, etc.) et tout document de tiers, restent soumis
 à leurs licences et droits respectifs, inchangés ; ils ne sont pas
 couverts par la présente licence.

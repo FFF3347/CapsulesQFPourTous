@@ -75,4 +75,5 @@ Voir aussi `LISEZMOI.txt`.
 - **Contenus** (textes, documentation, contenus éditoriaux et visuels originaux) : [CC BY-NC-SA 4.0](LICENSE-CONTENTS.md) — attribution, usage non commercial, partage des adaptations dans les mêmes conditions (ShareAlike).
 - Dans les fichiers mixtes (HTML), le code relève de la première licence et les contenus de la seconde.
 - **Tout usage commercial est interdit sans autorisation écrite préalable de Frédéric LALANNE.**
+- **Non-rétroactivité** : cette licence vaudra pour les versions diffusées à compter de la fusion de la PR qui l'introduit ; elle ne prétend pas régir rétroactivement les copies antérieures.
 - Les éléments de tiers, notamment les sources officielles citées (Code de l'énergie, CRE, Enedis, CNIL, AFNOR, etc.), tout document de tiers, ainsi que les outils et bibliothèques de tiers (dont axe-core, vendored dans les tests e2e), restent soumis à leurs licences et droits respectifs, inchangés ; ils ne sont pas couverts par les licences ci-dessus.
