@@ -19,6 +19,16 @@ adaptations dans les mêmes conditions (ShareAlike).
 Tout usage commercial est interdit sans autorisation écrite préalable
 de Frédéric LALANNE.
 
+Permission additionnelle du titulaire : l'usage métier interne au sein
+d'Enedis est autorisé, y compris l'utilisation, la copie interne, la
+modification et la redistribution interne dans le cadre des missions
+Enedis. Cette permission ne couvre ni la vente, ni la prestation pour
+un tiers, ni l'exploitation commerciale, ni la diffusion hors Enedis ;
+tout autre usage commercial reste interdit sans autorisation écrite
+préalable de Frédéric LALANNE. Elle ne s'applique qu'aux éléments
+originaux de Frédéric LALANNE, les éléments de tiers restant soumis à
+leurs licences propres.
+
 Non-rétroactivité : cette licence vaudra pour les versions diffusées à
 compter de la fusion de la PR qui l'introduit ; elle ne prétend pas
 régir rétroactivement les copies antérieures.
